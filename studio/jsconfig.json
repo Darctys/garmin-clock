@@ -8,5 +8,5 @@
     "module": "Node16",
     "types": ["node"]
   },
-  "include": ["plates.cjs", "complications.cjs"]
+  "include": ["plates.cjs", "complications.cjs", "atelier.cjs"]
 }

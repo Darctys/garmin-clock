@@ -1,5 +1,15 @@
 <resources>
   <properties>
+    <property id="AutoEco" type="boolean">true</property>
+    <property id="Profile" type="number">0</property>
+    <property id="DimLume" type="boolean">true</property>
+    <property id="HandLume" type="number">95</property>
+    <property id="MarkLume" type="number">90</property>
+    <property id="Dome" type="boolean">true</property>
+    <property id="Bearing" type="number">0</property>
+    <property id="Beam" type="number">67</property>
+    <property id="Depth" type="number">100</property>
+    <property id="Engine" type="number">0</property>
     <property id="HandFade" type="number">2</property>
     <property id="Speed" type="number">2</property>
     <property id="Smart" type="boolean">true</property>
@@ -40,6 +50,56 @@
     <property id="SubBottom" type="number">0</property>
   </properties>
   <settings>
+    <setting propertyKey="@Properties.AutoEco" title="@Strings.TitleAutoEco">
+      <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.Profile" title="@Strings.TitleProfile">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Profile0</listEntry>
+        <listEntry value="1">@Strings.Profile1</listEntry>
+        <listEntry value="2">@Strings.Profile2</listEntry>
+        <listEntry value="3">@Strings.Profile3</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.DimLume" title="@Strings.TitleDimLume">
+      <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.HandLume" title="@Strings.TitleHandLume">
+      <settingConfig type="numeric" min="0" max="100"/>
+    </setting>
+    <setting propertyKey="@Properties.MarkLume" title="@Strings.TitleMarkLume">
+      <settingConfig type="numeric" min="0" max="100"/>
+    </setting>
+    <setting propertyKey="@Properties.Dome" title="@Strings.TitleDome">
+      <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.Bearing" title="@Strings.TitleBearing">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Bearing0</listEntry>
+        <listEntry value="1">@Strings.Bearing1</listEntry>
+        <listEntry value="2">@Strings.Bearing2</listEntry>
+        <listEntry value="3">@Strings.Bearing3</listEntry>
+        <listEntry value="4">@Strings.Bearing4</listEntry>
+        <listEntry value="5">@Strings.Bearing5</listEntry>
+        <listEntry value="6">@Strings.Bearing6</listEntry>
+        <listEntry value="7">@Strings.Bearing7</listEntry>
+        <listEntry value="8">@Strings.Bearing8</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Beam" title="@Strings.TitleBeam">
+      <settingConfig type="numeric" min="0" max="100"/>
+    </setting>
+    <setting propertyKey="@Properties.Depth" title="@Strings.TitleDepth">
+      <settingConfig type="numeric" min="0" max="100"/>
+    </setting>
+    <setting propertyKey="@Properties.Engine" title="@Strings.TitleEngine">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Engine0</listEntry>
+        <listEntry value="1">@Strings.Engine1</listEntry>
+        <listEntry value="2">@Strings.Engine2</listEntry>
+        <listEntry value="3">@Strings.Engine3</listEntry>
+      </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.Layout" title="@Strings.TitleLayout">
       <settingConfig type="list">
         <listEntry value="0">@Strings.Layout0</listEntry>
@@ -89,6 +149,14 @@
         <listEntry value="15">@Strings.ChoiceTexture15</listEntry>
         <listEntry value="16">@Strings.ChoiceTexture16</listEntry>
         <listEntry value="17">@Strings.ChoiceTexture17</listEntry>
+        <listEntry value="18">@Strings.ChoiceTexture18</listEntry>
+        <listEntry value="19">@Strings.ChoiceTexture19</listEntry>
+        <listEntry value="20">@Strings.ChoiceTexture20</listEntry>
+        <listEntry value="21">@Strings.ChoiceTexture21</listEntry>
+        <listEntry value="22">@Strings.ChoiceTexture22</listEntry>
+        <listEntry value="23">@Strings.ChoiceTexture23</listEntry>
+        <listEntry value="24">@Strings.ChoiceTexture24</listEntry>
+        <listEntry value="25">@Strings.ChoiceTexture25</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.HandStyle" title="@Strings.TitleHandStyle">
@@ -158,6 +226,9 @@
         <listEntry value="4">@Strings.ChoiceGlow4</listEntry>
         <listEntry value="5">@Strings.ChoiceGlow5</listEntry>
         <listEntry value="6">@Strings.ChoiceGlow6</listEntry>
+        <listEntry value="7">@Strings.ChoiceGlow7</listEntry>
+        <listEntry value="8">@Strings.ChoiceGlow8</listEntry>
+        <listEntry value="9">@Strings.ChoiceGlow9</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Left" title="@Strings.TitleLeft">
@@ -240,6 +311,8 @@
         <listEntry value="2">@Strings.Fade2</listEntry>
         <listEntry value="3">@Strings.Fade3</listEntry>
         <listEntry value="4">@Strings.Fade4</listEntry>
+        <listEntry value="5">@Strings.Fade5</listEntry>
+        <listEntry value="6">@Strings.Fade6</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Speed" title="@Strings.TitleSpeed">
@@ -343,6 +416,46 @@
     </setting>
   </settings>
   <strings>
+    <string id="TitleAutoEco">Авто Eco ниже 15%</string>
+    <string id="Profile0">Ручной</string>
+    <string id="Profile1">Eco</string>
+    <string id="Profile2">Balanced</string>
+    <string id="Profile3">Premium</string>
+    <string id="TitleProfile">Энергопрофиль</string>
+    <string id="TitleDimLume">Затухание ночью</string>
+    <string id="TitleHandLume">Свет стрелок, %</string>
+    <string id="TitleMarkLume">Свет меток, %</string>
+    <string id="TitleDome">Выпуклое стекло</string>
+    <string id="Bearing0">Слева сверху</string>
+    <string id="Bearing1">Сверху</string>
+    <string id="Bearing2">Справа сверху</string>
+    <string id="Bearing3">Справа</string>
+    <string id="Bearing4">Справа снизу</string>
+    <string id="Bearing5">Снизу</string>
+    <string id="Bearing6">Слева снизу</string>
+    <string id="Bearing7">Слева</string>
+    <string id="Bearing8">По времени суток</string>
+    <string id="TitleBearing">Источник света</string>
+    <string id="TitleBeam">Отражения, %</string>
+    <string id="TitleDepth">Фактура, %</string>
+    <string id="Engine0">Классика 1.5</string>
+    <string id="Engine1">Open Heart 2.0</string>
+    <string id="Engine2">Мосты</string>
+    <string id="Engine3">Skeleton</string>
+    <string id="TitleEngine">Механизм Open Heart</string>
+    <string id="Fade5">Скрывать участок</string>
+    <string id="Fade6">Развести по удержанию</string>
+    <string id="ChoiceGlow7">Белый</string>
+    <string id="ChoiceGlow8">Фиолетовый</string>
+    <string id="ChoiceGlow9">Зелёный</string>
+    <string id="ChoiceTexture18">Лазурит</string>
+    <string id="ChoiceTexture19">Тигровый глаз</string>
+    <string id="ChoiceTexture20">Оникс</string>
+    <string id="ChoiceTexture21">Нефрит</string>
+    <string id="ChoiceTexture22">Ледяной кристалл</string>
+    <string id="ChoiceTexture23">Эмаль Grand Feu</string>
+    <string id="ChoiceTexture24">Чёрный перламутр</string>
+    <string id="ChoiceTexture25">Метеорит Pro</string>
     <string id="Fade0">Выключено</string>
     <string id="Fade1">Лёгкая 35%</string>
     <string id="Fade2">Средняя 60%</string>
@@ -352,7 +465,7 @@
     <string id="Speed1">4 шага/с</string>
     <string id="Speed2">10 шагов/с</string>
     <string id="TitleSpeed">Плавность секунд</string>
-    <string id="TitleSmart">Прозрачность стрелок</string>
+    <string id="TitleSmart">Умные стрелки</string>
     <string id="TitleBalance">Анимация Open Heart</string>
     <string id="TitleLunarInfo">Подпись Луны</string>
     <string id="TitleTouch">Удержания</string>

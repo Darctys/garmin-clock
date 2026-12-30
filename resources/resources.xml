@@ -42,4 +42,15 @@
   <bitmap id="Movement2" filename="movement2.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Movement3" filename="movement3.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Movement4" filename="movement4.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture18" filename="texture18.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture19" filename="texture19.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture20" filename="texture20.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture21" filename="texture21.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture22" filename="texture22.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture23" filename="texture23.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture24" filename="texture24.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture25" filename="texture25.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Wheel20" filename="wheel20.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Wheel16" filename="wheel16.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Spring" filename="spring.png" packingFormat="png" automaticPalette="false" dithering="none"/>
 </resources>

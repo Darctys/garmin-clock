@@ -7,9 +7,10 @@ module Styles {
     // Layout was appended in 1.5. Do not persist metrics or sleep schedules.
     const keys as Array<String> = [
         "DialColor","Texture","HandStyle","Metal","Accent","Markers","Lighting",
-        "SubColor","SubSurface","SubRing","SubTicks","SubMode","Rim","Seconds","SubLeft","SubRight","SubBottom","Layout","Speed","Smart","Balance","LunarInfo","HandFade"
+        "SubColor","SubSurface","SubRing","SubTicks","SubMode","Rim","Seconds","SubLeft","SubRight","SubBottom","Layout","Speed","Smart","Balance","LunarInfo","HandFade",
+        "Engine","Depth","Beam","Bearing","Dome","MarkLume","HandLume","DimLume","Glow"
     ];
-    const counts as Array<Number> = [13,18,6,5,7,8,3,7,2,4,2,2,2,2,7,7,7,8,3,2,2,2,5];
+    const counts as Array<Number> = [13,26,6,5,7,8,3,7,2,4,2,2,2,2,7,7,7,8,3,2,2,2,7,4,101,101,9,2,101,101,2,10];
     const names as Array<String> = [
         "Malachite","Pearl Moon","Marble Heart",
         "Meteorite","British Classic","Midnight","Arctic","Vintage 73","Racing","Deep Ocean"
@@ -38,6 +39,15 @@ module Styles {
         apply([row[0],row[1],row[2],row[3],6,row[4],1,0,1,2,1,0,0,index==FaceSettings.DRESS ? 0 : 1,0,0,0,index]);
     }
 
+    // Layout, metal, hands, engine, dial colour. Energy policy is global.
+    function atelier(index as Number) as Void {
+        var recipes=[[7,1,2,1,2],[7,1,4,2,7],[7,2,2,3,10],[0,1,0,1,1],
+            [5,0,4,1,9],[1,3,4,1,0],[7,0,0,2,3],[4,0,1,1,6]] as Array<Array<Number>>;
+        var row=recipes[index];
+        apply([row[4],18+index,row[2],row[1],6,7,2,1,1,1,1,0,0,1,0,0,0,row[0],
+            2,1,1,1,2,row[3],84,67,0,1,90,95,1,0]);
+    }
+
     function current() as Array<Number> {
         var values = [] as Array<Number>;
         for (var i=0; i<keys.size(); i++) {
@@ -49,7 +59,7 @@ module Styles {
     }
 
     function valid(values as Array<Number>) as Boolean {
-        if (values.size()!=keys.size() && values.size()!=17 && values.size()!=18 && values.size()!=22) { return false; }
+        if (values.size()!=keys.size() && values.size()!=17 && values.size()!=18 && values.size()!=22 && values.size()!=23) { return false; }
         for (var i=0; i<values.size(); i++) {
             if (values[i]<0 || values[i]>=counts[i]) { return false; }
         }

@@ -57,3 +57,29 @@ class NightPicker extends WatchUi.PickerDelegate {
         return true;
     }
 }
+
+class PercentPicker extends WatchUi.PickerDelegate {
+    private var parent as WatchUi.MenuItem;
+    private var key as String;
+    function initialize(item as WatchUi.MenuItem) {
+        PickerDelegate.initialize();
+        parent=item;
+        key=item.getId() as String;
+    }
+    function open() as Void {
+        var title=new WatchUi.Text({:text=>parent.getLabel(),:color=>Graphics.COLOR_WHITE,
+            :locX=>WatchUi.LAYOUT_HALIGN_CENTER,:locY=>WatchUi.LAYOUT_VALIGN_BOTTOM});
+        WatchUi.pushView(new WatchUi.Picker({:title=>title,:pattern=>[new ClockColumn(101)],
+            :defaults=>[Properties.getValue(key) as Number]}),self,WatchUi.SLIDE_LEFT);
+    }
+    function onCancel() as Boolean {
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+        return true;
+    }
+    function onAccept(values as Array) as Boolean {
+        var v=values[0] as Number;
+        FaceSettings.save(key,v);
+        parent.setSubLabel(v.toString()+"%");
+        return onCancel();
+    }
+}

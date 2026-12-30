@@ -25,6 +25,7 @@ module FaceSettings {
     const ACTIVE as Number = 1;
     const highlights as Array<Number> = [0xecfaff, 0xffe8a2, 0xffd3ae, 0xc4c2b7, 0x62676b];
     const shadows as Array<Number> = [0x838e98, 0xb27a23, 0xbc6a51, 0x767570, 0x131920];
+    var readRequested as Boolean=false;
     var revision as Number = 0;
 
     function save(key as String, value as Number or Boolean) as Void {
@@ -74,6 +75,16 @@ class FaceOptions {
     var balance as Boolean;
     var fade as Number;
     var speed as Number;
+    var engine as Number;
+    var depth as Number;
+    var beam as Number;
+    var bearing as Number;
+    var dome as Boolean;
+    var markLume as Number;
+    var handLume as Number;
+    var dimLume as Boolean;
+    var profile as Number;
+    var autoEco as Boolean;
     var seconds as Boolean;
 
     function initialize() {
@@ -112,10 +123,44 @@ class FaceOptions {
         balance = Properties.getValue("Balance") as Boolean;
         fade = Properties.getValue("HandFade") as Number;
         speed = Properties.getValue("Speed") as Number;
+        engine = Properties.getValue("Engine") as Number;
+        depth = Properties.getValue("Depth") as Number;
+        beam = Properties.getValue("Beam") as Number;
+        bearing = Properties.getValue("Bearing") as Number;
+        dome = Properties.getValue("Dome") as Boolean;
+        markLume = Properties.getValue("MarkLume") as Number;
+        handLume = Properties.getValue("HandLume") as Number;
+        dimLume = Properties.getValue("DimLume") as Boolean;
+        profile = Properties.getValue("Profile") as Number;
+        autoEco = Properties.getValue("AutoEco") as Boolean;
         seconds = Properties.getValue("Seconds") as Boolean;
     }
 
+    var effective as Number=0;
+    var lightX as Float=-0.7071;
+    var lightY as Float=-0.7071;
+    var dim as Number=100;
+    var spread as Float=0.0;
+
+    function resolve(minute as Number,charge as Number) as Void {
+        effective=autoEco && charge<15 ? 1 : profile;
+        var angle=bearing==8 ? minute*0.25+195 : bearing*45.0-45;
+        lightX=Toybox.Math.sin(angle*0.017453293).toFloat();
+        lightY=-Toybox.Math.cos(angle*0.017453293).toFloat();
+        var elapsed=(minute+180)%1440;
+        dim=!dimLume || elapsed>=600 ? 100 : (elapsed<=540 ? 100-elapsed*58/540 : 42+(elapsed-540)*58/60);
+    }
+
+    function strength() as Number {
+        return lighting==0 ? 0 : (lighting==1 ? beam*2/3 : beam);
+    }
+
+    function cadence() as Number {
+        return effective==0 ? speed : effective-1;
+    }
+
     function lightDial() as Boolean {
+        if (texture>=18) { return texture==22 || texture==23; }
         return theme == FaceSettings.IVORY || theme == FaceSettings.CHAMPAGNE ||
                theme == FaceSettings.ICE_BLUE || theme == FaceSettings.PANDA;
     }

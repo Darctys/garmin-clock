@@ -70,7 +70,8 @@ module Hands {
                 }
                 break;
             case FaceSettings.OPEN_HEART:
-                zones.add([0,98,79,79]);
+                if (o.engine==3) { zones.add([0,0,67,67]); }
+                else { zones.add([0,o.engine==2 ? 73 : (o.engine==1 ? 94 : 98),81,81]); }
                 break;
             case FaceSettings.REGULATOR:
                 zones.add([0,-101,70,70]);
@@ -154,7 +155,7 @@ module Hands {
         while (first<levels.size() && levels[first]==0) { first++; }
         if (first==levels.size()) { return false; }
         var low=-20;
-        var fade=fades[o.fade];
+        var fade=o.fade==5 ? 100 : fades[o.fade];
         for (var j=0;j<levels.size();j++) {
             if (j+1<levels.size() && levels[j]==levels[j+1]) { continue; }
             var high=(j+1)*2;
@@ -195,10 +196,17 @@ module Hands {
             return;
         }
         if (glow != 0) {
+            glow=Atelier.level(glow,options.handLume*options.dim/100);
+            blade(dc,dx,dy,-8,s,radius,14,14,0,glow | 0x0b000000);
             blade(dc,dx,dy,-10,s,radius,10,10,0,glow | 0x10000000);
             blade(dc,dx,dy,-10,s,radius,7,7,0,glow | 0x26000000);
             blade(dc,dx,dy,-10,s,radius,5,5,0,0x081417);
             blade(dc,dx,dy,9,s,radius-3,3.7,3.7,0,glow);
+            for (var n=12;n<s;n+=3) {
+                dc.setFill(0x32000000);
+                var u=(n%5)-2;
+                dc.fillCircle(227+n*dx+dy*u,227+n*dy-dx*u,0.55);
+            }
             return;
         }
         var r = radius;
@@ -232,8 +240,10 @@ module Hands {
             if (style==5) { resize(window,width,length); }
         }
         var lume = options.lightDial() && options.metal != 4 ? Draw.INK : 0xfff1ca;
-        var lit = dy < dx ? -1 : 1;
-        var segmented = options.fade>0 && cy==227 && polish!=null &&
+        var lit = Atelier.side(options,dx,dy);
+        shadowX=-options.lightX*options.strength()*0.021;
+        shadowY=-options.lightY*options.strength()*0.021;
+        var segmented = options.fade>0 && options.fade<=5 && cy==227 && polish!=null &&
             segments(dc,dx,dy,tip,options,body,insert,window,polish,lume,lit);
         if (!segmented) {
             for (var side=-1; side<=1; side+=2) {
@@ -244,8 +254,8 @@ module Hands {
             }
         }
         // The highlight follows the bevel as the hand rotates under fixed light.
-        var glint = (dx-dy)*(dx-dy)*0.5;
-        var strength = options.lighting==0 ? 0 : (options.lighting==1 ? 90 : 148);
+        var glint = Atelier.glint(options,dx,dy);
+        var strength = options.strength()*1.48;
         var alpha = options.metal==4 ? 55 : 105;
         var shine = Graphics.createColor(alpha+(strength*glint).toNumber(),255,255,255);
         for (var side=-1; side<=1; side+=2) {
@@ -253,6 +263,7 @@ module Hands {
                 facetAt(dc,cy,dx,dy,body,side,0,polish);
                 facetAt(dc,cy,dx,dy,body,side,0,side==lit ? 0x22ffffff : 0x59000000);
             }
+            if (segmented && options.fade==5) { continue; }
             // Trace the outer bevel up to the tip, including open hands.
             dc.setPenWidth(1.2);
             if (segmented) {
@@ -291,17 +302,27 @@ module Hands {
         facetAt(dc,227,dx,dy,profile,side,offset,color);
     }
 
+    var shadowX as Float=1.0;
+    var shadowY as Float=1.5;
+
     function facetAt(dc as Graphics.Dc, cy as Number, dx as Decimal, dy as Decimal, profile as Array<Number>,
                    side as Number, offset as Number, color as Number or Graphics.BitmapTexture) as Void {
         var points = [] as Array<[Numeric, Numeric]>;
         for (var i=0; i<profile.size(); i+=2) {
             var x = side*profile[i];
             var y = profile[i+1];
-            points.add([227+offset+dx*y-dy*x,cy+offset*1.5+dy*y+dx*x]);
+            points.add([227+offset*shadowX+dx*y-dy*x,cy+offset*shadowY+dy*y+dx*x]);
         }
         if (color instanceof Graphics.BitmapTexture) { dc.setFill(color); }
         else { dc.setFill((color & 0xff000000) != 0 ? color : (color | 0xff000000)); }
         dc.fillPolygon(points);
+    }
+
+    function toward(angle as Numeric,target as Number,progress as Float) as Float {
+        var diff=target-angle;
+        while (diff>180) { diff-=360; }
+        while (diff< -180) { diff+=360; }
+        return (angle+diff*progress).toFloat();
     }
 
     function paint(dc as Graphics.Dc, clock as System.ClockTime, sleeping as Boolean, options as FaceOptions, glow as Number) as Void {
@@ -309,14 +330,22 @@ module Hands {
         var layout = sleeping || glow!=0 ? FaceSettings.CHRONOGRAPH : options.layout;
         var width = layout==FaceSettings.DRESS ? 0.72 : (layout==FaceSettings.DIVER ? 1.24 : 1.0);
         var regulator = layout==FaceSettings.REGULATOR;
-        var hour = clock.hour*30 + clock.min*0.5;
+        var amount=sleeping || glow!=0 ? 0.0 : options.spread;
+        var hour=toward((clock.hour%12)*30+clock.min*0.5,300,amount);
         hand(dc,hour,layout==FaceSettings.DIVER ? 97 : 112,sleeping,options,glow,polish,
              regulator ? 126 : 227,regulator ? 0.55 : width,regulator ? 0.49 : 1.0);
         if (regulator) {
             Draw.disk(dc,227,126,6,FaceSettings.highlights[options.metal]);
             Draw.disk(dc,227,126,3,Draw.INK);
         }
-        hand(dc,clock.min*6,layout==FaceSettings.DIVER ? 155 : 185,sleeping,options,glow,polish,227,width,1.0);
+        hand(dc,toward(clock.min*6,60,amount),layout==FaceSettings.DIVER ? 155 : 185,sleeping,options,glow,polish,227,width,1.0);
+        if (amount>0.3) {
+            dc.setFill(0xf00a111c);
+            dc.fillRoundedRectangle(174,171,106,39,7);
+            var digits=Graphics.getVectorFont({:face=>"RobotoMedium",:size=>27});
+            Draw.label(dc,227,190,clock.hour.format("%02d")+":"+clock.min.format("%02d"),
+                digits==null ? Graphics.FONT_XTINY : digits,Draw.PAPER);
+        }
     }
 
     function seconds(dc as Graphics.Dc, angle as Numeric, accent as Number, layout as FaceSettings.Layout) as Void {

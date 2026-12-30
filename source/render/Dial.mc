@@ -24,7 +24,8 @@ class Dial {
         Rez.Drawables.Texture11,
         Rez.Drawables.Texture12,
         Rez.Drawables.Texture13,
-        Rez.Drawables.Texture14, Rez.Drawables.Texture15, Rez.Drawables.Texture16, Rez.Drawables.Texture17
+        Rez.Drawables.Texture14, Rez.Drawables.Texture15, Rez.Drawables.Texture16, Rez.Drawables.Texture17,
+        Rez.Drawables.Texture18, Rez.Drawables.Texture19, Rez.Drawables.Texture20, Rez.Drawables.Texture21, Rez.Drawables.Texture22, Rez.Drawables.Texture23, Rez.Drawables.Texture24, Rez.Drawables.Texture25
     ];
     private var plate as Graphics.BitmapType or Null = null;
     private var plateId as ResourceId or Null = null;
@@ -41,7 +42,7 @@ class Dial {
         0xff6629, 0xa1220f, 0xffbb56, 0x00568c, 0xff9066, 0xe32b17, 0xff452a
     ];
     private const glowColors as Array<Number> = [
-        0x85ffc5, 0x70ffeb, 0x65dfff, 0xffcf80, 0xff855e, 0xff5447
+        0x85ffc5, 0x70ffeb, 0x65dfff, 0xffcf80, 0xff855e, 0xff5447, 0xeaf9ff, 0xbd96ff, 0x82ffb0
     ];
     private const themeGlow as Array<Number> = [
         0xffcf80, 0x85ffc5, 0x81deff, 0xbcf5ff, 0xff855e, 0x65dfff,
@@ -60,10 +61,10 @@ class Dial {
         var night = options.night != FaceSettings.DAYLIGHT;
         var accent = accentColor(options);
         var ink = options.lightDial() ? Draw.INK : Draw.PAPER;
-        if (options.theme == FaceSettings.OBSIDIAN) { ink = 0xffd1b0; }
+        if (options.theme == FaceSettings.OBSIDIAN && options.texture<18) { ink = 0xffd1b0; }
         if (night) {
             ink = accent;
-            nightPlate(dc, accent, options.night);
+            nightPlate(dc, Atelier.level(accent,options.markLume*options.dim/100), options.night);
             if (options.night == FaceSettings.MINIMAL) { return; }
         } else {
             background(dc, options, ink);
@@ -95,14 +96,22 @@ class Dial {
             }
             for (var k = 0; k < (i == 0 ? 2 : 1); k++) {
                 var x = i == 0 ? (k == 0 ? 220 : 234) : 227;
+                Draw.stroke(dc,x,227,i*6,200,219,24,color | 0x08000000);
+                Draw.stroke(dc,x,227,i*6,201,218,19,color | 0x0b000000);
                 Draw.stroke(dc,x,227,i*6,202,217,16,color | 0x0c000000);
                 Draw.stroke(dc,x,227,i*6,202,217,12,color | 0x26000000);
                 Draw.stroke(dc,x,227,i*6,203,216,8,color);
+                for (var dot=0;dot<6;dot++) {
+                    var pos=204+dot*2;
+                    Draw.stroke(dc,x,227,i*6+((dot*7+i)%3-1)*0.6,pos,pos+0.9,1,0x42000000);
+                }
             }
         }
     }
 
     private function background(dc as Graphics.Dc, options as FaceOptions, ink as Number) as Void {
+        Hands.shadowX=-options.lightX*options.strength()*0.021;
+        Hands.shadowY=-options.lightY*options.strength()*0.021;
         var id = plates[options.texture];
         if (plate == null || plateId != id) {
             plate = WatchUi.loadResource(id) as Graphics.BitmapType;
@@ -112,7 +121,11 @@ class Dial {
         dc.setColor(Graphics.COLOR_WHITE,Graphics.COLOR_BLACK);
         dc.clear();
         Draw.disk(dc,227,227,227,options.texture==17 ? base+spans[options.theme] : base);
-        if (options.texture==17) {
+        if (options.texture>=18) {
+            dc.drawBitmap(0,0,plate as Graphics.BitmapType);
+            var stones=[0x172f67,0x80441d,0x1c1c21,0x146046,0xa4cedd,0xe6dfce,0x21393d,0x454951];
+            base=stones[options.texture-18];
+        } else if (options.texture==17) {
             dc.drawBitmap(0,0,plate as Graphics.BitmapType);
             dc.setFill((options.lightDial() ? 0x42000000 : 0xaa000000)|base);
             dc.fillCircle(227,227,227);
@@ -122,6 +135,11 @@ class Dial {
         if (options.texture == 8) {
             dc.drawBitmap(0,0,WatchUi.loadResource(Rez.Drawables.Flecks) as Graphics.BitmapType);
         }
+        if (options.depth<100) {
+            dc.setFill((((100-options.depth)*255/100)<<24)|base);
+            dc.fillCircle(227,227,227);
+        }
+        Atelier.shade(dc,options);
         var diver = options.layout==FaceSettings.DIVER;
         if (diver) {
             LayoutArt.diverRing(dc,fonts,options.metal,accentColor(options));
@@ -142,14 +160,14 @@ class Dial {
                 var b = edge-6;
                 Hands.facet(dc,dx,dy,[x-7,a,x-7,b,x+7,b,x+7,a],1,1,0x99000000);
                 Hands.facet(dc,dx,dy,[x-6,a,x-6,b,x+6,b,x+6,a],1,0,FaceSettings.shadows[options.metal]);
-                var side = dy < dx ? -1 : 1;
+                var side = Atelier.side(options,dx,dy);
                 var outer = x+side*6;
                 var inner = x+side*3;
                 var top = dx+dy < 0 ? b : a;
                 var end = a+b-top;
-                var glint = (dx-dy)*(dx-dy)*0.5;
+                var glint = Atelier.glint(options,dx,dy);
                 var level = options.metal==4 ? 48 : 110;
-                var shine = Graphics.createColor(level+(options.lighting*70*glint).toNumber(),255,255,255);
+                var shine = Graphics.createColor(level+(options.strength()*1.4*glint).toNumber(),255,255,255);
                 Hands.facet(dc,dx,dy,[outer,a,outer,b,inner,b,inner,a],1,0,FaceSettings.highlights[options.metal]);
                 Hands.facet(dc,dx,dy,[x-6,top,x+6,top,x+4,(top*7+end)/8,x-4,(top*7+end)/8],1,0,FaceSettings.highlights[options.metal]);
                 Hands.facet(dc,dx,dy,[outer,top,outer,(top+end)/2,inner,(top*3+end)/4,inner,top],1,0,shine);
@@ -179,13 +197,13 @@ class Dial {
             Hands.facet(dc,dx,dy,block,1,2,0x79000000);
             Hands.facet(dc,dx,dy,block,1,1,lo);
             Hands.facet(dc,dx,dy,block,1,0,Draw.INK);
-            var lit = dy<dx ? -1 : 1;
+            var lit = Atelier.side(options,dx,dy);
             for (var s=-1;s<=1;s+=2) {
                 Hands.facet(dc,dx,dy,[w,b,w-3,a,0,a+5,0,b-5],s,0,s==lit ? hi : lo);
             }
             Hands.facet(dc,dx,dy,[-w,b,w,b,0,b-5],1,0,dx+dy<0 ? hi : lo);
             Hands.facet(dc,dx,dy,[-w+3,a,w-3,a,0,a+5],1,0,dx+dy<0 ? lo : hi);
-            Hands.facet(dc,dx,dy,[0,b-5,w,b,0,b-10],lit,0,0x99ffffff);
+            Hands.facet(dc,dx,dy,[0,b-5,w,b,0,b-10],lit,0,Graphics.createColor(12+(options.strength()*2.3*Atelier.glint(options,dx,dy)).toNumber(),255,255,255));
             Hands.facet(dc,dx,dy,[-2,b-5,2,b-5,1,a+4,-1,a+4],1,0,ink);
         } else if (kind==1) {
             if (i==0) {
@@ -221,9 +239,8 @@ class Dial {
     }
 
     function glass(dc as Graphics.Dc, options as FaceOptions) as Void {
-        if (options.lighting==0 || options.night!=FaceSettings.DAYLIGHT) { return; }
-        var id = options.lighting==1 ? Rez.Drawables.Soft : Rez.Drawables.Studio;
-        dc.drawBitmap(0,0,WatchUi.loadResource(id) as Graphics.BitmapType);
+        if (options.strength()==0 || options.night!=FaceSettings.DAYLIGHT || !options.dome) { return; }
+        Atelier.glass(dc,options);
     }
 
     private function header(dc as Graphics.Dc, options as FaceOptions, ink as Number) as Void {
@@ -323,8 +340,20 @@ class Dial {
                 break;
             case FaceSettings.OPEN_HEART:
                 calendar = FaceSettings.NO_DATE;
-                Draw.label(dc,227,141,"73",fonts.valueFont,ink);
-                LayoutArt.movement(dc,options.metal);
+                if (options.engine==3) { titleY=0; }
+                else { Draw.label(dc,227,141,"73",fonts.valueFont,ink); }
+                if (options.engine==0) { LayoutArt.movement(dc,options.metal); }
+                else {
+                    var y=options.engine==3 ? 227 : (options.engine==2 ? 300 : 321);
+                    var r=options.engine==3 ? (options.rim ? 147 : 161) : 81;
+                    Draw.disk(dc,229,y+3,r+5,0x090b10);
+                    dc.setFill(Hands.finish(options.metal));
+                    dc.fillCircle(227,y,r+4);
+                    Draw.disk(dc,227,y,r,0x090e15);
+                    dc.setStroke(0x24a0b7ce);
+                    dc.setPenWidth(1);
+                    for (var j=3;j<r;j+=3) { dc.drawCircle(227,y,j); }
+                }
                 break;
         }
         if (titleY!=0) {

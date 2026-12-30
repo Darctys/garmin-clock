@@ -17,10 +17,17 @@ class MeridianFace extends WatchUi.WatchFace {
     private var minuteKey as Number = -1;
     private var rendered as Number = -1;
     private var frame as Graphics.BufferedBitmapReference or Null = null;
+    private var engine as Calibre or Null=null;
+    private var over as Graphics.BufferedBitmapReference or Null=null;
+    private var readStart as Number or Null=null;
+    private var activeStart as Number=0;
+    private var wasLive as Boolean=false;
+    private var wasReading as Boolean=false;
     private var accent as Number = 0xee3915;
 
     function initialize() {
         WatchFace.initialize();
+        activeStart=System.getTimer();
         options = new FaceOptions();
         data = new FaceData();
         dial = new Dial(data);
@@ -29,6 +36,9 @@ class MeridianFace extends WatchUi.WatchFace {
     }
 
     function onHide() as Void {
+        readStart=null;
+        engine=null;
+        over=null;
         sweep.stop();
         wakeStart = null;
         reflection = null;
@@ -37,6 +47,9 @@ class MeridianFace extends WatchUi.WatchFace {
 
     function onEnterSleep() as Void {
         sleeping = true;
+        readStart=null;
+        over=null;
+        engine=null;
         sweep.stop();
         wakeStart = null;
         reflection = null;
@@ -46,7 +59,8 @@ class MeridianFace extends WatchUi.WatchFace {
 
     function onExitSleep() as Void {
         sleeping = false;
-        wakeStart = System.getTimer();
+        activeStart=System.getTimer();
+        wakeStart=activeStart;
         scheduleKey = -1;
         minuteKey = -1;
         WatchUi.requestUpdate();
@@ -58,27 +72,50 @@ class MeridianFace extends WatchUi.WatchFace {
         if (start == null) { return false; }
         var age = now-start;
         if (age<0 || age>=1400 || options.night!=FaceSettings.DAYLIGHT ||
-            options.lighting==0 || !sweep.start()) {
+            options.effective==1 || !options.dome || options.strength()==0 || !sweep.start()) {
             wakeStart = null;
             reflection = null;
             return false;
         }
         if (reflection==null) {
-            var id = options.lighting==1 ? Rez.Drawables.SweepSoft : Rez.Drawables.SweepStudio;
+            var id = options.strength()<50 ? Rez.Drawables.SweepSoft : Rez.Drawables.SweepStudio;
             reflection = WatchUi.loadResource(id) as Graphics.BitmapType;
         }
         dc.drawBitmap(-260+age*714/1400,0,reflection as Graphics.BitmapType);
         return true;
     }
 
-    private function animated() as Boolean {
-        return options.night==FaceSettings.DAYLIGHT && options.layout==FaceSettings.OPEN_HEART && options.balance;
+    private function openHeart() as Boolean {
+        return options.night==FaceSettings.DAYLIGHT && options.layout==FaceSettings.OPEN_HEART;
+    }
+
+    function dynamicAt(age as Number) as Boolean {
+        return openHeart() && options.balance && options.effective!=1 &&
+               (options.effective!=2 || (age>=0 && age<3000));
+    }
+
+    private function mechanism(dc as Graphics.Dc,ms as Number) as Void {
+        if (options.engine==0) {
+            if (options.balance) { LayoutArt.balance(dc,options.metal,ms); }
+        } else {
+            if (engine==null) { engine=new Calibre(); }
+            (engine as Calibre).paint(dc,options,ms);
+        }
+    }
+
+    function reveal(age as Number) as Float {
+        if (age<0 || age>=5000) { return 0.0; }
+        var t=age<500 ? age/500.0 : (age>4500 ? (5000-age)/500.0 : 1.0);
+        return t*t*(3-2*t);
     }
 
     function hold(x as Number,y as Number) as Boolean {
         if (sleeping || !options.touch || options.night!=FaceSettings.DAYLIGHT) { return false; }
         if ((x-227)*(x-227)+(y-227)*(y-227)<=52*52) {
-            FaceSettings.save("Layout",(options.layout+1)%8);
+            if (options.fade==6) {
+                readStart=System.getTimer();
+                WatchUi.requestUpdate();
+            } else { FaceSettings.save("Layout",(options.layout+1)%8); }
         } else if (x>=164 && x<=290 && y>=280 && y<=390) {
             if (options.layout==FaceSettings.OPEN_HEART) { FaceSettings.save("Balance",!options.balance); }
             else if (options.layout==FaceSettings.MOONPHASE) { FaceSettings.save("LunarInfo",!options.lunarInfo); }
@@ -88,15 +125,19 @@ class MeridianFace extends WatchUi.WatchFace {
     }
 
     // Geometry and shadows stay cached during the seconds sweep and wake reflection.
-    private function refreshFrame(clock as System.ClockTime) as Graphics.BufferedBitmapReference {
+    private function refreshFrame(clock as System.ClockTime,live as Boolean,reading as Boolean) as Graphics.BufferedBitmapReference {
         var now = Time.now();
         var key = now.value() / 60;
         var changed = rendered != FaceSettings.revision;
         var cached = frame;
-        if (cached != null && minuteKey == key && !changed) { return cached; }
+        if (cached != null && minuteKey == key && !changed && wasLive==live && wasReading==reading) { return cached; }
+        wasLive=live;
+        wasReading=reading;
 
         var date = Gregorian.info(now, Time.FORMAT_SHORT);
-        if (options.night == FaceSettings.DAYLIGHT || options.night == FaceSettings.FULL) {
+        var needsData=options.layout==FaceSettings.CHRONOGRAPH || options.layout==FaceSettings.MOONPHASE ||
+            options.layout==FaceSettings.BICOMPAX || options.layout==FaceSettings.DIVER;
+        if ((options.night==FaceSettings.DAYLIGHT && needsData) || options.night==FaceSettings.FULL) {
             data.refresh(date, key, options, minuteKey != key || changed);
         }
         if (cached == null) {
@@ -105,10 +146,23 @@ class MeridianFace extends WatchUi.WatchFace {
         var canvas = (cached.get() as Graphics.BufferedBitmap).getDc();
         canvas.setAntiAlias(true);
         dial.paint(canvas, date, options);
-        if (!animated()) {
-            Hands.paint(canvas, clock, false, options, options.night == FaceSettings.DAYLIGHT ? 0 : accent);
+        if (!openHeart()) { engine=null; }
+        if (openHeart() && !live) { mechanism(canvas,options.effective==2 && options.balance ? 3000 : 0); }
+        if (!live) { over=null; }
+        if (!reading && !live) {
+            Hands.paint(canvas,clock,false,options,options.night==FaceSettings.DAYLIGHT ? 0 : accent);
+        } else if (live && !reading) {
+            // Keep the expensive masks off the animation path.
+            if (over==null) {
+                over=Graphics.createBufferedBitmap({:width=>454,:height=>454,:alphaBlending=>Graphics.ALPHA_BLENDING_FULL});
+            }
+            var top=((over as Graphics.BufferedBitmapReference).get() as Graphics.BufferedBitmap).getDc();
+            top.setColor(Graphics.COLOR_WHITE,Graphics.COLOR_TRANSPARENT);
+            top.clear();
+            top.setAntiAlias(true);
+            Hands.paint(top,clock,false,options,0);
         }
-        dial.glass(canvas, options);
+        dial.glass(canvas,options);
         minuteKey = key;
         rendered = FaceSettings.revision;
         frame = cached;
@@ -120,7 +174,12 @@ class MeridianFace extends WatchUi.WatchFace {
         var localMinute = clock.hour * 60 + clock.min;
         var changed = rendered != FaceSettings.revision;
         if (changed || localMinute != scheduleKey) {
-            if (changed) { options = new FaceOptions(); }
+            if (changed) {
+                options = new FaceOptions();
+                activeStart=System.getTimer();
+                reflection=null;
+            }
+            options.resolve(localMinute,System.getSystemStats().battery.toNumber());
             options.night = NightSchedule.resolve(options, localMinute);
             accent = dial.accentColor(options);
             scheduleKey = localMinute;
@@ -133,19 +192,28 @@ class MeridianFace extends WatchUi.WatchFace {
             dc.clear();
             Hands.paint(dc, clock, true, options, options.night == FaceSettings.DAYLIGHT ? 0 : accent);
         } else {
-            dc.drawBitmap(0, 0, refreshFrame(clock));
-            var ms = System.getTimer();
-            var balance = animated();
-            if (balance) {
-                LayoutArt.balance(dc,options.metal,ms);
-                Hands.paint(dc,clock,false,options,0);
+            var ms=System.getTimer();
+            if (FaceSettings.readRequested) {
+                FaceSettings.readRequested=false;
+                if (options.night==FaceSettings.DAYLIGHT) { readStart=ms; }
             }
-            var moving = wakeLight(dc,ms);
-            var seconds = options.seconds && options.night==FaceSettings.DAYLIGHT;
-            if (balance || moving) { sweep.start(); }
-            else if (seconds && options.speed>0) { sweep.run(options.speed==1 ? 250 : 100); }
+            var begin=readStart;
+            var age=begin==null ? -1 : ms-begin;
+            var reading=age>=0 && age<5000 && options.night==FaceSettings.DAYLIGHT;
+            if (!reading) { readStart=null; }
+            options.spread=reading ? reveal(age) : 0.0;
+            var live=dynamicAt(ms-activeStart);
+            dc.drawBitmap(0,0,refreshFrame(clock,live,reading));
+            if (live) { mechanism(dc,ms-activeStart); }
+            if (reading) { Hands.paint(dc,clock,false,options,0); }
+            else if (live && over!=null) { dc.drawBitmap(0,0,over as Graphics.BufferedBitmapReference); }
+            var moving=wakeLight(dc,ms);
+            var seconds=options.seconds && options.night==FaceSettings.DAYLIGHT && !reading;
+            var speed=options.cadence();
+            if (live || moving || reading) { sweep.start(); }
+            else if (seconds && speed>0) { sweep.run(speed==1 ? 250 : 100); }
             else { sweep.stop(); }
-            if (seconds) { Hands.seconds(dc,sweep.angle(clock.sec,options.speed),accent,options.layout); }
+            if (seconds) { Hands.seconds(dc,sweep.angle(clock.sec,speed),accent,options.layout); }
         }
         Hands.pivot(dc, accent, options.metal, options.night != FaceSettings.DAYLIGHT);
     }

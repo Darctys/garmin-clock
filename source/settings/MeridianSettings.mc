@@ -9,6 +9,31 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
     function initialize(menu as WatchUi.Menu2) {
         Menu2InputDelegate.initialize();
         root = menu;
+        root.addItem(new WatchUi.MenuItem("Atelier 1.6","Готовые сочетания","Atelier",null));
+        root.addItem(new WatchUi.MenuItem("Развести стрелки","На 5 секунд","Read",null));
+        add("NightMode", Rez.Strings.TitleNightMode, [
+            Rez.Strings.ChoiceNightMode0,
+            Rez.Strings.ChoiceNightMode1,
+            Rez.Strings.ChoiceNightMode2,
+            Rez.Strings.ChoiceNightMode3
+        ]);
+        add("Glow", Rez.Strings.TitleGlow, [
+            Rez.Strings.ChoiceGlow0,
+            Rez.Strings.ChoiceGlow1,
+            Rez.Strings.ChoiceGlow2,
+            Rez.Strings.ChoiceGlow3,
+            Rez.Strings.ChoiceGlow4,
+            Rez.Strings.ChoiceGlow5,
+            Rez.Strings.ChoiceGlow6,
+            Rez.Strings.ChoiceGlow7,
+            Rez.Strings.ChoiceGlow8,
+            Rez.Strings.ChoiceGlow9
+        ]);
+        add("Profile", Rez.Strings.TitleProfile, [Rez.Strings.Profile0, Rez.Strings.Profile1, Rez.Strings.Profile2, Rez.Strings.Profile3]);
+        toggle("AutoEco",Rez.Strings.TitleAutoEco);
+        add("NightTrigger", Rez.Strings.TitleNightTrigger, [
+            Rez.Strings.ManualNight, Rez.Strings.SolarNight, Rez.Strings.SleepNight, Rez.Strings.CustomNight
+        ]);
         add("Layout", Rez.Strings.TitleLayout, [
             Rez.Strings.Layout0, Rez.Strings.Layout1, Rez.Strings.Layout2, Rez.Strings.Layout3,
             Rez.Strings.Layout4, Rez.Strings.Layout5, Rez.Strings.Layout6, Rez.Strings.Layout7
@@ -48,13 +73,31 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             Rez.Strings.ChoiceTexture14,
             Rez.Strings.ChoiceTexture15,
             Rez.Strings.ChoiceTexture16,
-            Rez.Strings.ChoiceTexture17
+            Rez.Strings.ChoiceTexture17,
+            Rez.Strings.ChoiceTexture18,
+            Rez.Strings.ChoiceTexture19,
+            Rez.Strings.ChoiceTexture20,
+            Rez.Strings.ChoiceTexture21,
+            Rez.Strings.ChoiceTexture22,
+            Rez.Strings.ChoiceTexture23,
+            Rez.Strings.ChoiceTexture24,
+            Rez.Strings.ChoiceTexture25
         ]);
+        add("Engine", Rez.Strings.TitleEngine, [Rez.Strings.Engine0, Rez.Strings.Engine1, Rez.Strings.Engine2, Rez.Strings.Engine3]);
+        percent("Depth",Rez.Strings.TitleDepth);
+        percent("Beam",Rez.Strings.TitleBeam);
+        add("Bearing", Rez.Strings.TitleBearing, [Rez.Strings.Bearing0, Rez.Strings.Bearing1, Rez.Strings.Bearing2, Rez.Strings.Bearing3, Rez.Strings.Bearing4, Rez.Strings.Bearing5, Rez.Strings.Bearing6, Rez.Strings.Bearing7, Rez.Strings.Bearing8]);
+        toggle("Dome",Rez.Strings.TitleDome);
+        percent("MarkLume",Rez.Strings.TitleMarkLume);
+        percent("HandLume",Rez.Strings.TitleHandLume);
+        toggle("DimLume",Rez.Strings.TitleDimLume);
         toggle("Touch", Rez.Strings.TitleTouch);
         toggle("LunarInfo", Rez.Strings.TitleLunarInfo);
         toggle("Balance", Rez.Strings.TitleBalance);
         add("HandFade", Rez.Strings.TitleSmart, [Rez.Strings.Fade0, Rez.Strings.Fade1,
-            Rez.Strings.Fade2, Rez.Strings.Fade3, Rez.Strings.Fade4]);
+            Rez.Strings.Fade2, Rez.Strings.Fade3, Rez.Strings.Fade4,
+            Rez.Strings.Fade5,
+            Rez.Strings.Fade6]);
         add("Speed", Rez.Strings.TitleSpeed, [Rez.Strings.Speed0, Rez.Strings.Speed1, Rez.Strings.Speed2]);
         add("HandStyle", Rez.Strings.TitleHandStyle, [
             Rez.Strings.ChoiceHandStyle0,
@@ -128,26 +171,8 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             Rez.Strings.ChoiceSubMode0,
             Rez.Strings.ChoiceSubMode1
         ]);
-        add("NightMode", Rez.Strings.TitleNightMode, [
-            Rez.Strings.ChoiceNightMode0,
-            Rez.Strings.ChoiceNightMode1,
-            Rez.Strings.ChoiceNightMode2,
-            Rez.Strings.ChoiceNightMode3
-        ]);
-        add("NightTrigger", Rez.Strings.TitleNightTrigger, [
-            Rez.Strings.ManualNight, Rez.Strings.SolarNight, Rez.Strings.SleepNight, Rez.Strings.CustomNight
-        ]);
         root.addItem(new WatchUi.MenuItem(Rez.Strings.TitleNightStart, FaceSettings.timeLabel("NightStart"), "NightStart", null));
         root.addItem(new WatchUi.MenuItem(Rez.Strings.TitleNightEnd, FaceSettings.timeLabel("NightEnd"), "NightEnd", null));
-        add("Glow", Rez.Strings.TitleGlow, [
-            Rez.Strings.ChoiceGlow0,
-            Rez.Strings.ChoiceGlow1,
-            Rez.Strings.ChoiceGlow2,
-            Rez.Strings.ChoiceGlow3,
-            Rez.Strings.ChoiceGlow4,
-            Rez.Strings.ChoiceGlow5,
-            Rez.Strings.ChoiceGlow6
-        ]);
         add("Left", Rez.Strings.TitleLeft, [
             Rez.Strings.ChoiceLeft0,
             Rez.Strings.ChoiceLeft1,
@@ -190,10 +215,18 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             if (item instanceof WatchUi.ToggleMenuItem) {
                 item.setEnabled(Properties.getValue(key) as Boolean);
             } else if (item != null) {
+                if (choices[key]==null) {
+                    item.setSubLabel(Properties.getValue(key).toString()+"%");
+                    continue;
+                }
                 var labels = choices[key] as Array<ResourceId>;
                 item.setSubLabel(labels[Properties.getValue(key) as Number]);
             }
         }
+    }
+
+    private function percent(key as String,title as ResourceId) as Void {
+        root.addItem(new WatchUi.MenuItem(title,Properties.getValue(key).toString()+"%",key,null));
     }
 
     private function toggle(key as String, title as ResourceId) as Void {
@@ -207,6 +240,21 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
 
     function onSelect(item as WatchUi.MenuItem) as Void {
         var key = item.getId() as Lang.String;
+        if (key.equals("Read")) {
+            FaceSettings.readRequested=true;
+            WatchUi.popView(WatchUi.SLIDE_RIGHT);
+            WatchUi.requestUpdate();
+            return;
+        }
+        if (key.equals("Atelier")) {
+            var gallery16 = new WatchUi.Menu2({:title=>"Atelier 1.6"});
+            var names16=["Лазурит","Тигровый глаз","Оникс Skeleton","Нефрит","Ледяной кристалл","Эмаль Grand Feu","Чёрный перламутр","Метеорит Pro"];
+            for (var j=0;j<names16.size();j++) {
+                gallery16.addItem(new WatchUi.MenuItem(names16[j],null,j+8,null));
+            }
+            WatchUi.pushView(gallery16,new CollectionChoice(self),WatchUi.SLIDE_LEFT);
+            return;
+        }
         if (key.equals("Collection")) {
             var gallery = new WatchUi.Menu2({:title=>"Коллекция 1.5"});
             var names = choices["Layout"] as Array<ResourceId>;
@@ -226,6 +274,10 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
         }
         if (item instanceof WatchUi.ToggleMenuItem) {
             FaceSettings.save(key, item.isEnabled());
+            return;
+        }
+        if (choices[key]==null) {
+            new PercentPicker(item).open();
             return;
         }
         var options = choices[key] as Lang.Array<Lang.ResourceId>;
@@ -260,7 +312,9 @@ class CollectionChoice extends WatchUi.Menu2InputDelegate {
         parent = owner;
     }
     function onSelect(item as WatchUi.MenuItem) as Void {
-        Styles.collection(item.getId() as Number);
+        var index=item.getId() as Number;
+        if (index>=8) { Styles.atelier(index-8); }
+        else { Styles.collection(index); }
         parent.refreshStyle();
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
