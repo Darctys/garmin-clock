@@ -9,12 +9,24 @@
   <bitmap id="Texture5" filename="texture5.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Texture6" filename="texture6.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Bezel" filename="bezel.png" dithering="none"/>
-  <bitmap id="Counter" filename="counter.png" dithering="none"/>
-  <bitmap id="Counter6" filename="counter6.png" dithering="none"/>
-  <bitmap id="Counter7" filename="counter7.png" dithering="none"/>
-  <bitmap id="Counter8" filename="counter8.png" dithering="none"/>
-  <bitmap id="Counter9" filename="counter9.png" dithering="none"/>
-  <bitmap id="Counter10" filename="counter10.png" dithering="none"/>
-  <bitmap id="Counter11" filename="counter11.png" dithering="none"/>
-  <bitmap id="Counter12" filename="counter12.png" dithering="none"/>
+  <bitmap id="Texture7" filename="texture7.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture8" filename="texture8.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture9" filename="texture9.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture10" filename="texture10.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture11" filename="texture11.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture12" filename="texture12.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture13" filename="texture13.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture14" filename="texture14.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Lathe" filename="lathe.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Satin" filename="satin.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Soft" filename="soft.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Studio" filename="studio.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Flecks" filename="flecks.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Metal0" filename="metal0.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Metal1" filename="metal1.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Metal2" filename="metal2.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Metal3" filename="metal3.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Metal4" filename="metal4.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="SweepSoft" filename="sweep-soft.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="SweepStudio" filename="sweep-studio.png" packingFormat="png" automaticPalette="false" dithering="none"/>
 </resources>

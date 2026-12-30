@@ -8,6 +8,8 @@ import Toybox.WatchUi;
 class MeridianFace extends WatchUi.WatchFace {
     private var data as FaceData;
     private var dial as Dial;
+    private var wakeStart as Number or Null = null;
+    private var reflection as Graphics.BitmapType or Null = null;
     private var sweep as SecondSweep = new SecondSweep();
     private var options as FaceOptions;
     private var sleeping as Boolean = false;
@@ -28,24 +30,48 @@ class MeridianFace extends WatchUi.WatchFace {
 
     function onHide() as Void {
         sweep.stop();
+        wakeStart = null;
+        reflection = null;
         frame = null;
     }
 
     function onEnterSleep() as Void {
         sleeping = true;
         sweep.stop();
+        wakeStart = null;
+        reflection = null;
         frame = null;
         WatchUi.requestUpdate();
     }
 
     function onExitSleep() as Void {
         sleeping = false;
+        wakeStart = System.getTimer();
         scheduleKey = -1;
         minuteKey = -1;
         WatchUi.requestUpdate();
     }
 
-    // The timer only moves the seconds hand. Rebuild the rest on demand.
+    // Connect IQ signals wake, but provides no wrist angle to a watch face.
+    function wakeLight(dc as Graphics.Dc, now as Number) as Boolean {
+        var start = wakeStart;
+        if (start == null) { return false; }
+        var age = now-start;
+        if (age<0 || age>=1400 || options.night!=FaceSettings.DAYLIGHT ||
+            options.lighting==0 || !sweep.start()) {
+            wakeStart = null;
+            reflection = null;
+            return false;
+        }
+        if (reflection==null) {
+            var id = options.lighting==1 ? Rez.Drawables.SweepSoft : Rez.Drawables.SweepStudio;
+            reflection = WatchUi.loadResource(id) as Graphics.BitmapType;
+        }
+        dc.drawBitmap(-260+age*714/1400,0,reflection as Graphics.BitmapType);
+        return true;
+    }
+
+    // Geometry and shadows stay cached during the seconds sweep and wake reflection.
     private function refreshFrame(clock as System.ClockTime) as Graphics.BufferedBitmapReference {
         var now = Time.now();
         var key = now.value() / 60;
@@ -64,6 +90,7 @@ class MeridianFace extends WatchUi.WatchFace {
         canvas.setAntiAlias(true);
         dial.paint(canvas, date, options);
         Hands.paint(canvas, clock, false, options, options.night == FaceSettings.DAYLIGHT ? 0 : accent);
+        dial.glass(canvas, options);
         minuteKey = key;
         rendered = FaceSettings.revision;
         frame = cached;
@@ -89,9 +116,10 @@ class MeridianFace extends WatchUi.WatchFace {
             Hands.paint(dc, clock, true, options, options.night == FaceSettings.DAYLIGHT ? 0 : accent);
         } else {
             dc.drawBitmap(0, 0, refreshFrame(clock));
+            var moving = wakeLight(dc,System.getTimer());
             if (options.seconds && options.night == FaceSettings.DAYLIGHT) {
                 Hands.seconds(dc, sweep.angle(clock.sec), accent);
-            } else {
+            } else if (!moving) {
                 sweep.stop();
             }
         }

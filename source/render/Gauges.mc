@@ -11,24 +11,34 @@ class Gauges {
     private var ink as Number = Draw.PAPER;
     private var metal as Number = 0;
     private var night as Boolean = false;
-    private var counterTheme as Number = -1;
-    private const counters as Array<ResourceId> = [
-        Rez.Drawables.Counter6, Rez.Drawables.Counter7, Rez.Drawables.Counter8,
-        Rez.Drawables.Counter9, Rez.Drawables.Counter10, Rez.Drawables.Counter11,
-        Rez.Drawables.Counter12
+    private var surface as Number = -1;
+    private var ticks as Boolean = true;
+    private var analog as Boolean = false;
+    private var ring as Number = 2;
+    private var theme as Number = 0;
+    private var shared as Number = 0;
+    private var lightDial as Boolean = false;
+    private var fill as Number = 0;
+    private const colors as Array<Number> = [0,0x101217,0xf4ecd6,0x102c47,0x082d24,0x383b40];
+    private const themes as Array<Number> = [
+        0x151c24,0x151c24,0x151c24,0x151c24,0x151c24,0x151c24,
+        0x25282c,0xf4dba0,0x07241d,0xcae8f3,0x140f12,0x131518,0xf1ecd8
     ];
 
-    function configure(theme as Number, color as Number, isNight as Boolean, finish as Number) as Void {
-        metal = finish;
+    function configure(options as FaceOptions, color as Number, isNight as Boolean) as Void {
+        metal = options.metal;
         night = isNight;
         accent = color;
-        var light = theme == FaceSettings.CHAMPAGNE || theme == FaceSettings.ICE_BLUE ||
-                    theme == FaceSettings.REVERSE;
-        ink = night ? color : (light ? Draw.INK : Draw.PAPER);
-        if (!night && theme != counterTheme) {
-            var id = theme < FaceSettings.TITANIUM ? Rez.Drawables.Counter : counters[theme-6];
+        ticks = night || options.subTicks==1;
+        analog = !night && options.subMode==1;
+        ring = options.subRing;
+        theme = options.theme;
+        shared = options.subColor;
+        lightDial = options.lightDial();
+        if (!night && surface != options.subSurface) {
+            var id = options.subSurface==1 ? Rez.Drawables.Lathe : Rez.Drawables.Satin;
             counter = WatchUi.loadResource(id) as Graphics.BitmapType;
-            counterTheme = theme;
+            surface = options.subSurface;
         }
     }
 
@@ -42,6 +52,7 @@ class Gauges {
         x as Number,
         y as Number,
         metric as MetricValue,
+        id as FaceSettings.Metric,
         secondRow as Boolean
     ) as Void {
         var ratio = metric.ratio;
@@ -50,28 +61,46 @@ class Gauges {
             dc.setPenWidth(1);
             dc.setStroke(ink | 0x66000000);
             dc.drawCircle(x,y,61);
-            for (var j = -12; j <= 12; j++) {
-                var major = j % 3 == 0;
-                Draw.stroke(dc,x,y,j*10,major ? 48 : 52,56,major ? 2.5 : 1.5,ink | 0x99000000);
-            }
         } else {
-            dc.drawBitmap(x - 64, y - 64, counter as Graphics.BitmapType);
-            dc.setPenWidth(3);
-            dc.setStroke(FaceSettings.shadows[metal] | 0xff000000);
-            dc.drawCircle(x,y,62);
-            dc.setPenWidth(1);
-            dc.setStroke(FaceSettings.highlights[metal] | 0xff000000);
-            dc.drawCircle(x,y,63);
-            dc.setPenWidth(2);
-            dc.setStroke(metal==4 ? 0x55ffffff : 0xbfffffff);
-            dc.drawArc(x,y,62,Graphics.ARC_COUNTER_CLOCKWISE,108,146);
-            dc.drawArc(x,y,62,Graphics.ARC_COUNTER_CLOCKWISE,298,316);
-            dc.setStroke(0x77000000);
-            dc.drawArc(x,y,62,Graphics.ARC_COUNTER_CLOCKWISE,205,257);
+            Draw.disk(dc,x,y,61,fill);
+            dc.drawBitmap(x-64,y-64,counter as Graphics.BitmapType);
+            if (ring>0) {
+                var width = ring==1 ? 1 : (ring==2 ? 3 : 5);
+                var r = ring==3 ? 61 : 62;
+                dc.setPenWidth(width);
+                dc.setStroke((ring==1 ? FaceSettings.highlights[metal] : FaceSettings.shadows[metal]) | 0xff000000);
+                dc.drawCircle(x,y,r);
+                dc.setPenWidth(1);
+                dc.setStroke(FaceSettings.highlights[metal] | 0xff000000);
+                if (ring>1) { dc.drawCircle(x,y,63); }
+                dc.setPenWidth(width);
+                dc.setStroke(metal==4 ? 0x55ffffff : 0xbfffffff);
+                dc.drawArc(x,y,r,Graphics.ARC_COUNTER_CLOCKWISE,108,146);
+                dc.drawArc(x,y,r,Graphics.ARC_COUNTER_CLOCKWISE,298,316);
+                dc.setStroke(0x77000000);
+                dc.drawArc(x,y,r,Graphics.ARC_COUNTER_CLOCKWISE,205,257);
+            }
+        }
+        if (ticks) {
+            for (var j=-12; j<=12; j++) {
+                var major = j%3==0;
+                Draw.stroke(dc,x,y,j*10,major ? 48 : 52,56,major ? 2.5 : 1.5,ink | (night ? 0x99000000 : 0xdf000000));
+            }
         }
         if (ratio != null) {
             var pos = ratio > 1 ? 1 : (ratio < 0 ? 0 : ratio);
-            Draw.stroke(dc, x, y, pos * 240 - 120, 36, 59, 4, accent);
+            var angle = pos*240-120;
+            if (analog && !secondRow) {
+                var heart = id==FaceSettings.HEART;
+                Draw.label(dc,x-28,y+32,heart ? "30" : "0",fonts.detailFont,ink);
+                Draw.label(dc,x+28,y+32,heart ? "200" : "100",fonts.detailFont,ink);
+                Draw.stroke(dc,x,y,angle,-7,53,5,ink);
+                Draw.stroke(dc,x,y,angle,-7,53,3,accent);
+                Draw.disk(dc,x,y,6,ink);
+                Draw.disk(dc,x,y,4,accent);
+                return;
+            }
+            Draw.stroke(dc,x,y,angle,36,59,4,accent);
         }
         if (secondRow) {
             Draw.calories(dc, y+33, ink, data.calorieText, fonts.titleFont, night);
@@ -118,11 +147,16 @@ class Gauges {
         x as Number,
         y as Number,
         id as FaceSettings.Metric,
-        secondRow as Boolean
+        secondRow as Boolean,
+        background as Number
     ) as Void {
+        var choice = background==0 ? shared : background;
+        if (choice==6) { choice = lightDial ? 1 : 2; }
+        fill = choice==0 ? themes[theme] : colors[choice];
+        ink = night ? accent : ((fill & 0x800000)!=0 ? Draw.INK : Draw.PAPER);
         if (id == FaceSettings.OFF) { return; }
         var metric = new MetricValue(id, data);
-        gauge(dc, x, y, metric, secondRow);
+        gauge(dc, x, y, metric, id, secondRow);
         drawUnit(dc, x, y + (secondRow ? 10 : 22), id, metric);
     }
 }

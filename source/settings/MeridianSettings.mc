@@ -9,6 +9,7 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
     function initialize(menu as WatchUi.Menu2) {
         Menu2InputDelegate.initialize();
         root = menu;
+        root.addItem(new WatchUi.MenuItem("Мои стили", "7 готовых и 5 своих", "Styles", null));
         add("DialColor", Rez.Strings.TitleDialColor, [
             Rez.Strings.ChoiceDialColor0,
             Rez.Strings.ChoiceDialColor1,
@@ -31,7 +32,15 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             Rez.Strings.ChoiceTexture3,
             Rez.Strings.ChoiceTexture4,
             Rez.Strings.ChoiceTexture5,
-            Rez.Strings.ChoiceTexture6
+            Rez.Strings.ChoiceTexture6,
+            Rez.Strings.ChoiceTexture7,
+            Rez.Strings.ChoiceTexture8,
+            Rez.Strings.ChoiceTexture9,
+            Rez.Strings.ChoiceTexture10,
+            Rez.Strings.ChoiceTexture11,
+            Rez.Strings.ChoiceTexture12,
+            Rez.Strings.ChoiceTexture13,
+            Rez.Strings.ChoiceTexture14
         ]);
         add("HandStyle", Rez.Strings.TitleHandStyle, [
             Rez.Strings.ChoiceHandStyle0,
@@ -56,6 +65,53 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             Rez.Strings.ChoiceAccent4,
             Rez.Strings.ChoiceAccent5,
             Rez.Strings.ChoiceAccent6
+        ]);
+        add("Markers", Rez.Strings.TitleMarkers, [
+            Rez.Strings.ChoiceMarkers0,
+            Rez.Strings.ChoiceMarkers1,
+            Rez.Strings.ChoiceMarkers2,
+            Rez.Strings.ChoiceMarkers3,
+            Rez.Strings.ChoiceMarkers4,
+            Rez.Strings.ChoiceMarkers5,
+            Rez.Strings.ChoiceMarkers6
+        ]);
+        add("Lighting", Rez.Strings.TitleLighting, [
+            Rez.Strings.ChoiceLighting0,
+            Rez.Strings.ChoiceLighting1,
+            Rez.Strings.ChoiceLighting2
+        ]);
+        add("SubColor", Rez.Strings.TitleSubColor, [
+            Rez.Strings.ChoiceSubColor0,
+            Rez.Strings.ChoiceSubColor1,
+            Rez.Strings.ChoiceSubColor2,
+            Rez.Strings.ChoiceSubColor3,
+            Rez.Strings.ChoiceSubColor4,
+            Rez.Strings.ChoiceSubColor5,
+            Rez.Strings.ChoiceSubColor6
+        ]);
+        var backgrounds = [Rez.Strings.SharedBackground, Rez.Strings.ChoiceSubColor1,
+            Rez.Strings.ChoiceSubColor2, Rez.Strings.ChoiceSubColor3, Rez.Strings.ChoiceSubColor4,
+            Rez.Strings.ChoiceSubColor5, Rez.Strings.ChoiceSubColor6] as Array<ResourceId>;
+        add("SubLeft", Rez.Strings.TitleSubLeft, backgrounds);
+        add("SubRight", Rez.Strings.TitleSubRight, backgrounds);
+        add("SubBottom", Rez.Strings.TitleSubBottom, backgrounds);
+        add("SubSurface", Rez.Strings.TitleSubSurface, [
+            Rez.Strings.ChoiceSubSurface0,
+            Rez.Strings.ChoiceSubSurface1
+        ]);
+        add("SubRing", Rez.Strings.TitleSubRing, [
+            Rez.Strings.ChoiceSubRing0,
+            Rez.Strings.ChoiceSubRing1,
+            Rez.Strings.ChoiceSubRing2,
+            Rez.Strings.ChoiceSubRing3
+        ]);
+        add("SubTicks", Rez.Strings.TitleSubTicks, [
+            Rez.Strings.ChoiceSubTicks0,
+            Rez.Strings.ChoiceSubTicks1
+        ]);
+        add("SubMode", Rez.Strings.TitleSubMode, [
+            Rez.Strings.ChoiceSubMode0,
+            Rez.Strings.ChoiceSubMode1
         ]);
         add("NightMode", Rez.Strings.TitleNightMode, [
             Rez.Strings.ChoiceNightMode0,
@@ -110,6 +166,21 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
         toggle("Seconds", Rez.Strings.TitleSeconds);
     }
 
+    function refreshStyle() as Void {
+        for (var i=0; i<Styles.keys.size(); i++) {
+            var key = Styles.keys[i];
+            var index = root.findItemById(key);
+            if (index < 0) { continue; }
+            var item = root.getItem(index);
+            if (item instanceof WatchUi.ToggleMenuItem) {
+                item.setEnabled(Properties.getValue(key) as Boolean);
+            } else if (item != null) {
+                var labels = choices[key] as Array<ResourceId>;
+                item.setSubLabel(labels[Properties.getValue(key) as Number]);
+            }
+        }
+    }
+
     private function toggle(key as String, title as ResourceId) as Void {
         root.addItem(new WatchUi.ToggleMenuItem(title, null, key, Properties.getValue(key) as Lang.Boolean, null));
     }
@@ -121,6 +192,10 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
 
     function onSelect(item as WatchUi.MenuItem) as Void {
         var key = item.getId() as Lang.String;
+        if (key.equals("Styles")) {
+            new StyleMenu(self).open();
+            return;
+        }
         if (key.equals("NightStart") || key.equals("NightEnd")) {
             new NightPicker(item).open();
             return;

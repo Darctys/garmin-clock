@@ -21,6 +21,16 @@
     <property id="NightStartMinute" type="number">0</property>
     <property id="NightEndHour" type="number">7</property>
     <property id="NightEndMinute" type="number">0</property>
+    <property id="Markers" type="number">0</property>
+    <property id="Lighting" type="number">1</property>
+    <property id="SubColor" type="number">0</property>
+    <property id="SubSurface" type="number">1</property>
+    <property id="SubRing" type="number">2</property>
+    <property id="SubTicks" type="number">1</property>
+    <property id="SubMode" type="number">0</property>
+    <property id="SubLeft" type="number">0</property>
+    <property id="SubRight" type="number">0</property>
+    <property id="SubBottom" type="number">0</property>
   </properties>
   <settings>
     <setting propertyKey="@Properties.DialColor" title="@Strings.TitleDialColor">
@@ -49,6 +59,14 @@
         <listEntry value="4">@Strings.ChoiceTexture4</listEntry>
         <listEntry value="5">@Strings.ChoiceTexture5</listEntry>
         <listEntry value="6">@Strings.ChoiceTexture6</listEntry>
+        <listEntry value="7">@Strings.ChoiceTexture7</listEntry>
+        <listEntry value="8">@Strings.ChoiceTexture8</listEntry>
+        <listEntry value="9">@Strings.ChoiceTexture9</listEntry>
+        <listEntry value="10">@Strings.ChoiceTexture10</listEntry>
+        <listEntry value="11">@Strings.ChoiceTexture11</listEntry>
+        <listEntry value="12">@Strings.ChoiceTexture12</listEntry>
+        <listEntry value="13">@Strings.ChoiceTexture13</listEntry>
+        <listEntry value="14">@Strings.ChoiceTexture14</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.HandStyle" title="@Strings.TitleHandStyle">
@@ -187,6 +205,94 @@
     <setting propertyKey="@Properties.Seconds" title="@Strings.TitleSeconds">
       <settingConfig type="boolean" />
     </setting>
+    <setting propertyKey="@Properties.Markers" title="@Strings.TitleMarkers">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceMarkers0</listEntry>
+        <listEntry value="1">@Strings.ChoiceMarkers1</listEntry>
+        <listEntry value="2">@Strings.ChoiceMarkers2</listEntry>
+        <listEntry value="3">@Strings.ChoiceMarkers3</listEntry>
+        <listEntry value="4">@Strings.ChoiceMarkers4</listEntry>
+        <listEntry value="5">@Strings.ChoiceMarkers5</listEntry>
+        <listEntry value="6">@Strings.ChoiceMarkers6</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Lighting" title="@Strings.TitleLighting">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceLighting0</listEntry>
+        <listEntry value="1">@Strings.ChoiceLighting1</listEntry>
+        <listEntry value="2">@Strings.ChoiceLighting2</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SubColor" title="@Strings.TitleSubColor">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceSubColor0</listEntry>
+        <listEntry value="1">@Strings.ChoiceSubColor1</listEntry>
+        <listEntry value="2">@Strings.ChoiceSubColor2</listEntry>
+        <listEntry value="3">@Strings.ChoiceSubColor3</listEntry>
+        <listEntry value="4">@Strings.ChoiceSubColor4</listEntry>
+        <listEntry value="5">@Strings.ChoiceSubColor5</listEntry>
+        <listEntry value="6">@Strings.ChoiceSubColor6</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SubSurface" title="@Strings.TitleSubSurface">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceSubSurface0</listEntry>
+        <listEntry value="1">@Strings.ChoiceSubSurface1</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SubRing" title="@Strings.TitleSubRing">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceSubRing0</listEntry>
+        <listEntry value="1">@Strings.ChoiceSubRing1</listEntry>
+        <listEntry value="2">@Strings.ChoiceSubRing2</listEntry>
+        <listEntry value="3">@Strings.ChoiceSubRing3</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SubTicks" title="@Strings.TitleSubTicks">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceSubTicks0</listEntry>
+        <listEntry value="1">@Strings.ChoiceSubTicks1</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SubMode" title="@Strings.TitleSubMode">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceSubMode0</listEntry>
+        <listEntry value="1">@Strings.ChoiceSubMode1</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SubLeft" title="@Strings.TitleSubLeft">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.SharedBackground</listEntry>
+        <listEntry value="1">@Strings.ChoiceSubColor1</listEntry>
+        <listEntry value="2">@Strings.ChoiceSubColor2</listEntry>
+        <listEntry value="3">@Strings.ChoiceSubColor3</listEntry>
+        <listEntry value="4">@Strings.ChoiceSubColor4</listEntry>
+        <listEntry value="5">@Strings.ChoiceSubColor5</listEntry>
+        <listEntry value="6">@Strings.ChoiceSubColor6</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SubRight" title="@Strings.TitleSubRight">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.SharedBackground</listEntry>
+        <listEntry value="1">@Strings.ChoiceSubColor1</listEntry>
+        <listEntry value="2">@Strings.ChoiceSubColor2</listEntry>
+        <listEntry value="3">@Strings.ChoiceSubColor3</listEntry>
+        <listEntry value="4">@Strings.ChoiceSubColor4</listEntry>
+        <listEntry value="5">@Strings.ChoiceSubColor5</listEntry>
+        <listEntry value="6">@Strings.ChoiceSubColor6</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SubBottom" title="@Strings.TitleSubBottom">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.SharedBackground</listEntry>
+        <listEntry value="1">@Strings.ChoiceSubColor1</listEntry>
+        <listEntry value="2">@Strings.ChoiceSubColor2</listEntry>
+        <listEntry value="3">@Strings.ChoiceSubColor3</listEntry>
+        <listEntry value="4">@Strings.ChoiceSubColor4</listEntry>
+        <listEntry value="5">@Strings.ChoiceSubColor5</listEntry>
+        <listEntry value="6">@Strings.ChoiceSubColor6</listEntry>
+      </settingConfig>
+    </setting>
   </settings>
   <strings>
     <string id="TitleDialColor">Цвет циферблата</string>
@@ -299,5 +405,51 @@
     <string id="TitleNightStartMinute">Начало ночи, минуты</string>
     <string id="TitleNightEndHour">Конец ночи, часы</string>
     <string id="TitleNightEndMinute">Конец ночи, минуты</string>
+    <string id="TitleMarkers">Часовые метки</string>
+    <string id="ChoiceMarkers0">Классика</string>
+    <string id="ChoiceMarkers1">Дайвер</string>
+    <string id="ChoiceMarkers2">Римские</string>
+    <string id="ChoiceMarkers3">Арабские</string>
+    <string id="ChoiceMarkers4">Explorer</string>
+    <string id="ChoiceMarkers5">Ромбы</string>
+    <string id="ChoiceMarkers6">Минимализм</string>
+    <string id="TitleLighting">Свет на стекле</string>
+    <string id="ChoiceLighting0">Выключен</string>
+    <string id="ChoiceLighting1">Мягкий</string>
+    <string id="ChoiceLighting2">Студийный</string>
+    <string id="TitleSubColor">Фон малых шкал</string>
+    <string id="ChoiceSubColor0">В цвет темы</string>
+    <string id="ChoiceSubColor1">Чёрный</string>
+    <string id="ChoiceSubColor2">Слоновая кость</string>
+    <string id="ChoiceSubColor3">Синий</string>
+    <string id="ChoiceSubColor4">Зелёный</string>
+    <string id="ChoiceSubColor5">Графит</string>
+    <string id="ChoiceSubColor6">Panda</string>
+    <string id="TitleSubSurface">Фактура шкал</string>
+    <string id="ChoiceSubSurface0">Сатин</string>
+    <string id="ChoiceSubSurface1">Концентрическая</string>
+    <string id="TitleSubRing">Ободки шкал</string>
+    <string id="ChoiceSubRing0">Без ободков</string>
+    <string id="ChoiceSubRing1">Тонкие</string>
+    <string id="ChoiceSubRing2">Классические</string>
+    <string id="ChoiceSubRing3">Широкие</string>
+    <string id="TitleSubTicks">Деления шкал</string>
+    <string id="ChoiceSubTicks0">Выключены</string>
+    <string id="ChoiceSubTicks1">Включены</string>
+    <string id="TitleSubMode">Показания шкал</string>
+    <string id="ChoiceSubMode0">Цифры</string>
+    <string id="ChoiceSubMode1">Стрелки</string>
+    <string id="ChoiceTexture7">Meteorite</string>
+    <string id="ChoiceTexture8">Aventurine</string>
+    <string id="ChoiceTexture9">Snow</string>
+    <string id="ChoiceTexture10">Tapisserie</string>
+    <string id="ChoiceTexture11">Forged Carbon</string>
+    <string id="ChoiceTexture12">Linen</string>
+    <string id="ChoiceTexture13">Sandstone</string>
+    <string id="ChoiceTexture14">Damascus</string>
+    <string id="SharedBackground">Общий фон шкал</string>
+    <string id="TitleSubLeft">Фон слева</string>
+    <string id="TitleSubRight">Фон справа</string>
+    <string id="TitleSubBottom">Фон снизу</string>
   </strings>
 </resources>

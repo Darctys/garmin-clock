@@ -1,0 +1,133 @@
+import Toybox.Application.Properties;
+import Toybox.Application.Storage;
+import Toybox.Lang;
+import Toybox.WatchUi;
+
+module Styles {
+    // The last two fields encode toggles. Do not persist metrics or sleep schedules.
+    const keys as Array<String> = [
+        "DialColor","Texture","HandStyle","Metal","Accent","Markers","Lighting",
+        "SubColor","SubSurface","SubRing","SubTicks","SubMode","Rim","Seconds","SubLeft","SubRight","SubBottom"
+    ];
+    const counts as Array<Number> = [13,15,6,5,7,7,3,7,2,4,2,2,2,2,7,7,7];
+    const names as Array<String> = [
+        "Meteorite","British Classic","Midnight","Arctic","Vintage 73","Racing","Deep Ocean"
+    ];
+    const presets as Array<Array<Number>> = [
+        [8,7,0,1,6,0,1,1,1,2,1,0,0,1,0,0,0],
+        [8,3,0,1,6,4,1,0,1,1,1,0,0,1,0,0,0],
+        [10,8,4,2,6,5,1,1,0,1,0,0,0,1,0,0,0],
+        [9,9,2,0,6,6,2,6,1,1,1,0,0,1,0,0,0],
+        [0,12,4,3,0,2,1,2,0,1,0,0,0,1,0,0,0],
+        [3,11,1,0,0,3,1,1,1,3,1,1,1,1,0,0,0],
+        [2,10,2,0,6,1,2,3,1,2,1,0,0,1,0,0,0]
+    ];
+
+    function current() as Array<Number> {
+        var values = [] as Array<Number>;
+        for (var i=0; i<keys.size(); i++) {
+            var v = Properties.getValue(keys[i]);
+            if (v instanceof Boolean) { values.add(v ? 1 : 0); }
+            else { values.add(v as Number); }
+        }
+        return values;
+    }
+
+    function valid(values as Array<Number>) as Boolean {
+        if (values.size()!=keys.size()) { return false; }
+        for (var i=0; i<keys.size(); i++) {
+            if (values[i]<0 || values[i]>=counts[i]) { return false; }
+        }
+        return true;
+    }
+
+    function apply(values as Array<Number>) as Void {
+        if (!valid(values)) { return; }
+        for (var i=0; i<keys.size(); i++) {
+            if (Properties.getValue(keys[i]) instanceof Boolean) {
+                Properties.setValue(keys[i],values[i]==1);
+            } else {
+                Properties.setValue(keys[i],values[i]);
+            }
+        }
+        FaceSettings.invalidate();
+    }
+
+    function save(slot as Number) as Void {
+        var data = [] as Array<Storage.ValueType>;
+        var values = current();
+        for (var i=0; i<values.size(); i++) { data.add(values[i]); }
+        Storage.setValue("style1_"+slot,data);
+    }
+
+    function read(slot as Number) as Array<Number> or Null {
+        var stored = Storage.getValue("style1_"+slot);
+        if (!(stored instanceof Array)) { return null; }
+        var values = stored as Array<Number>;
+        return valid(values) ? values : null;
+    }
+}
+
+class StyleMenu extends WatchUi.Menu2InputDelegate {
+    private var parent as MeridianSettings;
+    private var slot as Number = 0;
+    private var selected as WatchUi.MenuItem or Null = null;
+
+    function initialize(owner as MeridianSettings) {
+        Menu2InputDelegate.initialize();
+        parent = owner;
+    }
+
+    function open() as Void {
+        var menu = new WatchUi.Menu2({:title=>"Мои стили"});
+        for (var i=0; i<Styles.names.size(); i++) {
+            menu.addItem(new WatchUi.MenuItem(Styles.names[i],null,i,null));
+        }
+        for (var i=1; i<=5; i++) {
+            menu.addItem(new WatchUi.MenuItem("Стиль "+i,Styles.read(i)==null ? "Пусто" : "Сохранён",-i,null));
+        }
+        WatchUi.pushView(menu,self,WatchUi.SLIDE_LEFT);
+    }
+
+    function onSelect(item as WatchUi.MenuItem) as Void {
+        var id = item.getId() as Number;
+        if (id>=0) {
+            Styles.apply(Styles.presets[id]);
+            parent.refreshStyle();
+            WatchUi.popView(WatchUi.SLIDE_RIGHT);
+            return;
+        }
+        slot = -id;
+        selected = item;
+        var actions = new WatchUi.Menu2({:title=>item.getLabel()});
+        var empty = Styles.read(slot)==null;
+        if (!empty) { actions.addItem(new WatchUi.MenuItem("Применить",null,0,null)); }
+        actions.addItem(new WatchUi.MenuItem(empty ? "Сохранить" : "Перезаписать","Текущий вид",1,null));
+        WatchUi.pushView(actions,new SlotAction(self),WatchUi.SLIDE_LEFT);
+    }
+
+    function finish(saveStyle as Boolean) as Void {
+        if (saveStyle) {
+            Styles.save(slot);
+            (selected as WatchUi.MenuItem).setSubLabel("Сохранён");
+        } else {
+            var values = Styles.read(slot);
+            if (values != null) {
+                Styles.apply(values);
+                parent.refreshStyle();
+            }
+        }
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+    }
+}
+
+class SlotAction extends WatchUi.Menu2InputDelegate {
+    private var owner as StyleMenu;
+    function initialize(menu as StyleMenu) {
+        Menu2InputDelegate.initialize();
+        owner = menu;
+    }
+    function onSelect(item as WatchUi.MenuItem) as Void {
+        owner.finish((item.getId() as Number)==1);
+    }
+}

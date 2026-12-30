@@ -50,7 +50,17 @@ function dialLayouts(logger as Test.Logger) as Boolean {
     for (var i = 0; i < 26; i++) {
         options.night = FaceSettings.DAYLIGHT;
         options.accent = 6;
-        options.texture = i % 7;
+        options.texture = i % 15;
+        options.markers = i % 7;
+        options.lighting = i % 3;
+        options.subMode = i % 2;
+        options.subColor = (i/2) % 7;
+        options.subLeft = i%7;
+        options.subRight = (i+3)%7;
+        options.subBottom = (i+5)%7;
+        options.subSurface = (i/3) % 2;
+        options.subRing = i % 4;
+        options.subTicks = (i/4) % 2;
         options.handStyle = i % 6;
         options.metal = i % 5;
         options.theme = i / 2;
@@ -62,6 +72,7 @@ function dialLayouts(logger as Test.Logger) as Boolean {
         data.refresh(date, 0, options, i == 0);
         dial.paint(dc, date, options);
         Hands.paint(dc, Toybox.System.getClockTime(), false, options, 0);
+        dial.glass(dc,options);
     }
     return true;
 }
@@ -153,5 +164,59 @@ function garminSchedules(logger as Test.Logger) as Boolean {
     options.trigger = FaceSettings.SLEEP_PLAN;
     mode = NightSchedule.resolve(options, 720);
     Test.assert(mode == FaceSettings.DATE_ONLY || mode == FaceSettings.DAYLIGHT);
+    return true;
+}
+
+(:test)
+function styleRoundTrip(logger as Test.Logger) as Boolean {
+    var original = Styles.current();
+    var metric = new FaceOptions().left;
+    try {
+        // Use an isolated key so the five watch slots are never touched by tests.
+        Styles.save(99);
+        for (var i=0; i<Styles.presets.size(); i++) {
+            var expected = Styles.presets[i];
+            Test.assert(Styles.valid(expected));
+            Styles.apply(expected);
+            var actual = Styles.current();
+            for (var j=0; j<actual.size(); j++) { Test.assertEqual(expected[j],actual[j]); }
+            Test.assertEqual(metric,new FaceOptions().left);
+        }
+        var saved = Styles.read(99) as Array<Number>;
+        Styles.apply(saved);
+        var restored = Styles.current();
+        for (var i=0; i<original.size(); i++) { Test.assertEqual(original[i],restored[i]); }
+    } finally {
+        Styles.apply(original);
+        Toybox.Application.Storage.deleteValue("style1_99");
+    }
+    return true;
+}
+
+(:test)
+function wakeReflection(logger as Test.Logger) as Boolean {
+    var frame = Graphics.createBufferedBitmap({:width=>454,:height=>454});
+    var dc = (frame.get() as Graphics.BufferedBitmap).getDc();
+    var saved = Styles.current();
+    var night = Toybox.Application.Properties.getValue("NightMode") as Number;
+    try {
+        FaceSettings.save("Seconds",false);
+        for (var i=0; i<4; i++) {
+            FaceSettings.save("Lighting",i==3 ? 2 : i);
+            FaceSettings.save("NightMode",i==3 ? 1 : 0);
+            var face = new MeridianFace();
+            face.onEnterSleep();
+            face.onExitSleep();
+            var now = Toybox.System.getTimer();
+            Test.assertEqual(i==1 || i==2,face.wakeLight(dc,now+700));
+            Test.assert(!face.wakeLight(dc,now+1400));
+            face.onEnterSleep();
+            Test.assert(!face.wakeLight(dc,now+1500));
+            face.onHide();
+        }
+    } finally {
+        Styles.apply(saved);
+        FaceSettings.save("NightMode",night);
+    }
     return true;
 }

@@ -18,7 +18,7 @@ class SecondSweep {
         lastSecond = -1;
     }
 
-    function angle(second as Number) as Float {
+    function start() as Boolean {
         if (ticker == null && !tickFailed) {
             try {
                 ticker = new Timer.Timer();
@@ -28,6 +28,11 @@ class SecondSweep {
                 tickFailed = true;
             }
         }
+        return ticker != null;
+    }
+
+    function angle(second as Number) as Float {
+        start();
         var t = System.getTimer();
         if (lastSecond != second) {
             lastSecond = second;

@@ -4,6 +4,14 @@ import Toybox.Math;
 import Toybox.Graphics;
 
 module Hands {
+    const maps as Array<ResourceId> = [
+        Rez.Drawables.Metal0, Rez.Drawables.Metal1, Rez.Drawables.Metal2,
+        Rez.Drawables.Metal3, Rez.Drawables.Metal4
+    ];
+    function finish(metal as Number) as Graphics.BitmapTexture {
+        return new Graphics.BitmapTexture({:bitmap=>maps[metal], :offsetX=>0, :offsetY=>0});
+    }
+
     function blade(
         dc as Graphics.Dc,
         dx as Decimal,
@@ -30,7 +38,7 @@ module Hands {
         ]);
     }
 
-    function hand(dc as Graphics.Dc, angle as Numeric, radius as Number, sleeping as Boolean, options as FaceOptions, glow as Number) as Void {
+    function hand(dc as Graphics.Dc, angle as Numeric, radius as Number, sleeping as Boolean, options as FaceOptions, glow as Number, polish as Graphics.BitmapTexture or Null) as Void {
         var dx = Math.sin(angle * 0.017453293);
         var dy = -Math.cos(angle * 0.017453293);
         var s = radius - 22;
@@ -77,11 +85,19 @@ module Hands {
             facet(dc,dx,dy,body,side,1,0x48000000);
         }
         var lit = dy < dx ? -1 : 1;
+        // The highlight follows the bevel as the hand rotates under fixed light.
+        var glint = (dx-dy)*(dx-dy)*0.5;
+        var strength = options.lighting==0 ? 0 : (options.lighting==1 ? 90 : 148);
+        var alpha = options.metal==4 ? 55 : 105;
+        var shine = Graphics.createColor(alpha+(strength*glint).toNumber(),255,255,255);
         for (var side=-1; side<=1; side+=2) {
-            facet(dc,dx,dy,body,side,0,side==lit ? FaceSettings.highlights[options.metal] : FaceSettings.shadows[options.metal]);
+            if (polish != null) {
+                facet(dc,dx,dy,body,side,0,polish);
+                facet(dc,dx,dy,body,side,0,side==lit ? 0x22ffffff : 0x59000000);
+            }
             // Trace the outer bevel up to the tip, including open hands.
             dc.setPenWidth(1.2);
-            dc.setStroke(side==lit ? (options.metal==4 ? 0x66ffffff : 0xdfffffff) : 0x80000000);
+            dc.setStroke(side==lit ? shine : 0x80000000);
             for (var j=2; j<body.size()-2; j+=2) {
                 var x = side*body[j];
                 var y = body[j+1];
@@ -99,20 +115,22 @@ module Hands {
 
     // Local coordinates alternate transverse distance and distance along the hand.
     function facet(dc as Graphics.Dc, dx as Decimal, dy as Decimal, profile as Array<Number>,
-                   side as Number, offset as Number, color as Number) as Void {
+                   side as Number, offset as Number, color as Number or Graphics.BitmapTexture) as Void {
         var points = [] as Array<[Numeric, Numeric]>;
         for (var i=0; i<profile.size(); i+=2) {
             var x = side*profile[i];
             var y = profile[i+1];
             points.add([227+offset+dx*y-dy*x,227+offset*1.5+dy*y+dx*x]);
         }
-        dc.setFill((color & 0xff000000) != 0 ? color : (color | 0xff000000));
+        if (color instanceof Graphics.BitmapTexture) { dc.setFill(color); }
+        else { dc.setFill((color & 0xff000000) != 0 ? color : (color | 0xff000000)); }
         dc.fillPolygon(points);
     }
 
     function paint(dc as Graphics.Dc, clock as System.ClockTime, sleeping as Boolean, options as FaceOptions, glow as Number) as Void {
-        hand(dc, clock.hour * 30 + clock.min * 0.5, 112, sleeping, options, glow);
-        hand(dc, clock.min * 6, 185, sleeping, options, glow);
+        var polish = sleeping || glow!=0 ? null : finish(options.metal);
+        hand(dc, clock.hour * 30 + clock.min * 0.5, 112, sleeping, options, glow, polish);
+        hand(dc, clock.min * 6, 185, sleeping, options, glow, polish);
     }
 
     function seconds(dc as Graphics.Dc, angle as Numeric, accent as Number) as Void {

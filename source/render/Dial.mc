@@ -16,7 +16,15 @@ class Dial {
         Rez.Drawables.Texture3,
         Rez.Drawables.Texture4,
         Rez.Drawables.Texture5,
-        Rez.Drawables.Texture6
+        Rez.Drawables.Texture6,
+        Rez.Drawables.Texture7,
+        Rez.Drawables.Texture8,
+        Rez.Drawables.Texture9,
+        Rez.Drawables.Texture10,
+        Rez.Drawables.Texture11,
+        Rez.Drawables.Texture12,
+        Rez.Drawables.Texture13,
+        Rez.Drawables.Texture14
     ];
     private var plate as Graphics.BitmapType or Null = null;
     private var plateId as ResourceId or Null = null;
@@ -64,9 +72,9 @@ class Dial {
         if (options.night == FaceSettings.DATE_ONLY && calendar == FaceSettings.NO_DATE) {
             calendar = FaceSettings.BOTH;
         }
-        CalendarWindow.paint(dc, date, calendar, fonts.calendarFont, night ? ink : 0);
+        CalendarWindow.paint(dc, date, calendar, fonts.calendarFont, options.metal, night ? ink : 0);
         if (options.night == FaceSettings.DATE_ONLY) { return; }
-        gauges.configure(options.theme, accent, night, options.metal);
+        gauges.configure(options, accent, night);
         header(dc, options, ink);
         indicators(dc, options, ink);
     }
@@ -100,6 +108,9 @@ class Dial {
         dc.setColor(Graphics.COLOR_WHITE, base);
         dc.clear();
         dc.drawBitmap2(0,0,plate as Graphics.BitmapType,{:tintColor => base + spans[options.theme]});
+        if (options.texture == 8) {
+            dc.drawBitmap(0,0,WatchUi.loadResource(Rez.Drawables.Flecks) as Graphics.BitmapType);
+        }
         if (options.rim) {
             dc.drawBitmap(0,0,WatchUi.loadResource(Rez.Drawables.Bezel) as Graphics.BitmapType);
         }
@@ -111,6 +122,7 @@ class Dial {
             }
             var dx = Math.sin(i*0.104719755);
             var dy = -Math.cos(i*0.104719755);
+            if (options.markers != 0 && marker(dc,options,i,edge,dx,dy,ink)) { continue; }
             for (var x=(i==0 ? -7 : 0); x<=7; x+=14) {
                 var a = edge-30;
                 var b = edge-6;
@@ -121,7 +133,9 @@ class Dial {
                 var inner = x+side*3;
                 var top = dx+dy < 0 ? b : a;
                 var end = a+b-top;
-                var shine = options.metal==4 ? 0x66ffffff : 0xdfffffff;
+                var glint = (dx-dy)*(dx-dy)*0.5;
+                var level = options.metal==4 ? 48 : 110;
+                var shine = Graphics.createColor(level+(options.lighting*70*glint).toNumber(),255,255,255);
                 Hands.facet(dc,dx,dy,[outer,a,outer,b,inner,b,inner,a],1,0,FaceSettings.highlights[options.metal]);
                 Hands.facet(dc,dx,dy,[x-6,top,x+6,top,x+4,(top*7+end)/8,x-4,(top*7+end)/8],1,0,FaceSettings.highlights[options.metal]);
                 Hands.facet(dc,dx,dy,[outer,top,outer,(top+end)/2,inner,(top*3+end)/4,inner,top],1,0,shine);
@@ -131,11 +145,70 @@ class Dial {
         }
     }
 
+    private const roman as Array<String> = ["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"];
+
+    private function marker(dc as Graphics.Dc, options as FaceOptions, i as Number, edge as Number,
+                            dx as Decimal, dy as Decimal, ink as Number) as Boolean {
+        var kind = options.markers;
+        if (kind==4 && i%15!=0) { return false; }
+        var mid = edge-19;
+        var x = 227+Math.round(mid*dx).toNumber();
+        var y = 227+Math.round(mid*dy).toNumber();
+        var hi = FaceSettings.highlights[options.metal];
+        var lo = FaceSettings.shadows[options.metal];
+        if (kind==1) {
+            if (i==0) {
+                Hands.facet(dc,dx,dy,[-13,edge-6,13,edge-6,0,edge-32],1,1,0x88000000);
+                Hands.facet(dc,dx,dy,[-12,edge-6,12,edge-6,0,edge-31],1,0,hi);
+                Hands.facet(dc,dx,dy,[-8,edge-9,8,edge-9,0,edge-25],1,0,ink);
+            } else {
+                var radius = i%15==0 ? 11 : 9;
+                Draw.disk(dc,x+1,y+2,radius,Draw.INK);
+                Draw.disk(dc,x,y,radius,lo);
+                dc.setPenWidth(2);
+                dc.setStroke(hi|0xff000000);
+                dc.drawArc(x,y,radius-1,Graphics.ARC_COUNTER_CLOCKWISE,45,215);
+                Draw.disk(dc,x,y,radius-3,ink);
+            }
+        } else if (kind<=4) {
+            var text = kind==2 ? roman[i/5] : (i==0 ? "12" : (i/5).toString());
+            var font = kind==2 ? fonts.titleFont : fonts.valueFont;
+            Draw.label(dc,x+1,y+2,text,font,options.lightDial() ? hi : 0x05070a);
+            Draw.label(dc,x,y,text,font,options.lightDial() || options.metal==4 ? ink : hi);
+        } else if (kind==5) {
+            var len = i%15==0 ? 14 : 11;
+            var side = dy < dx ? -1 : 1;
+            Hands.facet(dc,dx,dy,[0,mid-len,8,mid,0,mid+len,-8,mid],1,1,0xaa000000);
+            Hands.facet(dc,dx,dy,[0,mid-len,8,mid,0,mid+len],side,0,hi);
+            Hands.facet(dc,dx,dy,[0,mid-len,8,mid,0,mid+len],-side,0,lo);
+            Hands.facet(dc,dx,dy,[-4,mid,0,mid+len,4,mid,0,mid-4],1,0,0x90ffffff);
+        } else {
+            Draw.stroke(dc,228,229,i*6,edge-27,edge-6,4,0x88000000);
+            Draw.stroke(dc,227,227,i*6,edge-27,edge-6,3,options.lightDial() || options.metal==4 ? ink : hi);
+        }
+        return true;
+    }
+
+    function glass(dc as Graphics.Dc, options as FaceOptions) as Void {
+        if (options.lighting==0 || options.night!=FaceSettings.DAYLIGHT) { return; }
+        var id = options.lighting==1 ? Rez.Drawables.Soft : Rez.Drawables.Studio;
+        dc.drawBitmap(0,0,WatchUi.loadResource(id) as Graphics.BitmapType);
+    }
+
     private function header(dc as Graphics.Dc, options as FaceOptions, ink as Number) as Void {
         if (options.position == FaceSettings.TITLE) {
             Draw.calories(dc, 84, ink, data.calorieText, fonts.titleFont, options.night == FaceSettings.FULL);
         } else {
-            Draw.label(dc, 227, 84, "M E R I D I A N", fonts.titleFont, ink);
+            var title = "M E R I D I A N";
+            if (options.night==FaceSettings.DAYLIGHT) {
+                var light = options.lightDial();
+                var hi = FaceSettings.highlights[options.metal];
+                var lo = FaceSettings.shadows[options.metal];
+                Draw.label(dc,228,86,title,fonts.titleFont,light ? lo : 0x060a0e);
+                Draw.label(dc,227,83,title,fonts.titleFont,light ? 0xf9faff : hi);
+                if (!light && options.metal!=4) { ink = options.metal==2 ? 0xf0a580 : Draw.PAPER; }
+            }
+            Draw.label(dc,227,84,title,fonts.titleFont,ink);
         }
         var symbol = data.symbol;
         if (options.weather && symbol != null) {
@@ -148,15 +221,15 @@ class Dial {
     }
 
     private function indicators(dc as Graphics.Dc, options as FaceOptions, ink as Number) as Void {
-        gauges.slot(dc, 130, 227, options.left, false);
-        gauges.slot(dc, 324, 227, options.right, false);
+        gauges.slot(dc, 130, 227, options.left, false, options.subLeft);
+        gauges.slot(dc, 324, 227, options.right, false, options.subRight);
         var rim = options.rim && options.night == FaceSettings.DAYLIGHT;
         var below = options.position == FaceSettings.BELOW && options.bottom != FaceSettings.CALORIES;
         var inside = options.position == FaceSettings.INSIDE && options.bottom != FaceSettings.CALORIES;
         if (inside && options.bottom == FaceSettings.OFF) {
-            gauges.slot(dc, 227, 324, FaceSettings.CALORIES, false);
+            gauges.slot(dc, 227, 324, FaceSettings.CALORIES, false, options.subBottom);
         } else {
-            gauges.slot(dc, 227, below && rim ? 314 : 324, options.bottom, inside);
+            gauges.slot(dc, 227, below && rim ? 314 : 324, options.bottom, inside, options.subBottom);
         }
         if (below) { Draw.calories(dc, rim ? 391 : 403, ink, data.calorieText, fonts.titleFont, options.night == FaceSettings.FULL); }
     }
