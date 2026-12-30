@@ -46,13 +46,14 @@ module Draw {
         y as Number,
         ink as Number,
         value as String,
-        titleFont as Graphics.FontType
+        titleFont as Graphics.FontType,
+        night as Boolean
     ) as Void {
         var x = 221 - dc.getTextWidthInPixels(value, titleFont)/2;
-        dc.setFill(ink == INK ? 0xffba410e : 0xffff963e);
+        dc.setFill(night ? (ink | 0x99000000) : ink == INK ? 0xffba410e : 0xffff963e);
         dc.fillPolygon([[x-6,y+1],[x-4,y-4],[x-2,y-1],[x,y-9],
             [x+5,y-2],[x+6,y+2],[x+4,y+6],[x,y+8],[x-4,y+6]]);
-        dc.setFill(0xffffdf8a);
+        dc.setFill(night ? (ink | 0xff000000) : 0xffffdf8a);
         dc.fillPolygon([[x-3,y+5],[x,y-1],[x+3,y+5],[x,y+7]]);
         label(dc, 235, y, value, titleFont, ink);
     }

@@ -1,7 +1,7 @@
 <resources>
   <properties>
     <property id="DialColor" type="number">0</property>
-    <property id="Accent" type="number">0</property>
+    <property id="Accent" type="number">6</property>
     <property id="Left" type="number">1</property>
     <property id="Right" type="number">2</property>
     <property id="Bottom" type="number">3</property>
@@ -11,6 +11,13 @@
     <property id="TopWeather" type="boolean">true</property>
     <property id="Rim" type="boolean">false</property>
     <property id="Seconds" type="boolean">true</property>
+    <property id="NightMode" type="number">0</property>
+    <property id="Glow" type="number">0</property>
+    <property id="NightTrigger" type="number">0</property>
+    <property id="NightStartHour" type="number">22</property>
+    <property id="NightStartMinute" type="number">0</property>
+    <property id="NightEndHour" type="number">7</property>
+    <property id="NightEndMinute" type="number">0</property>
   </properties>
   <settings>
     <setting propertyKey="@Properties.DialColor" title="@Strings.TitleDialColor">
@@ -21,6 +28,13 @@
         <listEntry value="3">@Strings.ChoiceDialColor3</listEntry>
         <listEntry value="4">@Strings.ChoiceDialColor4</listEntry>
         <listEntry value="5">@Strings.ChoiceDialColor5</listEntry>
+        <listEntry value="6">@Strings.ChoiceDialColor6</listEntry>
+        <listEntry value="7">@Strings.ChoiceDialColor7</listEntry>
+        <listEntry value="8">@Strings.ChoiceDialColor8</listEntry>
+        <listEntry value="9">@Strings.ChoiceDialColor9</listEntry>
+        <listEntry value="10">@Strings.ChoiceDialColor10</listEntry>
+        <listEntry value="11">@Strings.ChoiceDialColor11</listEntry>
+        <listEntry value="12">@Strings.ChoiceDialColor12</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Accent" title="@Strings.TitleAccent">
@@ -31,6 +45,46 @@
         <listEntry value="3">@Strings.ChoiceAccent3</listEntry>
         <listEntry value="4">@Strings.ChoiceAccent4</listEntry>
         <listEntry value="5">@Strings.ChoiceAccent5</listEntry>
+        <listEntry value="6">@Strings.ChoiceAccent6</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.NightMode" title="@Strings.TitleNightMode">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceNightMode0</listEntry>
+        <listEntry value="1">@Strings.ChoiceNightMode1</listEntry>
+        <listEntry value="2">@Strings.ChoiceNightMode2</listEntry>
+        <listEntry value="3">@Strings.ChoiceNightMode3</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.NightTrigger" title="@Strings.TitleNightTrigger">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ManualNight</listEntry>
+        <listEntry value="1">@Strings.SolarNight</listEntry>
+        <listEntry value="2">@Strings.SleepNight</listEntry>
+        <listEntry value="3">@Strings.CustomNight</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.NightStartHour" title="@Strings.TitleNightStartHour">
+      <settingConfig type="numeric" min="0" max="23"/>
+    </setting>
+    <setting propertyKey="@Properties.NightStartMinute" title="@Strings.TitleNightStartMinute">
+      <settingConfig type="numeric" min="0" max="59"/>
+    </setting>
+    <setting propertyKey="@Properties.NightEndHour" title="@Strings.TitleNightEndHour">
+      <settingConfig type="numeric" min="0" max="23"/>
+    </setting>
+    <setting propertyKey="@Properties.NightEndMinute" title="@Strings.TitleNightEndMinute">
+      <settingConfig type="numeric" min="0" max="59"/>
+    </setting>
+    <setting propertyKey="@Properties.Glow" title="@Strings.TitleGlow">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceGlow0</listEntry>
+        <listEntry value="1">@Strings.ChoiceGlow1</listEntry>
+        <listEntry value="2">@Strings.ChoiceGlow2</listEntry>
+        <listEntry value="3">@Strings.ChoiceGlow3</listEntry>
+        <listEntry value="4">@Strings.ChoiceGlow4</listEntry>
+        <listEntry value="5">@Strings.ChoiceGlow5</listEntry>
+        <listEntry value="6">@Strings.ChoiceGlow6</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Left" title="@Strings.TitleLeft">
@@ -159,5 +213,37 @@
     <string id="TitleTopWeather">Температура сверху</string>
     <string id="TitleRim">Внешний обод</string>
     <string id="TitleSeconds">Секундная стрелка</string>
+    <string id="ChoiceDialColor6">Titanium</string>
+    <string id="ChoiceDialColor7">Champagne</string>
+    <string id="ChoiceDialColor8">British Racing</string>
+    <string id="ChoiceDialColor9">Ice Blue</string>
+    <string id="ChoiceDialColor10">Obsidian</string>
+    <string id="ChoiceDialColor11">Panda</string>
+    <string id="ChoiceDialColor12">Reverse Panda</string>
+    <string id="ChoiceAccent6">В цвет темы</string>
+    <string id="ChoiceNightMode0">Выключено</string>
+    <string id="ChoiceNightMode1">Все показатели</string>
+    <string id="ChoiceNightMode2">Время и дата</string>
+    <string id="ChoiceNightMode3">Только время</string>
+    <string id="TitleNightMode">Ночной режим</string>
+    <string id="ChoiceGlow0">В цвет темы</string>
+    <string id="ChoiceGlow1">Мята</string>
+    <string id="ChoiceGlow2">Бирюза</string>
+    <string id="ChoiceGlow3">Лёд</string>
+    <string id="ChoiceGlow4">Янтарь</string>
+    <string id="ChoiceGlow5">Медь</string>
+    <string id="ChoiceGlow6">Красный</string>
+    <string id="TitleGlow">Цвет свечения</string>
+    <string id="TitleNightTrigger">Включение</string>
+    <string id="ManualNight">Вручную</string>
+    <string id="SolarNight">Закат и восход</string>
+    <string id="SleepNight">Сон Garmin</string>
+    <string id="CustomNight">По времени</string>
+    <string id="TitleNightStart">Начало ночи</string>
+    <string id="TitleNightEnd">Конец ночи</string>
+    <string id="TitleNightStartHour">Начало ночи, часы</string>
+    <string id="TitleNightStartMinute">Начало ночи, минуты</string>
+    <string id="TitleNightEndHour">Конец ночи, часы</string>
+    <string id="TitleNightEndMinute">Конец ночи, минуты</string>
   </strings>
 </resources>

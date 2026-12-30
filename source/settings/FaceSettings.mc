@@ -4,6 +4,20 @@ import Toybox.WatchUi;
 
 // Numeric values match the persisted keys in resources/preferences.xml.
 module FaceSettings {
+    enum Trigger { MANUAL = 0, SOLAR, SLEEP_PLAN, CUSTOM }
+
+    function minutes(key as String) as Number {
+        return (Properties.getValue(key+"Hour") as Number)*60 + (Properties.getValue(key+"Minute") as Number);
+    }
+
+    function timeLabel(key as String) as String {
+        var time = minutes(key);
+        return (time/60).format("%02d") + ":" + (time%60).format("%02d");
+    }
+
+    enum Night { DAYLIGHT = 0, FULL, DATE_ONLY, MINIMAL }
+    enum Theme { IVORY = 0, EMERALD, OCEAN, GRAPHITE, BORDEAUX, COBALT,
+                 TITANIUM, CHAMPAGNE, RACING, ICE_BLUE, OBSIDIAN, PANDA, REVERSE }
     enum Metric { OFF = 0, HEART, BATTERY, STEPS, DISTANCE, CALORIES, FLOORS, WEATHER }
     enum Position { HIDDEN = 0, BELOW, INSIDE, TITLE }
     enum Calendar { NO_DATE = 0, DAY, BOTH, WEEKDAY }
@@ -22,6 +36,12 @@ module FaceSettings {
 }
 
 class FaceOptions {
+    var style as FaceSettings.Night;
+    var trigger as FaceSettings.Trigger;
+    var startMinute as Number;
+    var endMinute as Number;
+    var night as FaceSettings.Night;
+    var glow as Number;
     var theme as Number;
     var accent as Number;
     var rim as Boolean;
@@ -35,6 +55,12 @@ class FaceOptions {
     var seconds as Boolean;
 
     function initialize() {
+        style = Properties.getValue("NightMode") as FaceSettings.Night;
+        night = style;
+        trigger = Properties.getValue("NightTrigger") as FaceSettings.Trigger;
+        startMinute = FaceSettings.minutes("NightStart");
+        endMinute = FaceSettings.minutes("NightEnd");
+        glow = Properties.getValue("Glow") as Number;
         theme = Properties.getValue("DialColor") as Number;
         accent = Properties.getValue("Accent") as Number;
         rim = Properties.getValue("Rim") as Boolean;
@@ -46,6 +72,11 @@ class FaceOptions {
         calorieType = Properties.getValue("CalorieType") as Number;
         calendar = Properties.getValue("Calendar") as FaceSettings.Calendar;
         seconds = Properties.getValue("Seconds") as Boolean;
+    }
+
+    function lightDial() as Boolean {
+        return theme == FaceSettings.IVORY || theme == FaceSettings.CHAMPAGNE ||
+               theme == FaceSettings.ICE_BLUE || theme == FaceSettings.PANDA;
     }
 
     function shows(metric as FaceSettings.Metric) as Boolean {

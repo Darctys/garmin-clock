@@ -7,11 +7,13 @@ module WeatherIcon {
         x as Number,
         y as Number,
         kind as WeatherSymbols.WeatherSymbol,
-        light as Boolean
+        light as Boolean,
+        glow as Number
     ) as Void {
         var cloud = light ? Draw.INK : 0xf3f1e7;
         var sun = light ? 0xc05d00 : 0xffc341;
         var water = light ? 0x0564a0 : 0x75dfff;
+        if (glow != 0) { cloud = glow; sun = glow; water = glow; }
         if (kind == WeatherSymbols.SUN || kind == WeatherSymbols.PARTIAL) {
             var cx = kind == WeatherSymbols.SUN ? x : x-4;
             var cy = kind == WeatherSymbols.SUN ? y : y-3;

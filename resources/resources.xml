@@ -14,4 +14,25 @@
   <bitmap id="Palette7" filename="palette7.png" dithering="none"/>
   <bitmap id="Palette8" filename="palette8.png" dithering="none"/>
   <bitmap id="Palette9" filename="palette9.png" dithering="none"/>
+  <bitmap id="Palette10" filename="palette10.png" dithering="none"/>
+  <bitmap id="Palette11" filename="palette11.png" dithering="none"/>
+  <bitmap id="Palette12" filename="palette12.png" dithering="none"/>
+  <bitmap id="Palette13" filename="palette13.png" dithering="none"/>
+  <bitmap id="Palette14" filename="palette14.png" dithering="none"/>
+  <bitmap id="Palette15" filename="palette15.png" dithering="none"/>
+  <bitmap id="Palette16" filename="palette16.png" dithering="none"/>
+  <bitmap id="Palette17" filename="palette17.png" dithering="none"/>
+  <bitmap id="Palette18" filename="palette18.png" dithering="none"/>
+  <bitmap id="Palette19" filename="palette19.png" dithering="none"/>
+  <bitmap id="Palette20" filename="palette20.png" dithering="none"/>
+  <bitmap id="Palette21" filename="palette21.png" dithering="none"/>
+  <bitmap id="Palette22" filename="palette22.png" dithering="none"/>
+  <bitmap id="Palette23" filename="palette23.png" dithering="none"/>
+  <bitmap id="Counter6" filename="counter6.png" dithering="none"/>
+  <bitmap id="Counter7" filename="counter7.png" dithering="none"/>
+  <bitmap id="Counter8" filename="counter8.png" dithering="none"/>
+  <bitmap id="Counter9" filename="counter9.png" dithering="none"/>
+  <bitmap id="Counter10" filename="counter10.png" dithering="none"/>
+  <bitmap id="Counter11" filename="counter11.png" dithering="none"/>
+  <bitmap id="Counter12" filename="counter12.png" dithering="none"/>
 </resources>

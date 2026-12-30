@@ -15,7 +15,14 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             Rez.Strings.ChoiceDialColor2,
             Rez.Strings.ChoiceDialColor3,
             Rez.Strings.ChoiceDialColor4,
-            Rez.Strings.ChoiceDialColor5
+            Rez.Strings.ChoiceDialColor5,
+            Rez.Strings.ChoiceDialColor6,
+            Rez.Strings.ChoiceDialColor7,
+            Rez.Strings.ChoiceDialColor8,
+            Rez.Strings.ChoiceDialColor9,
+            Rez.Strings.ChoiceDialColor10,
+            Rez.Strings.ChoiceDialColor11,
+            Rez.Strings.ChoiceDialColor12
         ]);
         add("Accent", Rez.Strings.TitleAccent, [
             Rez.Strings.ChoiceAccent0,
@@ -23,7 +30,28 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             Rez.Strings.ChoiceAccent2,
             Rez.Strings.ChoiceAccent3,
             Rez.Strings.ChoiceAccent4,
-            Rez.Strings.ChoiceAccent5
+            Rez.Strings.ChoiceAccent5,
+            Rez.Strings.ChoiceAccent6
+        ]);
+        add("NightMode", Rez.Strings.TitleNightMode, [
+            Rez.Strings.ChoiceNightMode0,
+            Rez.Strings.ChoiceNightMode1,
+            Rez.Strings.ChoiceNightMode2,
+            Rez.Strings.ChoiceNightMode3
+        ]);
+        add("NightTrigger", Rez.Strings.TitleNightTrigger, [
+            Rez.Strings.ManualNight, Rez.Strings.SolarNight, Rez.Strings.SleepNight, Rez.Strings.CustomNight
+        ]);
+        root.addItem(new WatchUi.MenuItem(Rez.Strings.TitleNightStart, FaceSettings.timeLabel("NightStart"), "NightStart", null));
+        root.addItem(new WatchUi.MenuItem(Rez.Strings.TitleNightEnd, FaceSettings.timeLabel("NightEnd"), "NightEnd", null));
+        add("Glow", Rez.Strings.TitleGlow, [
+            Rez.Strings.ChoiceGlow0,
+            Rez.Strings.ChoiceGlow1,
+            Rez.Strings.ChoiceGlow2,
+            Rez.Strings.ChoiceGlow3,
+            Rez.Strings.ChoiceGlow4,
+            Rez.Strings.ChoiceGlow5,
+            Rez.Strings.ChoiceGlow6
         ]);
         add("Left", Rez.Strings.TitleLeft, [
             Rez.Strings.ChoiceLeft0,
@@ -69,6 +97,10 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
 
     function onSelect(item as WatchUi.MenuItem) as Void {
         var key = item.getId() as Lang.String;
+        if (key.equals("NightStart") || key.equals("NightEnd")) {
+            new NightPicker(item).open();
+            return;
+        }
         if (item instanceof WatchUi.ToggleMenuItem) {
             FaceSettings.save(key, item.isEnabled());
             return;
