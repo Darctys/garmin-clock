@@ -9,7 +9,12 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
     function initialize(menu as WatchUi.Menu2) {
         Menu2InputDelegate.initialize();
         root = menu;
-        root.addItem(new WatchUi.MenuItem("Мои стили", "7 готовых и 5 своих", "Styles", null));
+        add("Layout", Rez.Strings.TitleLayout, [
+            Rez.Strings.Layout0, Rez.Strings.Layout1, Rez.Strings.Layout2, Rez.Strings.Layout3,
+            Rez.Strings.Layout4, Rez.Strings.Layout5, Rez.Strings.Layout6, Rez.Strings.Layout7
+        ]);
+        root.addItem(new WatchUi.MenuItem("Коллекция 1.5", "Сменить весь стиль", "Collection", null));
+        root.addItem(new WatchUi.MenuItem("Мои стили", "10 готовых и 5 своих", "Styles", null));
         add("DialColor", Rez.Strings.TitleDialColor, [
             Rez.Strings.ChoiceDialColor0,
             Rez.Strings.ChoiceDialColor1,
@@ -40,8 +45,17 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             Rez.Strings.ChoiceTexture11,
             Rez.Strings.ChoiceTexture12,
             Rez.Strings.ChoiceTexture13,
-            Rez.Strings.ChoiceTexture14
+            Rez.Strings.ChoiceTexture14,
+            Rez.Strings.ChoiceTexture15,
+            Rez.Strings.ChoiceTexture16,
+            Rez.Strings.ChoiceTexture17
         ]);
+        toggle("Touch", Rez.Strings.TitleTouch);
+        toggle("LunarInfo", Rez.Strings.TitleLunarInfo);
+        toggle("Balance", Rez.Strings.TitleBalance);
+        add("HandFade", Rez.Strings.TitleSmart, [Rez.Strings.Fade0, Rez.Strings.Fade1,
+            Rez.Strings.Fade2, Rez.Strings.Fade3, Rez.Strings.Fade4]);
+        add("Speed", Rez.Strings.TitleSpeed, [Rez.Strings.Speed0, Rez.Strings.Speed1, Rez.Strings.Speed2]);
         add("HandStyle", Rez.Strings.TitleHandStyle, [
             Rez.Strings.ChoiceHandStyle0,
             Rez.Strings.ChoiceHandStyle1,
@@ -73,7 +87,8 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             Rez.Strings.ChoiceMarkers3,
             Rez.Strings.ChoiceMarkers4,
             Rez.Strings.ChoiceMarkers5,
-            Rez.Strings.ChoiceMarkers6
+            Rez.Strings.ChoiceMarkers6,
+            Rez.Strings.ChoiceMarkers7
         ]);
         add("Lighting", Rez.Strings.TitleLighting, [
             Rez.Strings.ChoiceLighting0,
@@ -192,6 +207,15 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
 
     function onSelect(item as WatchUi.MenuItem) as Void {
         var key = item.getId() as Lang.String;
+        if (key.equals("Collection")) {
+            var gallery = new WatchUi.Menu2({:title=>"Коллекция 1.5"});
+            var names = choices["Layout"] as Array<ResourceId>;
+            for (var i=0; i<names.size(); i++) {
+                gallery.addItem(new WatchUi.MenuItem(names[i],null,i,null));
+            }
+            WatchUi.pushView(gallery,new CollectionChoice(self),WatchUi.SLIDE_LEFT);
+            return;
+        }
         if (key.equals("Styles")) {
             new StyleMenu(self).open();
             return;
@@ -225,6 +249,19 @@ class MeridianChoice extends WatchUi.Menu2InputDelegate {
     function onSelect(item as WatchUi.MenuItem) as Void {
         FaceSettings.save(parentItem.getId() as Lang.String, item.getId() as Lang.Number);
         parentItem.setSubLabel(item.getLabel());
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+    }
+}
+
+class CollectionChoice extends WatchUi.Menu2InputDelegate {
+    private var parent as MeridianSettings;
+    function initialize(owner as MeridianSettings) {
+        Menu2InputDelegate.initialize();
+        parent = owner;
+    }
+    function onSelect(item as WatchUi.MenuItem) as Void {
+        Styles.collection(item.getId() as Number);
+        parent.refreshStyle();
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
 }

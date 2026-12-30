@@ -17,6 +17,9 @@
   <bitmap id="Texture12" filename="texture12.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Texture13" filename="texture13.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Texture14" filename="texture14.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture15" filename="texture15.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture16" filename="texture16.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture17" filename="texture17.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Lathe" filename="lathe.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Satin" filename="satin.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Soft" filename="soft.png" packingFormat="png" automaticPalette="false" dithering="none"/>
@@ -29,4 +32,14 @@
   <bitmap id="Metal4" filename="metal4.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="SweepSoft" filename="sweep-soft.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="SweepStudio" filename="sweep-studio.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Moon0" filename="moon0.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Moon1" filename="moon1.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Moon2" filename="moon2.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Moon3" filename="moon3.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Moon4" filename="moon4.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Movement0" filename="movement0.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Movement1" filename="movement1.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Movement2" filename="movement2.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Movement3" filename="movement3.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Movement4" filename="movement4.png" packingFormat="png" automaticPalette="false" dithering="none"/>
 </resources>

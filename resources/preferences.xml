@@ -1,5 +1,12 @@
 <resources>
   <properties>
+    <property id="HandFade" type="number">2</property>
+    <property id="Speed" type="number">2</property>
+    <property id="Smart" type="boolean">true</property>
+    <property id="Balance" type="boolean">true</property>
+    <property id="LunarInfo" type="boolean">true</property>
+    <property id="Touch" type="boolean">true</property>
+    <property id="Layout" type="number">0</property>
     <property id="DialColor" type="number">0</property>
     <property id="Texture" type="number">0</property>
     <property id="HandStyle" type="number">0</property>
@@ -33,6 +40,18 @@
     <property id="SubBottom" type="number">0</property>
   </properties>
   <settings>
+    <setting propertyKey="@Properties.Layout" title="@Strings.TitleLayout">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Layout0</listEntry>
+        <listEntry value="1">@Strings.Layout1</listEntry>
+        <listEntry value="2">@Strings.Layout2</listEntry>
+        <listEntry value="3">@Strings.Layout3</listEntry>
+        <listEntry value="4">@Strings.Layout4</listEntry>
+        <listEntry value="5">@Strings.Layout5</listEntry>
+        <listEntry value="6">@Strings.Layout6</listEntry>
+        <listEntry value="7">@Strings.Layout7</listEntry>
+      </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.DialColor" title="@Strings.TitleDialColor">
       <settingConfig type="list">
         <listEntry value="0">@Strings.ChoiceDialColor0</listEntry>
@@ -67,6 +86,9 @@
         <listEntry value="12">@Strings.ChoiceTexture12</listEntry>
         <listEntry value="13">@Strings.ChoiceTexture13</listEntry>
         <listEntry value="14">@Strings.ChoiceTexture14</listEntry>
+        <listEntry value="15">@Strings.ChoiceTexture15</listEntry>
+        <listEntry value="16">@Strings.ChoiceTexture16</listEntry>
+        <listEntry value="17">@Strings.ChoiceTexture17</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.HandStyle" title="@Strings.TitleHandStyle">
@@ -202,6 +224,31 @@
     <setting propertyKey="@Properties.Rim" title="@Strings.TitleRim">
       <settingConfig type="boolean" />
     </setting>
+    <setting propertyKey="@Properties.Touch" title="@Strings.TitleTouch">
+      <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.LunarInfo" title="@Strings.TitleLunarInfo">
+      <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.Balance" title="@Strings.TitleBalance">
+      <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.HandFade" title="@Strings.TitleSmart">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Fade0</listEntry>
+        <listEntry value="1">@Strings.Fade1</listEntry>
+        <listEntry value="2">@Strings.Fade2</listEntry>
+        <listEntry value="3">@Strings.Fade3</listEntry>
+        <listEntry value="4">@Strings.Fade4</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Speed" title="@Strings.TitleSpeed">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Speed0</listEntry>
+        <listEntry value="1">@Strings.Speed1</listEntry>
+        <listEntry value="2">@Strings.Speed2</listEntry>
+      </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.Seconds" title="@Strings.TitleSeconds">
       <settingConfig type="boolean" />
     </setting>
@@ -214,6 +261,7 @@
         <listEntry value="4">@Strings.ChoiceMarkers4</listEntry>
         <listEntry value="5">@Strings.ChoiceMarkers5</listEntry>
         <listEntry value="6">@Strings.ChoiceMarkers6</listEntry>
+        <listEntry value="7">@Strings.ChoiceMarkers7</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Lighting" title="@Strings.TitleLighting">
@@ -295,6 +343,32 @@
     </setting>
   </settings>
   <strings>
+    <string id="Fade0">Выключено</string>
+    <string id="Fade1">Лёгкая 35%</string>
+    <string id="Fade2">Средняя 60%</string>
+    <string id="Fade3">Сильная 80%</string>
+    <string id="Fade4">Только контур</string>
+    <string id="Speed0">Шаг 1 с</string>
+    <string id="Speed1">4 шага/с</string>
+    <string id="Speed2">10 шагов/с</string>
+    <string id="TitleSpeed">Плавность секунд</string>
+    <string id="TitleSmart">Прозрачность стрелок</string>
+    <string id="TitleBalance">Анимация Open Heart</string>
+    <string id="TitleLunarInfo">Подпись Луны</string>
+    <string id="TitleTouch">Удержания</string>
+    <string id="ChoiceMarkers7">Гранёные 3D</string>
+    <string id="ChoiceTexture15">Малахит</string>
+    <string id="ChoiceTexture16">Мрамор</string>
+    <string id="ChoiceTexture17">Перламутр</string>
+    <string id="TitleLayout">Компоновка</string>
+    <string id="Layout0">Chronograph</string>
+    <string id="Layout1">Dress</string>
+    <string id="Layout2">Diver</string>
+    <string id="Layout3">Pilot</string>
+    <string id="Layout4">Bicompax</string>
+    <string id="Layout5">Moonphase</string>
+    <string id="Layout6">Regulator</string>
+    <string id="Layout7">Open Heart</string>
     <string id="TitleDialColor">Цвет циферблата</string>
     <string id="ChoiceDialColor0">Слоновая кость</string>
     <string id="ChoiceDialColor1">Изумруд</string>

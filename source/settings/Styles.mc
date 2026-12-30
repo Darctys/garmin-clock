@@ -4,16 +4,20 @@ import Toybox.Lang;
 import Toybox.WatchUi;
 
 module Styles {
-    // The last two fields encode toggles. Do not persist metrics or sleep schedules.
+    // Layout was appended in 1.5. Do not persist metrics or sleep schedules.
     const keys as Array<String> = [
         "DialColor","Texture","HandStyle","Metal","Accent","Markers","Lighting",
-        "SubColor","SubSurface","SubRing","SubTicks","SubMode","Rim","Seconds","SubLeft","SubRight","SubBottom"
+        "SubColor","SubSurface","SubRing","SubTicks","SubMode","Rim","Seconds","SubLeft","SubRight","SubBottom","Layout","Speed","Smart","Balance","LunarInfo","HandFade"
     ];
-    const counts as Array<Number> = [13,15,6,5,7,7,3,7,2,4,2,2,2,2,7,7,7];
+    const counts as Array<Number> = [13,18,6,5,7,8,3,7,2,4,2,2,2,2,7,7,7,8,3,2,2,2,5];
     const names as Array<String> = [
+        "Malachite","Pearl Moon","Marble Heart",
         "Meteorite","British Classic","Midnight","Arctic","Vintage 73","Racing","Deep Ocean"
     ];
     const presets as Array<Array<Number>> = [
+        [1,15,0,1,1,7,1,1,1,1,1,0,0,1,0,0,0,0],
+        [9,17,4,0,5,7,1,3,1,1,1,0,0,1,0,0,0,5],
+        [3,16,3,2,1,7,1,1,1,1,1,0,0,1,0,0,0,7],
         [8,7,0,1,6,0,1,1,1,2,1,0,0,1,0,0,0],
         [8,3,0,1,6,4,1,0,1,1,1,0,0,1,0,0,0],
         [10,8,4,2,6,5,1,1,0,1,0,0,0,1,0,0,0],
@@ -22,6 +26,17 @@ module Styles {
         [3,11,1,0,0,3,1,1,1,3,1,1,1,1,0,0,0],
         [2,10,2,0,6,1,2,3,1,2,1,0,0,1,0,0,0]
     ];
+
+    // Dial, texture, hands, metal, markers in gallery order.
+    const gallery as Array<Array<Number>> = [
+        [8,7,0,1,0], [0,12,4,2,2], [2,0,2,0,1], [3,13,5,3,3],
+        [11,9,1,4,4], [2,8,0,1,0], [4,1,4,1,6], [10,14,3,2,5]
+    ];
+
+    function collection(index as Number) as Void {
+        var row = gallery[index];
+        apply([row[0],row[1],row[2],row[3],6,row[4],1,0,1,2,1,0,0,index==FaceSettings.DRESS ? 0 : 1,0,0,0,index]);
+    }
 
     function current() as Array<Number> {
         var values = [] as Array<Number>;
@@ -34,8 +49,8 @@ module Styles {
     }
 
     function valid(values as Array<Number>) as Boolean {
-        if (values.size()!=keys.size()) { return false; }
-        for (var i=0; i<keys.size(); i++) {
+        if (values.size()!=keys.size() && values.size()!=17 && values.size()!=18 && values.size()!=22) { return false; }
+        for (var i=0; i<values.size(); i++) {
             if (values[i]<0 || values[i]>=counts[i]) { return false; }
         }
         return true;
@@ -43,7 +58,12 @@ module Styles {
 
     function apply(values as Array<Number>) as Void {
         if (!valid(values)) { return; }
-        for (var i=0; i<keys.size(); i++) {
+        for (var i=0; i<values.size(); i++) {
+            if (i==19) {
+                // Legacy slots stored only the transparency switch.
+                if (values.size()==22) { Properties.setValue("HandFade",values[i]==0 ? 0 : 2); }
+                continue;
+            }
             if (Properties.getValue(keys[i]) instanceof Boolean) {
                 Properties.setValue(keys[i],values[i]==1);
             } else {

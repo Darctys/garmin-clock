@@ -18,11 +18,21 @@ class SecondSweep {
         lastSecond = -1;
     }
 
+    private var interval as Number = 0;
+
     function start() as Boolean {
+        return run(100);
+    }
+
+    function run(period as Number) as Boolean {
+        if (interval!=period) {
+            stop();
+            interval=period;
+        }
         if (ticker == null && !tickFailed) {
             try {
                 ticker = new Timer.Timer();
-                ticker.start(method(:tick), 100, true);
+                ticker.start(method(:tick), period, true);
             } catch (ex) {
                 ticker = null;
                 tickFailed = true;
@@ -31,14 +41,16 @@ class SecondSweep {
         return ticker != null;
     }
 
-    function angle(second as Number) as Float {
-        start();
+    function angle(second as Number,speed as Number) as Float {
+        if (speed==0) { return second*6.0; }
         var t = System.getTimer();
         if (lastSecond != second) {
             lastSecond = second;
             epoch = t;
         }
         var ms = t - epoch;
-        return second * 6 + (ms < 0 ? 0.0 : (ms >= 1000 ? 5.99 : ms * 0.006));
+        var step = speed==1 ? 250 : 100;
+        ms = ms<0 ? 0 : (ms>=1000 ? 999 : ms);
+        return second*6.0+(ms/step)*step*0.006;
     }
 }

@@ -123,6 +123,22 @@ async function surface(texture){
  const t=y*.77+x*.29+23*noise(x/67,y/52)+6*noise(x/21,y/22)
  f=.56-.21*r2+.16*Math.sin(t)+.075*Math.sin(2.3*t)+.09*Math.cos(t*.19)
  spec=21*Math.max(0,Math.cos(t))**8;break}
+ case 15:{ // Malachite, concentric bands following a distorted mineral boundary
+ const u=x+37*noise(x/85,y/65)+9*noise(x/23,y/21)
+ const v=y+44*noise(x/54,y/90)+6*noise(x/22,y/18)
+ const t=.32*Math.min(Math.hypot(u-112,v+88),Math.hypot(u+146,v-103),Math.hypot(u+32,v+251))
+ f=.55-.23*r2+.14*Math.cos(t*.34)+.11*Math.sin(t)+.09*Math.sin(2*t)+.045*Math.sin(t*5)
+ break}
+ case 16:{ // Veined marble
+ const vein=Math.abs(Math.sin(.019*x+.027*y+5*noise(x/112,y/86)+1.2*noise(x/31,y/26)+.34*noise(x/8,y/6)+.15*noise(x/3,y/2)))
+ f=.35+.4*noise(x/104,y/92)-.24*r2+.24*Math.exp(-vein*9)+.41*Math.exp(-vein*46)+.09*relief(x,y)
+ break}
+ case 17:{ // Nacre with layered interference colours
+ const t=10*noise(x/94,y/66)+3*noise(x/41,y/23)+.65*noise(x/8,y/6)+.055*y
+ const l=.48+.23*Math.sin(t)+.12*Math.cos(2.3*t)+.1*relief(x,y)-.13*r2
+ d[b]=201+51*Math.sin(t+.5);d[b+1]=210+45*Math.sin(t+2.5);d[b+2]=228+26*Math.cos(t+1)
+ d[b+3]=255*l+grain
+ continue}
  case 6:f=.73-.15*r2-.00045*y;grain*=3;break
  }
  const value=255*(f-.12*r**12)+spec*1.8+grain*2
@@ -244,9 +260,13 @@ async function finishes(){
  }
 }
 ;(async()=>{
+ if(process.argv.includes('--stones')){
+   for(let i=15;i<=17;i++)await surface(i)
+   return
+ }
  await finishes()
  const extra=process.argv.includes('--extra')
  if(!extra)await bezel()
- for(let i=extra?7:0;i<15;i++)await surface(i)
+ for(let i=extra?7:0;i<18;i++)await surface(i)
  for(const name of ['lathe','satin','soft','studio','flecks'])await overlay(name)
 })()

@@ -177,9 +177,12 @@ function styleRoundTrip(logger as Test.Logger) as Boolean {
         for (var i=0; i<Styles.presets.size(); i++) {
             var expected = Styles.presets[i];
             Test.assert(Styles.valid(expected));
+            var previous = new FaceOptions().layout;
             Styles.apply(expected);
             var actual = Styles.current();
-            for (var j=0; j<actual.size(); j++) { Test.assertEqual(expected[j],actual[j]); }
+            Test.assertEqual(Styles.keys.size(),actual.size());
+            Test.assertEqual(expected.size()==17 ? previous : expected[17],actual[17]);
+            for (var j=0; j<expected.size(); j++) { Test.assertEqual(expected[j],actual[j]); }
             Test.assertEqual(metric,new FaceOptions().left);
         }
         var saved = Styles.read(99) as Array<Number>;
@@ -217,6 +220,161 @@ function wakeReflection(logger as Test.Logger) as Boolean {
     } finally {
         Styles.apply(saved);
         FaceSettings.save("NightMode",night);
+    }
+    return true;
+}
+
+(:test)
+function collectionLayouts(logger as Test.Logger) as Boolean {
+    var original = Styles.current();
+    var frame = Graphics.createBufferedBitmap({:width=>454,:height=>454});
+    var dc = (frame.get() as Graphics.BufferedBitmap).getDc();
+    var info = Gregorian.info(Time.now(),Time.FORMAT_SHORT);
+    var data = new FaceData();
+    var dial = new Dial(data);
+    try {
+        for (var i=0; i<8; i++) {
+            Styles.collection(i);
+            var options = new FaceOptions();
+            Test.assertEqual(i,options.layout);
+            Test.assertEqual(i!=FaceSettings.DRESS,options.seconds);
+            options.night = FaceSettings.DAYLIGHT;
+            data.refresh(info,0,options,i==0);
+            for (var j=0; j<2; j++) {
+                if (j==1) {
+                    options.rim=true;
+                    options.markers=(i+2)%7;
+                    options.metal=(i+1)%5;
+                    options.handStyle=(i+3)%6;
+                }
+                dial.paint(dc,info,options);
+                Hands.paint(dc,Toybox.System.getClockTime(),false,options,0);
+                Hands.seconds(dc,120,0xff1111,options.layout);
+            }
+            var before = Styles.current();
+            Styles.save(98);
+            FaceSettings.save("Layout",(i+1)%8);
+            var after = Styles.current();
+            Test.assertEqual((i+1)%8,after[17]);
+            for (var k=0;k<before.size();k++) { if (k!=17) { Test.assertEqual(before[k],after[k]); } }
+            Styles.apply(Styles.read(98) as Array<Number>);
+            Test.assertEqual(i,new FaceOptions().layout);
+        }
+    } finally {
+        Styles.apply(original);
+        Toybox.Application.Storage.deleteValue("style1_98");
+    }
+    return true;
+}
+
+(:test)
+function lunarCycle(logger as Test.Logger) as Boolean {
+    Test.assertEqual(0.0,LayoutArt.phase(947182440));
+    Test.assertEqual(0.0,LayoutArt.phase(947182440+2551443));
+    Test.assert(LayoutArt.phase(947182440-1)>0.99);
+    var full = LayoutArt.phase(947182440+1275721);
+    Test.assert(full>0.499 && full<0.501);
+    return true;
+}
+
+(:test)
+function interactiveStyles(logger as Test.Logger) as Boolean {
+    var original = Styles.current();
+    var previous = new FaceOptions();
+    var frame = Graphics.createBufferedBitmap({:width=>454,:height=>454});
+    var dc = (frame.get() as Graphics.BufferedBitmap).getDc();
+    try {
+        FaceSettings.save("NightMode",0);
+        FaceSettings.save("NightTrigger",0);
+        FaceSettings.save("Touch",true);
+        for (var i=0;i<3;i++) {
+            Styles.apply(Styles.presets[i]);
+            FaceSettings.save("Speed",i);
+            FaceSettings.save("Balance",true);
+            var face = new MeridianFace();
+            face.onUpdate(dc);
+            var before = new FaceOptions();
+            Test.assert(!face.hold(0,0));
+            Test.assert(face.hold(227,330));
+            face.onUpdate(dc);
+            var after = new FaceOptions();
+            if (i==0) { Test.assert(before.seconds!=after.seconds); }
+            if (i==1) { Test.assert(before.lunarInfo!=after.lunarInfo); }
+            if (i==2) { Test.assert(!after.balance); }
+            Test.assert(face.hold(227,227));
+            Test.assertEqual((before.layout+1)%8,new FaceOptions().layout);
+            face.onEnterSleep();
+            Test.assert(!face.hold(227,227));
+            face.onHide();
+        }
+        FaceSettings.save("Touch",false);
+        Test.assert(!new MeridianFace().hold(227,227));
+    } finally {
+        Styles.apply(original);
+        FaceSettings.save("NightMode",previous.style);
+        FaceSettings.save("NightTrigger",previous.trigger);
+        FaceSettings.save("Touch",previous.touch);
+    }
+    return true;
+}
+
+(:test)
+function visibilityAndMoon(logger as Test.Logger) as Boolean {
+    var opts=new FaceOptions();
+    opts.layout=FaceSettings.CHRONOGRAPH;
+    opts.bottom=FaceSettings.STEPS;
+    opts.position=FaceSettings.HIDDEN;
+    var zones=Hands.fields(opts);
+    var levels=Hands.mask(0.0,1.0,185,zones);
+    Test.assertEqual(0,levels[0]);
+    Test.assertEqual(100,levels[48]);
+    Test.assert(levels[14]>0 && levels[14]<100);
+    Test.assertEqual(0,levels[92]);
+    var edge=Hands.mask(-0.587785,0.809017,185,zones);
+    Test.assertEqual(100,edge[38]);
+    opts.layout=FaceSettings.OPEN_HEART;
+    levels=Hands.mask(0.0,1.0,185,Hands.fields(opts));
+    Test.assertEqual(100,levels[50]);
+    Test.assertEqual(0,Hands.mask(0.0,-1.0,185,Hands.fields(opts))[50]);
+    opts.layout=FaceSettings.MOONPHASE;
+    Test.assertEqual(100,Hands.mask(0.0,1.0,185,Hands.fields(opts))[48]);
+    Test.assertEqual("НОВОЛУНИЕ  0%",LayoutArt.lunarText(0.0));
+    Test.assertEqual("ПОЛНОЛУНИЕ  100%",LayoutArt.lunarText(0.5));
+    Test.assertEqual("III ЧЕТВ.  50%",LayoutArt.lunarText(0.75));
+    return true;
+}
+
+(:test)
+function handFadeLevels(logger as Test.Logger) as Boolean {
+    var original=Styles.current();
+    var frame=Graphics.createBufferedBitmap({:width=>454,:height=>454});
+    var dc=(frame.get() as Graphics.BufferedBitmap).getDc();
+    var old=original.slice(0,22) as Array<Number>;
+    try {
+        old[19]=0;
+        Styles.apply(old);
+        Test.assertEqual(0,new FaceOptions().fade);
+        old[19]=1;
+        Styles.apply(old);
+        Test.assertEqual(2,new FaceOptions().fade);
+        var opts=new FaceOptions();
+        opts.layout=FaceSettings.CHRONOGRAPH;
+        opts.bottom=FaceSettings.STEPS;
+        for (var i=0;i<5;i++) {
+            FaceSettings.save("HandFade",i);
+            Styles.save(97);
+            FaceSettings.save("HandFade",(i+1)%5);
+            Styles.apply(Styles.read(97) as Array<Number>);
+            opts.fade=new FaceOptions().fade;
+            Test.assertEqual(i,opts.fade);
+            for (var j=0;j<6;j++) {
+                opts.handStyle=j;
+                Hands.hand(dc,180,185,false,opts,0,Hands.finish(1),227,1.0,1.0);
+            }
+        }
+    } finally {
+        Styles.apply(original);
+        Toybox.Application.Storage.deleteValue("style1_97");
     }
     return true;
 }

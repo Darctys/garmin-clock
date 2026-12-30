@@ -4,6 +4,7 @@ import Toybox.WatchUi;
 
 // Numeric values match the persisted keys in resources/preferences.xml.
 module FaceSettings {
+    enum Layout { CHRONOGRAPH = 0, DRESS, DIVER, PILOT, BICOMPAX, MOONPHASE, REGULATOR, OPEN_HEART }
     enum Trigger { MANUAL = 0, SOLAR, SLEEP_PLAN, CUSTOM }
 
     function minutes(key as String) as Number {
@@ -44,6 +45,7 @@ class FaceOptions {
     var endMinute as Number;
     var night as FaceSettings.Night;
     var glow as Number;
+    var layout as FaceSettings.Layout;
     var theme as Number;
     var texture as Number;
     var handStyle as Number;
@@ -67,6 +69,11 @@ class FaceOptions {
     var position as FaceSettings.Position;
     var calorieType as Number;
     var calendar as FaceSettings.Calendar;
+    var touch as Boolean;
+    var lunarInfo as Boolean;
+    var balance as Boolean;
+    var fade as Number;
+    var speed as Number;
     var seconds as Boolean;
 
     function initialize() {
@@ -76,6 +83,7 @@ class FaceOptions {
         startMinute = FaceSettings.minutes("NightStart");
         endMinute = FaceSettings.minutes("NightEnd");
         glow = Properties.getValue("Glow") as Number;
+        layout = Properties.getValue("Layout") as FaceSettings.Layout;
         theme = Properties.getValue("DialColor") as Number;
         texture = Properties.getValue("Texture") as Number;
         handStyle = Properties.getValue("HandStyle") as Number;
@@ -99,6 +107,11 @@ class FaceOptions {
         position = Properties.getValue("CaloriesPosition") as FaceSettings.Position;
         calorieType = Properties.getValue("CalorieType") as Number;
         calendar = Properties.getValue("Calendar") as FaceSettings.Calendar;
+        touch = Properties.getValue("Touch") as Boolean;
+        lunarInfo = Properties.getValue("LunarInfo") as Boolean;
+        balance = Properties.getValue("Balance") as Boolean;
+        fade = Properties.getValue("HandFade") as Number;
+        speed = Properties.getValue("Speed") as Number;
         seconds = Properties.getValue("Seconds") as Boolean;
     }
 

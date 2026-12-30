@@ -71,6 +71,22 @@ class MeridianFace extends WatchUi.WatchFace {
         return true;
     }
 
+    private function animated() as Boolean {
+        return options.night==FaceSettings.DAYLIGHT && options.layout==FaceSettings.OPEN_HEART && options.balance;
+    }
+
+    function hold(x as Number,y as Number) as Boolean {
+        if (sleeping || !options.touch || options.night!=FaceSettings.DAYLIGHT) { return false; }
+        if ((x-227)*(x-227)+(y-227)*(y-227)<=52*52) {
+            FaceSettings.save("Layout",(options.layout+1)%8);
+        } else if (x>=164 && x<=290 && y>=280 && y<=390) {
+            if (options.layout==FaceSettings.OPEN_HEART) { FaceSettings.save("Balance",!options.balance); }
+            else if (options.layout==FaceSettings.MOONPHASE) { FaceSettings.save("LunarInfo",!options.lunarInfo); }
+            else { FaceSettings.save("Seconds",!options.seconds); }
+        } else { return false; }
+        return true;
+    }
+
     // Geometry and shadows stay cached during the seconds sweep and wake reflection.
     private function refreshFrame(clock as System.ClockTime) as Graphics.BufferedBitmapReference {
         var now = Time.now();
@@ -89,7 +105,9 @@ class MeridianFace extends WatchUi.WatchFace {
         var canvas = (cached.get() as Graphics.BufferedBitmap).getDc();
         canvas.setAntiAlias(true);
         dial.paint(canvas, date, options);
-        Hands.paint(canvas, clock, false, options, options.night == FaceSettings.DAYLIGHT ? 0 : accent);
+        if (!animated()) {
+            Hands.paint(canvas, clock, false, options, options.night == FaceSettings.DAYLIGHT ? 0 : accent);
+        }
         dial.glass(canvas, options);
         minuteKey = key;
         rendered = FaceSettings.revision;
@@ -116,12 +134,18 @@ class MeridianFace extends WatchUi.WatchFace {
             Hands.paint(dc, clock, true, options, options.night == FaceSettings.DAYLIGHT ? 0 : accent);
         } else {
             dc.drawBitmap(0, 0, refreshFrame(clock));
-            var moving = wakeLight(dc,System.getTimer());
-            if (options.seconds && options.night == FaceSettings.DAYLIGHT) {
-                Hands.seconds(dc, sweep.angle(clock.sec), accent);
-            } else if (!moving) {
-                sweep.stop();
+            var ms = System.getTimer();
+            var balance = animated();
+            if (balance) {
+                LayoutArt.balance(dc,options.metal,ms);
+                Hands.paint(dc,clock,false,options,0);
             }
+            var moving = wakeLight(dc,ms);
+            var seconds = options.seconds && options.night==FaceSettings.DAYLIGHT;
+            if (balance || moving) { sweep.start(); }
+            else if (seconds && options.speed>0) { sweep.run(options.speed==1 ? 250 : 100); }
+            else { sweep.stop(); }
+            if (seconds) { Hands.seconds(dc,sweep.angle(clock.sec,options.speed),accent,options.layout); }
         }
         Hands.pivot(dc, accent, options.metal, options.night != FaceSettings.DAYLIGHT);
     }

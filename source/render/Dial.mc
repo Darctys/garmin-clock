@@ -24,7 +24,7 @@ class Dial {
         Rez.Drawables.Texture11,
         Rez.Drawables.Texture12,
         Rez.Drawables.Texture13,
-        Rez.Drawables.Texture14
+        Rez.Drawables.Texture14, Rez.Drawables.Texture15, Rez.Drawables.Texture16, Rez.Drawables.Texture17
     ];
     private var plate as Graphics.BitmapType or Null = null;
     private var plateId as ResourceId or Null = null;
@@ -68,11 +68,15 @@ class Dial {
         } else {
             background(dc, options, ink);
         }
+        if (!night && options.layout!=FaceSettings.CHRONOGRAPH) {
+            collection(dc,date,options,ink,accent);
+            return;
+        }
         var calendar = options.calendar;
         if (options.night == FaceSettings.DATE_ONLY && calendar == FaceSettings.NO_DATE) {
             calendar = FaceSettings.BOTH;
         }
-        CalendarWindow.paint(dc, date, calendar, fonts.calendarFont, options.metal, night ? ink : 0);
+        CalendarWindow.paint(dc, date, calendar, fonts.calendarFont, options.metal, night ? ink : 0,227,137);
         if (options.night == FaceSettings.DATE_ONLY) { return; }
         gauges.configure(options, accent, night);
         header(dc, options, ink);
@@ -105,16 +109,26 @@ class Dial {
             plateId = id;
         }
         var base = bases[options.theme];
-        dc.setColor(Graphics.COLOR_WHITE, base);
+        dc.setColor(Graphics.COLOR_WHITE,Graphics.COLOR_BLACK);
         dc.clear();
-        dc.drawBitmap2(0,0,plate as Graphics.BitmapType,{:tintColor => base + spans[options.theme]});
+        Draw.disk(dc,227,227,227,options.texture==17 ? base+spans[options.theme] : base);
+        if (options.texture==17) {
+            dc.drawBitmap(0,0,plate as Graphics.BitmapType);
+            dc.setFill((options.lightDial() ? 0x42000000 : 0xaa000000)|base);
+            dc.fillCircle(227,227,227);
+        } else {
+            dc.drawBitmap2(0,0,plate as Graphics.BitmapType,{:tintColor => base + spans[options.theme]});
+        }
         if (options.texture == 8) {
             dc.drawBitmap(0,0,WatchUi.loadResource(Rez.Drawables.Flecks) as Graphics.BitmapType);
         }
-        if (options.rim) {
+        var diver = options.layout==FaceSettings.DIVER;
+        if (diver) {
+            LayoutArt.diverRing(dc,fonts,options.metal,accentColor(options));
+        } else if (options.rim) {
             dc.drawBitmap(0,0,WatchUi.loadResource(Rez.Drawables.Bezel) as Graphics.BitmapType);
         }
-        var edge = options.rim ? 206 : 227;
+        var edge = diver ? 189 : (options.rim ? 206 : 227);
         for (var i=0; i<60; i++) {
             if (i%5 != 0) {
                 Draw.stroke(dc,227,227,i*6,edge-12,edge-5,2,ink);
@@ -156,7 +170,24 @@ class Dial {
         var y = 227+Math.round(mid*dy).toNumber();
         var hi = FaceSettings.highlights[options.metal];
         var lo = FaceSettings.shadows[options.metal];
-        if (kind==1) {
+        if (kind==7) {
+            var a = edge-(i%15==0 ? 36 : 31);
+            var b = edge-6;
+            var w = i%15==0 ? 10 : 8;
+            var block = [-w,b,w,b,w-3,a,-w+3,a] as Array<Number>;
+            Hands.facet(dc,dx,dy,block,1,3,0x40000000);
+            Hands.facet(dc,dx,dy,block,1,2,0x79000000);
+            Hands.facet(dc,dx,dy,block,1,1,lo);
+            Hands.facet(dc,dx,dy,block,1,0,Draw.INK);
+            var lit = dy<dx ? -1 : 1;
+            for (var s=-1;s<=1;s+=2) {
+                Hands.facet(dc,dx,dy,[w,b,w-3,a,0,a+5,0,b-5],s,0,s==lit ? hi : lo);
+            }
+            Hands.facet(dc,dx,dy,[-w,b,w,b,0,b-5],1,0,dx+dy<0 ? hi : lo);
+            Hands.facet(dc,dx,dy,[-w+3,a,w-3,a,0,a+5],1,0,dx+dy<0 ? lo : hi);
+            Hands.facet(dc,dx,dy,[0,b-5,w,b,0,b-10],lit,0,0x99ffffff);
+            Hands.facet(dc,dx,dy,[-2,b-5,2,b-5,1,a+4,-1,a+4],1,0,ink);
+        } else if (kind==1) {
             if (i==0) {
                 Hands.facet(dc,dx,dy,[-13,edge-6,13,edge-6,0,edge-32],1,1,0x88000000);
                 Hands.facet(dc,dx,dy,[-12,edge-6,12,edge-6,0,edge-31],1,0,hi);
@@ -232,5 +263,75 @@ class Dial {
             gauges.slot(dc, 227, below && rim ? 314 : 324, options.bottom, inside, options.subBottom);
         }
         if (below) { Draw.calories(dc, rim ? 391 : 403, ink, data.calorieText, fonts.titleFont, options.night == FaceSettings.FULL); }
+    }
+
+    private function collection(dc as Graphics.Dc, date as Gregorian.Info, options as FaceOptions,
+                                ink as Number, accent as Number) as Void {
+        var layout = options.layout;
+        var titleY = 105;
+        var cx = 227;
+        var cy = 137;
+        var calendar = options.calendar;
+        var compact = layout==FaceSettings.DIVER || layout==FaceSettings.REGULATOR || layout==FaceSettings.DRESS;
+        if (compact && calendar==FaceSettings.BOTH) { calendar=FaceSettings.DAY; }
+        switch (layout) {
+            case FaceSettings.DRESS:
+                titleY = 117;
+                cy = 347;
+                Draw.label(dc,227,150,"73",fonts.valueFont,ink);
+                break;
+            case FaceSettings.DIVER:
+                titleY = 133;
+                cx = 340;
+                cy = 227;
+                LayoutArt.reserve(dc,fonts,data.charge,ink,accent);
+                break;
+            case FaceSettings.PILOT:
+                titleY = 145;
+                cy = 316;
+                LayoutArt.pilot(dc,fonts,options.rim,ink);
+                break;
+            case FaceSettings.BICOMPAX:
+            case FaceSettings.MOONPHASE:
+                gauges.configure(options,accent,false);
+                var lunar = layout==FaceSettings.MOONPHASE;
+                var gap = lunar ? 105 : 100;
+                gauges.slot(dc,227-gap,227,options.left,false,options.subLeft);
+                if (lunar) {
+                    gauges.slot(dc,227+gap,227,options.right,false,options.subRight);
+                    var now = Toybox.Time.now().value();
+                    LayoutArt.moon(dc,options.metal,now);
+                    if (options.lunarInfo) {
+                        Draw.label(dc,227,377,LayoutArt.lunarText(LayoutArt.phase(now)),fonts.detailFont,ink);
+                    }
+                } else {
+                    gauges.slot(dc,227+gap,227,options.bottom,false,options.subBottom);
+                    cy = 351;
+                }
+                break;
+            case FaceSettings.REGULATOR:
+                titleY = 0;
+                cx = 338;
+                cy = 227;
+                Draw.label(dc,115,227,"MERIDIAN",fonts.detailFont,ink);
+                LayoutArt.register(dc,fonts,126,true,options.metal);
+                if (options.seconds) {
+                    LayoutArt.register(dc,fonts,328,false,options.metal);
+                } else {
+                    Draw.label(dc,227,328,"73",fonts.valueFont,ink);
+                }
+                break;
+            case FaceSettings.OPEN_HEART:
+                calendar = FaceSettings.NO_DATE;
+                Draw.label(dc,227,141,"73",fonts.valueFont,ink);
+                LayoutArt.movement(dc,options.metal);
+                break;
+        }
+        if (titleY!=0) {
+            var color = options.lightDial() || options.metal==4 ? ink : FaceSettings.highlights[options.metal];
+            Draw.label(dc,228,titleY+1,"M E R I D I A N",fonts.titleFont,options.lightDial() ? 0xd2ccbf : 0x101013);
+            Draw.label(dc,227,titleY,"M E R I D I A N",fonts.titleFont,color);
+        }
+        CalendarWindow.paint(dc,date,calendar,fonts.calendarFont,options.metal,0,cx,cy);
     }
 }
