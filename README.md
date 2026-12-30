@@ -18,3 +18,33 @@
 Использованы Connect IQ SDK 9.3.1 и профиль `fenix8pro47mm` для 47 и 51 мм. Скрипт читает ключ подписи из `~/Library/Application Support/Garmin/ConnectIQ/Meridian73.der`. Ключ хранится отдельно.
 
 Запусти `./build.command` для сборки или `./build.command simulator` для запуска в эмуляторе. Новая сборка появится в `bin/`. Готовые фоны находятся в `resources/`. Для их повторной генерации скриптом `studio/plates.cjs` нужны модули Node.js `canvas` и `sharp`.
+
+## Где менять код
+
+Открывай корень проекта с `manifest.xml` и `monkey.jungle`. Начни с `source/MeridianFace.mc`. В нём видно, когда циферблат обновляет данные, рисует фон и двигает секундную стрелку.
+
+| Задача | Файлы в `source/` |
+| --- | --- |
+| Запуск приложения и вход в настройки | `MeridianApp.mc` |
+| Сон, пробуждение и кэш кадра | `MeridianFace.mc` |
+| Таймер и плавность хода | `SecondSweep.mc` |
+| Фоны, расположение индикаторов и заголовок | `render/Dial.mc` |
+| Стрелки, тени и ось | `render/Hands.mc` |
+| Шкалы и значки показателей | `render/Gauges.mc` |
+| Календарь и значки погоды | `render/CalendarWindow.mc`, `render/WeatherIcon.mc` |
+| Шрифты и общие функции рисования | `render/FaceFonts.mc`, `render/Draw.mc` |
+| Чтение данных часов и форматирование показателей | `data/FaceData.mc`, `data/MetricValue.mc` |
+| Расчёт калорий и разбор кодов погоды | `data/Calories.mc`, `data/WeatherSymbols.mc` |
+| Чтение и сохранение настроек, меню часов | `settings/FaceSettings.mc`, `settings/MeridianSettings.mc` |
+
+При добавлении показателя сохрани существующие числовые значения в `resources/preferences.xml` и `FaceSettings.Metric`. Добавь новый пункт в конец списков, обнови меню, подготовь значение в `MetricValue` и при необходимости нарисуй значок в `Gauges`.
+
+## Проверка изменений
+
+Запусти `./build.command test`. Тесты из `source/tests/MeridianTests.mc` выполняются в Garmin Simulator. Тестовая сборка `bin/TEST73.prg` отделена от установочной. Проверки отрисовки выявляют ошибки выполнения. Для визуальной проверки запусти `./build.command simulator` и открой `Settings => Trigger App Settings`.
+
+## Строгая типизация
+
+В `monkey.jungle` задано `project.typecheck = strict`. Скрипт `./build.command` передаёт компилятору Monkey C флаг `-l 3` для сборки, запуска в симуляторе и тестов. Для полей, аргументов и возвращаемых значений указывай типы. Для отсутствующих данных используй `or Null` и проверяй значение перед вычислениями. Типы локальных переменных компилятор выводит из выражений.
+
+Генератор фонов работает отдельно от сборки часов. Установи его зависимости командой `npm --prefix studio ci`. Для проверки JSDoc без перегенерации изображений выполни `npm --prefix studio run typecheck`. Параметры TypeScript находятся в `studio/jsconfig.json`.

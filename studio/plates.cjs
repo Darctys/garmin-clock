@@ -1,6 +1,8 @@
 const {createCanvas}=require('canvas')
 const sharp=require('sharp')
 const path=require('path')
+/** @typedef {[number, number, number]} RGB */
+/** @type {[RGB, RGB][]} */
 const colors=[
  [[194,152,97],[255,244,211]],
  [[0,13,11],[2,119,84]],
@@ -10,6 +12,11 @@ const colors=[
  [[1,6,23],[12,89,200]]
 ]
 const scale=4
+/**
+ * @param {number} theme
+ * @param {boolean} rim
+ * @returns {Promise<void>}
+ */
 async function plate(theme,rim){
  const canvas=createCanvas(454*scale,454*scale), c=canvas.getContext('2d')
  const edge=rim?206:227, ink=theme?'#fff0d1':'#141c23'
@@ -33,7 +40,15 @@ async function plate(theme,rim){
  }
  c.putImageData(raster,0,0)
  c.scale(scale,scale); c.translate(227,227)
+ /** @param {number} i @param {() => void} draw */
  function rotate(i,draw){c.save();c.rotate(i*Math.PI/30);draw();c.restore()}
+ /**
+  * @param {number} x
+  * @param {number} y
+  * @param {number} w
+  * @param {number} h
+  * @param {string | import('canvas').CanvasGradient} color
+  */
  function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
  c.textAlign='center';c.textBaseline='middle'
  if(rim)for(const radius of [206,226]){

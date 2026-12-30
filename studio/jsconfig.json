@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "checkJs": true,
+    "allowJs": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "Node16",
+    "types": ["node"]
+  },
+  "include": ["plates.cjs"]
+}
