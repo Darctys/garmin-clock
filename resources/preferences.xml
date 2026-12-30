@@ -1,0 +1,163 @@
+<resources>
+  <properties>
+    <property id="DialColor" type="number">0</property>
+    <property id="Accent" type="number">0</property>
+    <property id="Left" type="number">1</property>
+    <property id="Right" type="number">2</property>
+    <property id="Bottom" type="number">3</property>
+    <property id="CaloriesPosition" type="number">0</property>
+    <property id="CalorieType" type="number">0</property>
+    <property id="Calendar" type="number">2</property>
+    <property id="TopWeather" type="boolean">true</property>
+    <property id="Rim" type="boolean">false</property>
+    <property id="Seconds" type="boolean">true</property>
+  </properties>
+  <settings>
+    <setting propertyKey="@Properties.DialColor" title="@Strings.TitleDialColor">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceDialColor0</listEntry>
+        <listEntry value="1">@Strings.ChoiceDialColor1</listEntry>
+        <listEntry value="2">@Strings.ChoiceDialColor2</listEntry>
+        <listEntry value="3">@Strings.ChoiceDialColor3</listEntry>
+        <listEntry value="4">@Strings.ChoiceDialColor4</listEntry>
+        <listEntry value="5">@Strings.ChoiceDialColor5</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Accent" title="@Strings.TitleAccent">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceAccent0</listEntry>
+        <listEntry value="1">@Strings.ChoiceAccent1</listEntry>
+        <listEntry value="2">@Strings.ChoiceAccent2</listEntry>
+        <listEntry value="3">@Strings.ChoiceAccent3</listEntry>
+        <listEntry value="4">@Strings.ChoiceAccent4</listEntry>
+        <listEntry value="5">@Strings.ChoiceAccent5</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Left" title="@Strings.TitleLeft">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceLeft0</listEntry>
+        <listEntry value="1">@Strings.ChoiceLeft1</listEntry>
+        <listEntry value="2">@Strings.ChoiceLeft2</listEntry>
+        <listEntry value="3">@Strings.ChoiceLeft3</listEntry>
+        <listEntry value="4">@Strings.ChoiceLeft4</listEntry>
+        <listEntry value="5">@Strings.ChoiceLeft5</listEntry>
+        <listEntry value="6">@Strings.ChoiceLeft6</listEntry>
+        <listEntry value="7">@Strings.ChoiceLeft7</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Right" title="@Strings.TitleRight">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceRight0</listEntry>
+        <listEntry value="1">@Strings.ChoiceRight1</listEntry>
+        <listEntry value="2">@Strings.ChoiceRight2</listEntry>
+        <listEntry value="3">@Strings.ChoiceRight3</listEntry>
+        <listEntry value="4">@Strings.ChoiceRight4</listEntry>
+        <listEntry value="5">@Strings.ChoiceRight5</listEntry>
+        <listEntry value="6">@Strings.ChoiceRight6</listEntry>
+        <listEntry value="7">@Strings.ChoiceRight7</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Bottom" title="@Strings.TitleBottom">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceBottom0</listEntry>
+        <listEntry value="1">@Strings.ChoiceBottom1</listEntry>
+        <listEntry value="2">@Strings.ChoiceBottom2</listEntry>
+        <listEntry value="3">@Strings.ChoiceBottom3</listEntry>
+        <listEntry value="4">@Strings.ChoiceBottom4</listEntry>
+        <listEntry value="5">@Strings.ChoiceBottom5</listEntry>
+        <listEntry value="6">@Strings.ChoiceBottom6</listEntry>
+        <listEntry value="7">@Strings.ChoiceBottom7</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.CaloriesPosition" title="@Strings.TitleCaloriesPosition">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceCaloriesPosition0</listEntry>
+        <listEntry value="1">@Strings.ChoiceCaloriesPosition1</listEntry>
+        <listEntry value="2">@Strings.ChoiceCaloriesPosition2</listEntry>
+        <listEntry value="3">@Strings.ChoiceCaloriesPosition3</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.CalorieType" title="@Strings.TitleCalorieType">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.CalorieTotal</listEntry>
+        <listEntry value="1">@Strings.CalorieActive</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Calendar" title="@Strings.TitleCalendar">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceCalendar0</listEntry>
+        <listEntry value="1">@Strings.ChoiceCalendar1</listEntry>
+        <listEntry value="2">@Strings.ChoiceCalendar2</listEntry>
+        <listEntry value="3">@Strings.ChoiceCalendar3</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.TopWeather" title="@Strings.TitleTopWeather">
+      <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.Rim" title="@Strings.TitleRim">
+      <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.Seconds" title="@Strings.TitleSeconds">
+      <settingConfig type="boolean" />
+    </setting>
+  </settings>
+  <strings>
+    <string id="TitleDialColor">Циферблат</string>
+    <string id="ChoiceDialColor0">Слоновая кость</string>
+    <string id="ChoiceDialColor1">Изумруд</string>
+    <string id="ChoiceDialColor2">Океан</string>
+    <string id="ChoiceDialColor3">Графит</string>
+    <string id="ChoiceDialColor4">Бордо</string>
+    <string id="ChoiceDialColor5">Кобальт</string>
+    <string id="TitleAccent">Акцент</string>
+    <string id="ChoiceAccent0">Киноварь</string>
+    <string id="ChoiceAccent1">Золото</string>
+    <string id="ChoiceAccent2">Апельсин</string>
+    <string id="ChoiceAccent3">Жемчуг</string>
+    <string id="ChoiceAccent4">Мята</string>
+    <string id="ChoiceAccent5">Лёд</string>
+    <string id="TitleLeft">Слева</string>
+    <string id="ChoiceLeft0">Выкл.</string>
+    <string id="ChoiceLeft1">Пульс</string>
+    <string id="ChoiceLeft2">Заряд часов</string>
+    <string id="ChoiceLeft3">Шаги</string>
+    <string id="ChoiceLeft4">Дистанция (км)</string>
+    <string id="ChoiceLeft5">Калории</string>
+    <string id="ChoiceLeft6">Этажи</string>
+    <string id="ChoiceLeft7">Погода (°C)</string>
+    <string id="TitleRight">Справа</string>
+    <string id="ChoiceRight0">Выкл.</string>
+    <string id="ChoiceRight1">Пульс</string>
+    <string id="ChoiceRight2">Заряд часов</string>
+    <string id="ChoiceRight3">Шаги</string>
+    <string id="ChoiceRight4">Дистанция (км)</string>
+    <string id="ChoiceRight5">Калории</string>
+    <string id="ChoiceRight6">Этажи</string>
+    <string id="ChoiceRight7">Погода (°C)</string>
+    <string id="TitleBottom">Снизу</string>
+    <string id="ChoiceBottom0">Выкл.</string>
+    <string id="ChoiceBottom1">Пульс</string>
+    <string id="ChoiceBottom2">Заряд часов</string>
+    <string id="ChoiceBottom3">Шаги</string>
+    <string id="ChoiceBottom4">Дистанция (км)</string>
+    <string id="ChoiceBottom5">Калории</string>
+    <string id="ChoiceBottom6">Этажи</string>
+    <string id="ChoiceBottom7">Погода (°C)</string>
+    <string id="TitleCaloriesPosition">Калории</string>
+    <string id="ChoiceCaloriesPosition0">Выключено</string>
+    <string id="ChoiceCaloriesPosition1">Под нижним кругом</string>
+    <string id="ChoiceCaloriesPosition2">В нижнем круге</string>
+    <string id="ChoiceCaloriesPosition3">Вместо MERIDIAN</string>
+    <string id="TitleCalorieType">Тип калорий</string>
+    <string id="CalorieTotal">Общие</string>
+    <string id="CalorieActive">Активные (оценка)</string>
+    <string id="TitleCalendar">Календарь</string>
+    <string id="ChoiceCalendar0">Выкл.</string>
+    <string id="ChoiceCalendar1">Число</string>
+    <string id="ChoiceCalendar2">День и число</string>
+    <string id="ChoiceCalendar3">День недели</string>
+    <string id="TitleTopWeather">Температура сверху</string>
+    <string id="TitleRim">Внешний обод</string>
+    <string id="TitleSeconds">Секундная стрелка</string>
+  </strings>
+</resources>

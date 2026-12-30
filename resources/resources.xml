@@ -1,0 +1,17 @@
+<resources>
+  <string id="AppName">Meridian 73</string>
+  <bitmap id="LauncherIcon" filename="icon.png"/>
+  <bitmap id="Ivory" filename="ivory.png" dithering="none"/>
+  <bitmap id="Rim" filename="rim.png" dithering="none"/>
+  <bitmap id="Counter" filename="counter.png" dithering="none"/>
+  <bitmap id="Palette0" filename="palette0.png" dithering="none"/>
+  <bitmap id="Palette1" filename="palette1.png" dithering="none"/>
+  <bitmap id="Palette2" filename="palette2.png" dithering="none"/>
+  <bitmap id="Palette3" filename="palette3.png" dithering="none"/>
+  <bitmap id="Palette4" filename="palette4.png" dithering="none"/>
+  <bitmap id="Palette5" filename="palette5.png" dithering="none"/>
+  <bitmap id="Palette6" filename="palette6.png" dithering="none"/>
+  <bitmap id="Palette7" filename="palette7.png" dithering="none"/>
+  <bitmap id="Palette8" filename="palette8.png" dithering="none"/>
+  <bitmap id="Palette9" filename="palette9.png" dithering="none"/>
+</resources>

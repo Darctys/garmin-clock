@@ -1,0 +1,63 @@
+import Toybox.Lang;
+import Toybox.Application.Properties;
+import Toybox.WatchUi;
+
+class MeridianSettings extends WatchUi.Menu2InputDelegate {
+    private var root;
+    private var choices as Lang.Dictionary = {};
+
+    function initialize(menu) {
+        Menu2InputDelegate.initialize();
+        root = menu;
+        add("DialColor", Rez.Strings.TitleDialColor, [Rez.Strings.ChoiceDialColor0, Rez.Strings.ChoiceDialColor1, Rez.Strings.ChoiceDialColor2, Rez.Strings.ChoiceDialColor3, Rez.Strings.ChoiceDialColor4, Rez.Strings.ChoiceDialColor5]);
+        add("Accent", Rez.Strings.TitleAccent, [Rez.Strings.ChoiceAccent0, Rez.Strings.ChoiceAccent1, Rez.Strings.ChoiceAccent2, Rez.Strings.ChoiceAccent3, Rez.Strings.ChoiceAccent4, Rez.Strings.ChoiceAccent5]);
+        add("Left", Rez.Strings.TitleLeft, [Rez.Strings.ChoiceLeft0, Rez.Strings.ChoiceLeft1, Rez.Strings.ChoiceLeft2, Rez.Strings.ChoiceLeft3, Rez.Strings.ChoiceLeft4, Rez.Strings.ChoiceLeft5, Rez.Strings.ChoiceLeft6, Rez.Strings.ChoiceLeft7]);
+        add("Right", Rez.Strings.TitleRight, choices["Left"] as Lang.Array);
+        add("Bottom", Rez.Strings.TitleBottom, choices["Left"] as Lang.Array);
+        add("CaloriesPosition", Rez.Strings.TitleCaloriesPosition, [Rez.Strings.ChoiceCaloriesPosition0, Rez.Strings.ChoiceCaloriesPosition1, Rez.Strings.ChoiceCaloriesPosition2, Rez.Strings.ChoiceCaloriesPosition3]);
+        add("CalorieType", Rez.Strings.TitleCalorieType, [Rez.Strings.CalorieTotal, Rez.Strings.CalorieActive]);
+        add("Calendar", Rez.Strings.TitleCalendar, [Rez.Strings.ChoiceCalendar0, Rez.Strings.ChoiceCalendar1, Rez.Strings.ChoiceCalendar2, Rez.Strings.ChoiceCalendar3]);
+        root.addItem(new WatchUi.ToggleMenuItem(Rez.Strings.TitleTopWeather, null, "TopWeather", Properties.getValue("TopWeather"), null));
+        root.addItem(new WatchUi.ToggleMenuItem(Rez.Strings.TitleRim, null, "Rim", Properties.getValue("Rim"), null));
+        root.addItem(new WatchUi.ToggleMenuItem(Rez.Strings.TitleSeconds, null, "Seconds", Properties.getValue("Seconds"), null));
+    }
+
+    private function add(key, title, options as Lang.Array) {
+        choices[key] = options;
+        root.addItem(new WatchUi.MenuItem(title, options[Properties.getValue(key) as Lang.Number], key, null));
+    }
+
+    function onSelect(item as WatchUi.MenuItem) as Void {
+        var key = item.getId() as Lang.String;
+        if (item instanceof WatchUi.ToggleMenuItem) {
+            revision++;
+            Properties.setValue(key, item.isEnabled());
+            WatchUi.requestUpdate();
+            return;
+        }
+        var options = choices[key] as Lang.Array;
+        var menu = new WatchUi.Menu2({:title => item.getLabel()});
+        for (var i = 0; i < options.size(); i++) {
+            menu.addItem(new WatchUi.MenuItem(options[i], null, i, null));
+        }
+        menu.setFocus(Properties.getValue(key) as Lang.Number);
+        WatchUi.pushView(menu, new MeridianChoice(item), WatchUi.SLIDE_LEFT);
+    }
+}
+
+class MeridianChoice extends WatchUi.Menu2InputDelegate {
+    private var parentItem;
+
+    function initialize(item) {
+        Menu2InputDelegate.initialize();
+        parentItem = item;
+    }
+
+    function onSelect(item as WatchUi.MenuItem) as Void {
+        revision++;
+        Properties.setValue(parentItem.getId() as Lang.String, item.getId() as Lang.Number);
+        parentItem.setSubLabel(item.getLabel());
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+        WatchUi.requestUpdate();
+    }
+}

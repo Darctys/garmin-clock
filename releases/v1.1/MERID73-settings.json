@@ -1,0 +1,369 @@
+{
+  "settings" : [ {
+    "key" : "DialColor",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "TitleDialColor",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "ChoiceDialColor0",
+      "value" : 0
+    }, {
+      "display" : "ChoiceDialColor1",
+      "value" : 1
+    }, {
+      "display" : "ChoiceDialColor2",
+      "value" : 2
+    }, {
+      "display" : "ChoiceDialColor3",
+      "value" : 3
+    }, {
+      "display" : "ChoiceDialColor4",
+      "value" : 4
+    }, {
+      "display" : "ChoiceDialColor5",
+      "value" : 5
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "Accent",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "TitleAccent",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "ChoiceAccent0",
+      "value" : 0
+    }, {
+      "display" : "ChoiceAccent1",
+      "value" : 1
+    }, {
+      "display" : "ChoiceAccent2",
+      "value" : 2
+    }, {
+      "display" : "ChoiceAccent3",
+      "value" : 3
+    }, {
+      "display" : "ChoiceAccent4",
+      "value" : 4
+    }, {
+      "display" : "ChoiceAccent5",
+      "value" : 5
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "Left",
+    "valueType" : "number",
+    "defaultValue" : 1,
+    "configTitle" : "TitleLeft",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "ChoiceLeft0",
+      "value" : 0
+    }, {
+      "display" : "ChoiceLeft1",
+      "value" : 1
+    }, {
+      "display" : "ChoiceLeft2",
+      "value" : 2
+    }, {
+      "display" : "ChoiceLeft3",
+      "value" : 3
+    }, {
+      "display" : "ChoiceLeft4",
+      "value" : 4
+    }, {
+      "display" : "ChoiceLeft5",
+      "value" : 5
+    }, {
+      "display" : "ChoiceLeft6",
+      "value" : 6
+    }, {
+      "display" : "ChoiceLeft7",
+      "value" : 7
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "Right",
+    "valueType" : "number",
+    "defaultValue" : 2,
+    "configTitle" : "TitleRight",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "ChoiceRight0",
+      "value" : 0
+    }, {
+      "display" : "ChoiceRight1",
+      "value" : 1
+    }, {
+      "display" : "ChoiceRight2",
+      "value" : 2
+    }, {
+      "display" : "ChoiceRight3",
+      "value" : 3
+    }, {
+      "display" : "ChoiceRight4",
+      "value" : 4
+    }, {
+      "display" : "ChoiceRight5",
+      "value" : 5
+    }, {
+      "display" : "ChoiceRight6",
+      "value" : 6
+    }, {
+      "display" : "ChoiceRight7",
+      "value" : 7
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "Bottom",
+    "valueType" : "number",
+    "defaultValue" : 3,
+    "configTitle" : "TitleBottom",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "ChoiceBottom0",
+      "value" : 0
+    }, {
+      "display" : "ChoiceBottom1",
+      "value" : 1
+    }, {
+      "display" : "ChoiceBottom2",
+      "value" : 2
+    }, {
+      "display" : "ChoiceBottom3",
+      "value" : 3
+    }, {
+      "display" : "ChoiceBottom4",
+      "value" : 4
+    }, {
+      "display" : "ChoiceBottom5",
+      "value" : 5
+    }, {
+      "display" : "ChoiceBottom6",
+      "value" : 6
+    }, {
+      "display" : "ChoiceBottom7",
+      "value" : 7
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "CaloriesPosition",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "TitleCaloriesPosition",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "ChoiceCaloriesPosition0",
+      "value" : 0
+    }, {
+      "display" : "ChoiceCaloriesPosition1",
+      "value" : 1
+    }, {
+      "display" : "ChoiceCaloriesPosition2",
+      "value" : 2
+    }, {
+      "display" : "ChoiceCaloriesPosition3",
+      "value" : 3
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "CalorieType",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "TitleCalorieType",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "CalorieTotal",
+      "value" : 0
+    }, {
+      "display" : "CalorieActive",
+      "value" : 1
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "Calendar",
+    "valueType" : "number",
+    "defaultValue" : 2,
+    "configTitle" : "TitleCalendar",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "ChoiceCalendar0",
+      "value" : 0
+    }, {
+      "display" : "ChoiceCalendar1",
+      "value" : 1
+    }, {
+      "display" : "ChoiceCalendar2",
+      "value" : 2
+    }, {
+      "display" : "ChoiceCalendar3",
+      "value" : 3
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "TopWeather",
+    "valueType" : "boolean",
+    "defaultValue" : true,
+    "configTitle" : "TitleTopWeather",
+    "configPrompt" : null,
+    "configType" : "boolean",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "Rim",
+    "valueType" : "boolean",
+    "defaultValue" : false,
+    "configTitle" : "TitleRim",
+    "configPrompt" : null,
+    "configType" : "boolean",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "Seconds",
+    "valueType" : "boolean",
+    "defaultValue" : true,
+    "configTitle" : "TitleSeconds",
+    "configPrompt" : null,
+    "configType" : "boolean",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  } ],
+  "supportsLiveValidation" : false,
+  "languages" : {
+    "valyrian" : {
+      "ChoiceBottom6" : "Этажи",
+      "ChoiceBottom7" : "Погода (°C)",
+      "ChoiceBottom4" : "Дистанция (км)",
+      "ChoiceBottom5" : "Калории",
+      "ChoiceCaloriesPosition2" : "В нижнем круге",
+      "ChoiceCaloriesPosition3" : "Вместо MERIDIAN",
+      "ChoiceCaloriesPosition0" : "Выключено",
+      "ChoiceCaloriesPosition1" : "Под нижним кругом",
+      "ChoiceBottom2" : "Заряд часов",
+      "ChoiceBottom3" : "Шаги",
+      "ChoiceDialColor0" : "Слоновая кость",
+      "ChoiceBottom0" : "Выкл.",
+      "ChoiceDialColor1" : "Изумруд",
+      "ChoiceBottom1" : "Пульс",
+      "TitleDialColor" : "Циферблат",
+      "TitleSeconds" : "Секундная стрелка",
+      "ChoiceRight7" : "Погода (°C)",
+      "ChoiceRight6" : "Этажи",
+      "ChoiceRight5" : "Калории",
+      "TitleRight" : "Справа",
+      "ChoiceRight4" : "Дистанция (км)",
+      "TitleCalendar" : "Календарь",
+      "ChoiceRight3" : "Шаги",
+      "ChoiceRight2" : "Заряд часов",
+      "ChoiceRight1" : "Пульс",
+      "ChoiceRight0" : "Выкл.",
+      "TitleAccent" : "Акцент",
+      "ChoiceDialColor2" : "Океан",
+      "ChoiceLeft1" : "Пульс",
+      "ChoiceDialColor3" : "Графит",
+      "ChoiceLeft0" : "Выкл.",
+      "ChoiceDialColor4" : "Бордо",
+      "ChoiceLeft3" : "Шаги",
+      "ChoiceDialColor5" : "Кобальт",
+      "ChoiceLeft2" : "Заряд часов",
+      "TitleCaloriesPosition" : "Калории",
+      "ChoiceAccent2" : "Апельсин",
+      "ChoiceLeft5" : "Калории",
+      "ChoiceAccent1" : "Золото",
+      "ChoiceLeft4" : "Дистанция (км)",
+      "ChoiceAccent0" : "Киноварь",
+      "ChoiceLeft7" : "Погода (°C)",
+      "ChoiceLeft6" : "Этажи",
+      "ChoiceAccent5" : "Лёд",
+      "ChoiceAccent4" : "Мята",
+      "ChoiceAccent3" : "Жемчуг",
+      "AppName" : "Meridian 73",
+      "TitleTopWeather" : "Температура сверху",
+      "TitleRim" : "Внешний обод",
+      "TitleCalorieType" : "Тип калорий",
+      "ChoiceCalendar0" : "Выкл.",
+      "ChoiceCalendar1" : "Число",
+      "ChoiceCalendar2" : "День и число",
+      "ChoiceCalendar3" : "День недели",
+      "TitleBottom" : "Снизу",
+      "CalorieTotal" : "Общие",
+      "TitleLeft" : "Слева",
+      "CalorieActive" : "Активные (оценка)"
+    }
+  }
+}
