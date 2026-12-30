@@ -305,7 +305,7 @@ function interactiveStyles(logger as Test.Logger) as Boolean {
             if (i==1) { Test.assert(before.lunarInfo!=after.lunarInfo); }
             if (i==2) { Test.assert(!after.balance); }
             Test.assert(face.hold(227,227));
-            Test.assertEqual((before.layout+1)%8,new FaceOptions().layout);
+            Test.assertEqual((before.layout+1)%16,new FaceOptions().layout);
             face.onEnterSleep();
             Test.assert(!face.hold(227,227));
             face.onHide();
@@ -466,5 +466,66 @@ function atelierControls(logger as Test.Logger) as Boolean {
     o.layout=FaceSettings.CHRONOGRAPH;
     o.bottom=FaceSettings.STEPS;
     Hands.hand(dc,180,185,false,o,0,Hands.finish(0),227,1.0,1.0);
+    return true;
+}
+
+(:test)
+function masterGallery(logger as Test.Logger) as Boolean {
+    var saved=Styles.current();
+    var old=new FaceOptions();
+    var frame=Graphics.createBufferedBitmap({:width=>454,:height=>454});
+    var dc=(frame.get() as Graphics.BufferedBitmap).getDc();
+    try {
+        FaceSettings.save("NightMode",0);
+        FaceSettings.save("AutoEco",false);
+        FaceSettings.save("Profile",0);
+        Test.assert(Styles.valid(saved.slice(0,32) as Array<Number>));
+        for (var group=0;group<9;group++) {
+            var child=new MeridianSettings(new Toybox.WatchUi.Menu2({:title=>"Test"}),group);
+            child.refreshStyle();
+        }
+        var menu=new MeridianSettings(new Toybox.WatchUi.Menu2({:title=>"Test"}),-1);
+        for (var i=0;i<8;i++) {
+            logger.debug("Atelier 1.7 " + i);
+            Styles.master(i);
+            menu.refreshStyle();
+            var o=new FaceOptions();
+            Test.assertEqual(26+i,o.texture);
+            Test.assertEqual(8+i,o.layout);
+            Test.assertEqual(5,o.cadence());
+            FaceSettings.save("Lens",i%6);
+            FaceSettings.save("SecForm",i%4);
+            FaceSettings.save("Tail",i%6);
+            FaceSettings.save("Speed",i%7);
+            FaceSettings.save("Part14",i+7);
+            FaceSettings.save("Grain",i%4);
+            FaceSettings.save("BladeWidth",i%5);
+            FaceSettings.save("BladeLength",i%4);
+            FaceSettings.save("Part18",8);
+            var snapshot=Styles.current();
+            Test.assert(Styles.valid(snapshot));
+            Styles.apply(snapshot);
+            Test.assertEqual(-12,new FaceOptions().offset(18));
+            var face=new MeridianFace();
+            face.onUpdate(dc);
+            Test.assertEqual(i==0 || i==6,face.dynamicAt(4000));
+            face.onEnterSleep();
+            face.onUpdate(dc);
+            face.onHide();
+        }
+        var data=new FaceData();
+        data.steps=450;
+        data.goal=1000;
+        for (var j=8;j<=21;j++) {
+            var v=new MetricValue(j as FaceSettings.Metric,data);
+            Test.assert(v.unit.length()>0);
+            if (j==FaceSettings.REMAIN) { Test.assertEqual("550",v.value); }
+        }
+    } finally {
+        Styles.apply(saved);
+        FaceSettings.save("NightMode",old.style);
+        FaceSettings.save("Profile",old.profile);
+        FaceSettings.save("AutoEco",old.autoEco);
+    }
     return true;
 }

@@ -49,8 +49,13 @@ class SecondSweep {
             epoch = t;
         }
         var ms = t - epoch;
-        var step = speed==1 ? 250 : 100;
+        var rates=[1,4,10,5,6,8,1];
         ms = ms<0 ? 0 : (ms>=1000 ? 999 : ms);
-        return second*6.0+(ms/step)*step*0.006;
+        if (speed==6) {
+            return second*6.0+(ms<100 ? 0.88 : (ms<200 ? -0.26 : 0.0));
+        }
+        var hz=rates[speed];
+        var step=(ms*hz+450)/1000;
+        return second*6.0+(step>=hz ? hz-1 : step)*6.0/hz;
     }
 }

@@ -43,6 +43,26 @@ module Hands {
         var zones = [] as Array<Array<Number>>;
         var date = o.calendar!=FaceSettings.NO_DATE;
         var w = o.calendar==FaceSettings.BOTH ? 48 : 28;
+        if (o.layout>=8) {
+            var compact=o.layout==FaceSettings.GMT || o.layout==FaceSettings.SECTOR;
+            var gap17=o.layout==FaceSettings.GMT ? 90 : 112;
+            if (o.layout==FaceSettings.GRAND) { zones.add([0,0,70,70]); return zones; }
+            if (date) { zones.add([o.offset(3),(compact ? -65 : -79)+o.offset(4),(51*o.scalePart(1)).toNumber(),(25*o.scalePart(1)).toNumber()]); }
+            if (o.weather) { zones.add([o.offset(6),(compact ? -93 : -121)+o.offset(7),40,10]); }
+            if (o.layout!=FaceSettings.SECTOR) {
+                for (var i=4;i<6;i++) {
+                    if ((i==4 ? o.left : o.right)==FaceSettings.OFF) { continue; }
+                    var size=(43*o.scalePart(i)).toNumber();
+                    zones.add([(i==4 ? -gap17 : gap17)+o.offset(3*i),(compact ? -5 : 8)+o.offset(3*i+1),size,size]);
+                }
+            }
+            if (o.layout==FaceSettings.TOURBILLON && o.cage==1) {
+                var radius=(71*o.scalePart(6)).toNumber();
+                zones.add([o.offset(18),92+o.offset(19),radius,radius]);
+            }
+            if (o.layout==FaceSettings.TRIPLE || o.layout==FaceSettings.DAY_NIGHT || o.layout==FaceSettings.RESERVE) { zones.add([0,96,61,61]); }
+            return zones;
+        }
         switch (o.layout) {
             case FaceSettings.CHRONOGRAPH:
                 if (date) { zones.add([0,-90,w,19]); }
@@ -164,7 +184,7 @@ module Hands {
             if (opacity>0 && part.size()>=6) {
                 if (opacity==255) {
                     var core=slice(insert,low,high);
-                    var arch=o.handStyle==5 ? slice(window,low,high) : null;
+                    var arch=(o.handStyle==5 || o.handStyle==7) ? slice(window,low,high) : null;
                     for (var s=-1;s<=1;s+=2) {
                         facet(dc,dx,dy,part,s,4,0x16000000);
                         facet(dc,dx,dy,part,s,3,0x2a000000);
@@ -209,6 +229,8 @@ module Hands {
             }
             return;
         }
+        width*=0.6+options.bladeWidth*0.2;
+        length*=0.8+options.bladeLength*0.1;
         var r = radius;
         var style = options.handStyle;
         var body = [] as Array<Number>;
@@ -228,16 +250,35 @@ module Hands {
         } else if (style == 4) { // Leaf
             body = [0,-14,3,-14,3,12,7,r*3/10,10,r/2,10,r*6/10,9,r*7/10,6,r*84/100,0,r];
             insert = [0,22,4,r*4/10,5,r*6/10,4,r*7/10,0,r-17];
+        } else if (style==6) {
+            body=[0,-15,4,-15,3,r-46,9,r-42,12,r-34,10,r-26,4,r-22,0,r,0,r-25,6,r-28,8,r-34,6,r-40,0,r-43];
+            insert=[0,18,1,18,1,r-48,0,r-48];
+        } else if (style==7) {
+            body=[0,-14,5,-14,5,r-47,12,r-43,15,r-34,12,r-25,5,r-21,0,r];
+            insert=[0,15,2,15,2,r-49,0,r-49];
+        } else if (style==8) {
+            body=[0,-14,5,-14,5,r-45,16,r-34,4,r-22,0,r];
+            insert=[0,18,2,18,2,r-44,12,r-34,0,r-22];
+        } else if (style==9) {
+            body=[0,-14,3,-14,9,26,4,r-26,0,r];
+            insert=[0,26,4,26,0,r-15];
+        } else if (style==10) {
+            body=[0,-14,6,-14,6,r-10,0,r];
+            insert=[0,16,3,16,3,r-12,0,r-6];
+        } else if (style==11) {
+            body=[0,-14,5,-14,10,23,6,r-31,0,r,0,r-27,3,r-32,6,26,0,17];
+            insert=[0,r-25,3,r-25,0,r-9];
         } else { // Cathedral
             body = [0,-16,4,-16,5,18,9,r-44,13,r-34,10,r-24,4,r-17,0,r];
             insert = [0,18,3,18,6,r-46,0,r-46];
         }
         var window = [1,r-42,6,r-42,10,r-34,7,r-25,1,r-20] as Array<Number>;
+        if (style==7) { window=[1,r-45,8,r-42,11,r-34,8,r-26,1,r-23]; }
         var tip = (r*length).toNumber();
         if (width!=1.0 || length!=1.0) {
             resize(body,width,length);
             resize(insert,width,length);
-            if (style==5) { resize(window,width,length); }
+            if (style==5 || style==7) { resize(window,width,length); }
         }
         var lume = options.lightDial() && options.metal != 4 ? Draw.INK : 0xfff1ca;
         var lit = Atelier.side(options,dx,dy);
@@ -245,6 +286,20 @@ module Hands {
         shadowY=-options.lightY*options.strength()*0.021;
         var segmented = options.fade>0 && options.fade<=5 && cy==227 && polish!=null &&
             segments(dc,dx,dy,tip,options,body,insert,window,polish,lume,lit);
+        var onGear=(options.layout==FaceSettings.TOURBILLON && options.cage==1) || options.layout==FaceSettings.GRAND;
+        if (!segmented && onGear) {
+            dc.setPenWidth(3.5);
+            dc.setStroke(0xf0060b12);
+            for (var edge=-1;edge<=1;edge+=2) {
+                for (var n=0;n<body.size()-2;n+=2) {
+                    var u=edge*body[n];
+                    var v=body[n+1];
+                    var next=edge*body[n+2];
+                    var end=body[n+3];
+                    dc.drawLine(227+dx*v-dy*u,cy+dy*v+dx*u,227+dx*end-dy*next,cy+dy*end+dx*next);
+                }
+            }
+        }
         if (!segmented) {
             for (var side=-1; side<=1; side+=2) {
                 facetAt(dc,cy,dx,dy,body,side,4,0x16000000);
@@ -283,9 +338,14 @@ module Hands {
             }
             if (segmented) { continue; }
             facetAt(dc,cy,dx,dy,insert,side,0,lume);
-            if (style == 5) {
+            if (style == 5 || style==7) {
                 facetAt(dc,cy,dx,dy,window,side,0,lume);
             }
+        }
+        if (style==7 && !segmented) {
+            var mx=227+((r-34)*length*dx).toNumber();
+            var my=cy+((r-34)*length*dy).toNumber();
+            for (var k=0;k<3;k++) { Draw.stroke(dc,mx,my,angle+k*120,0,11*width,2,FaceSettings.shadows[options.metal]); }
         }
     }
 
@@ -348,6 +408,45 @@ module Hands {
         }
     }
 
+    function customSeconds(dc as Graphics.Dc,angle as Numeric,accent as Number,o as FaceOptions) as Void {
+        var colors=[accent,0xff3928,0xf5ba62,0xf4faff,0x76edc8,0x85bbff,0xff8731];
+        var col=o.secMetal==2 ? 0x2864b4 : colors[o.secColor];
+        var mini=o.layout==FaceSettings.REGULATOR;
+        var cy=mini ? 328 : 227;
+        var end=mini ? 54 : (o.layout==FaceSettings.DIVER ? 157 : 193);
+        var tail=mini ? 13 : 41;
+        var w=o.secWidth+1;
+        var dx=Math.sin(angle*0.017453293);
+        var dy=-Math.cos(angle*0.017453293);
+        var start=o.tail==5 ? -9 : -tail;
+        if (o.secForm==2) {
+            var mid=end/2;
+            Draw.stroke(dc,227,cy,angle,start,mid,w,col);
+            dc.drawLine(227+dx*mid,cy+dy*mid,227+dx*(mid+15)+dy*10,cy+dy*(mid+15)-dx*10);
+            dc.drawLine(227+dx*(mid+15)+dy*10,cy+dy*(mid+15)-dx*10,227+dx*(mid+10),cy+dy*(mid+10));
+            Draw.stroke(dc,227,cy,angle,mid+10,end,w,col);
+        } else {
+            Draw.stroke(dc,227,cy,angle,start,end,w,col);
+        }
+        if (o.secMetal!=0) { Draw.stroke(dc,227,cy,angle,10,end/2,1,0xb0ffffff); }
+        if (o.secForm==1) {
+            var b=end-(mini ? 12 : 25);
+            dc.setFill(0xff000000|col);
+            dc.fillPolygon([[227+dx*b+dy*5,cy+dy*b-dx*5],[227+dx*b-dy*5,cy+dy*b+dx*5],[227+dx*end,cy+dy*end]]);
+        }
+        if (o.secForm==3) { dc.setStroke(0xff000000|col); dc.setPenWidth(3); dc.drawCircle(227+dx*(end-17),cy+dy*(end-17),5); }
+        if (o.secTip!=0) { Draw.stroke(dc,227,cy,angle,end-11,end,w+1,o.secTip==1 ? 0xff3928 : 0xa6ffbd); }
+        var x=227-dx*tail;
+        var y=cy-dy*tail;
+        dc.setFill(0xff000000|col);
+        if (o.tail==0) { Draw.stroke(dc,227,cy,angle,-tail,-tail/2,w+2,col); }
+        if (o.tail==1) { dc.setPenWidth(3); dc.setStroke(0xff000000|col); dc.drawCircle(x,y,6); }
+        if (o.tail==2) { dc.fillPolygon([[x+8*dx,y+8*dy],[x+6*dy,y-6*dx],[x-8*dx,y-8*dy],[x-6*dy,y+6*dx]]); }
+        if (o.tail==3) { dc.fillPolygon([[x-9*dx,y-9*dy],[x+7*dy,y-7*dx],[x-7*dy,y+7*dx]]); }
+        if (o.tail==4) { dc.fillRectangle(x-5,y-5,10,10); }
+        if (mini) { Draw.disk(dc,227,cy,4,col); }
+    }
+
     function seconds(dc as Graphics.Dc, angle as Numeric, accent as Number, layout as FaceSettings.Layout) as Void {
         if (layout==FaceSettings.REGULATOR) {
             Draw.stroke(dc,227,328,angle,-10,54,3,Draw.PAPER);
@@ -372,5 +471,6 @@ module Hands {
         }
         Draw.disk(dc, 227, 227, 6, night ? Draw.INK : accent);
         Draw.disk(dc, 227, 227, 2, night ? accent : Draw.INK);
+        if (!night) { Draw.stroke(dc,227,227,57,-4,4,1.4,Draw.INK); }
     }
 }

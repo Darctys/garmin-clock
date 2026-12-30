@@ -17,7 +17,7 @@ class MeridianApp extends Application.AppBase {
 
     function getSettingsView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] or Null {
         var menu = new WatchUi.Menu2({:title => "Meridian 73"});
-        return [menu, new MeridianSettings(menu)];
+        return [menu, new MeridianSettings(menu,-1)];
     }
 
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {

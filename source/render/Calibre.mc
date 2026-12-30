@@ -37,45 +37,66 @@ class Calibre {
     }
 
     function paint(dc as Graphics.Dc,o as FaceOptions,ms as Number) as Void {
-        var skeleton=o.engine==3;
-        var cy=skeleton ? 227 : (o.engine==2 ? 300 : 321);
-        var r=skeleton ? (o.rim ? 147 : 161) : 81;
+        var tour=o.layout==FaceSettings.TOURBILLON;
+        var skeleton=o.layout==FaceSettings.GRAND || (!tour && o.engine==3);
+        var cx=tour ? 227+o.offset(18) : 227;
+        var cy=tour ? 319+o.offset(19) : (skeleton ? 227 : (o.engine==2 ? 300 : 321));
+        var r=tour ? (71*o.scalePart(6)).toNumber() : (skeleton ? (o.rim ? 147 : 155) : 81);
+        var phase=tour ? (ms%60000)*0.00010471976 : 0.0;
+        if (tour || o.layout==FaceSettings.GRAND) {
+            dc.setFill(Hands.finish(o.metal));
+            dc.fillCircle(cx,cy,r+4);
+            Draw.disk(dc,cx,cy,r+1,0x080f18);
+        }
         var hi=FaceSettings.highlights[o.metal];
         var lo=FaceSettings.shadows[o.metal];
         var tint=o.metal==4 ? 0xb0bbc3 : hi;
+        if (tour || o.layout==FaceSettings.GRAND) { tint=Atelier.level(tint,72); }
         var rot=(ms%40000)*0.00062831853;
         var beat=Math.sin((ms%1000)*0.01256637).toFloat();
         for (var j=0;j<8;j++) {
-            var a=j*0.785398163;
-            var x=227+Math.round(r*0.665*Math.sin(a)).toNumber();
+            var a=j*0.785398163+phase;
+            var x=cx+Math.round(r*0.665*Math.sin(a)).toNumber();
             var y=cy-Math.round(r*0.665*Math.cos(a)).toNumber();
             var big=j%2==0;
             spin(dc,big ? large : small,x,y,r*(big ? 0.331 : 0.265),big ? rot : -rot*1.25+0.13,tint);
             jewel(dc,x,y,skeleton ? 8 : 5,hi);
         }
         var size=(r*0.424).toNumber();
-        Draw.disk(dc,227,cy,size+3,0x080f17);
-        spin(dc,spring,227,cy,size*(0.94+0.06*beat),beat*0.35,0x9ebfdc);
+        Draw.disk(dc,cx,cy,size+3,0x080f17);
+        spin(dc,spring,cx,cy,size*(0.94+0.06*beat),beat*0.35,0x9ebfdc);
         dc.setPenWidth(skeleton ? 6 : 4);
         dc.setStroke(0xff000000|lo);
-        dc.drawCircle(227,cy,size);
+        dc.drawCircle(cx,cy,size);
         dc.setStroke(0xff000000|hi);
-        dc.drawArc(227,cy,size,Graphics.ARC_COUNTER_CLOCKWISE,55,164);
+        dc.drawArc(cx,cy,size,Graphics.ARC_COUNTER_CLOCKWISE,55,164);
         for (var i=0;i<3;i++) {
             var t=beat*69+i*120;
-            Draw.stroke(dc,227,cy,t,6,size,5,lo);
-            Draw.stroke(dc,227,cy-1,t,6,size,2,hi);
-            Draw.stroke(dc,227,cy,t,size-4,size+3,5,hi);
+            Draw.stroke(dc,cx,cy,t,6,size,5,lo);
+            Draw.stroke(dc,cx,cy-1,t,6,size,2,hi);
+            Draw.stroke(dc,cx,cy,t,size-4,size+3,5,hi);
+        }
+        if (tour || o.layout==FaceSettings.GRAND) {
+            var arms=tour ? 2 : 3;
+            for (var arm=0;arm<arms;arm++) {
+                var direction=phase*57.29578+arm*360/arms+39;
+                Draw.stroke(dc,cx,cy,direction,0,r,11,lo);
+                Draw.stroke(dc,cx,cy-1,direction,0,r,5,hi);
+                jewel(dc,cx+((r-8)*Math.sin(direction*0.017453293)).toNumber(),
+                    cy-((r-8)*Math.cos(direction*0.017453293)).toNumber(),5,hi);
+            }
+            jewel(dc,cx,cy,9,hi);
+            return;
         }
         var end=o.engine==1 ? 9 : r;
         var slope=o.engine==2 ? -0.28 : 0.0;
         var y1=cy-(r*slope).toNumber();
         var y2=cy+(end*slope).toNumber();
         dc.setFill(Hands.finish(o.metal));
-        dc.fillPolygon([[227-r,y1-10],[227+end,y2-8],[227+end,y2+8],[227-r,y1+10]]);
+        dc.fillPolygon([[cx-r,y1-10],[cx+end,y2-8],[cx+end,y2+8],[cx-r,y1+10]]);
         dc.setPenWidth(1.5);
         dc.setStroke(hi|0xff000000);
-        dc.drawLine(227-r,y1-9,227+end,y2-8);
+        dc.drawLine(cx-r,y1-9,cx+end,y2-8);
         if (o.engine==2) {
             Draw.disk(dc,190,cy+10,7,lo);
             Draw.disk(dc,264,cy-10,7,lo);
@@ -86,12 +107,12 @@ class Calibre {
         }
         for (var k=-1;k<=1;k+=2) {
             if (k==1 && o.engine==1) { break; }
-            var sx=227+k*(r-9);
-            var sy=cy+((sx-227)*slope).toNumber();
+            var sx=cx+k*(r-9);
+            var sy=cy+((sx-cx)*slope).toNumber();
             Draw.disk(dc,sx,sy,5,0x142433);
             dc.setStroke(0xffbfcad5);
             dc.drawLine(sx-3,sy+2,sx+3,sy-2);
         }
-        jewel(dc,227,cy,skeleton ? 14 : 10,hi);
+        jewel(dc,cx,cy,skeleton ? 14 : 10,hi);
     }
 }

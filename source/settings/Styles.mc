@@ -8,9 +8,10 @@ module Styles {
     const keys as Array<String> = [
         "DialColor","Texture","HandStyle","Metal","Accent","Markers","Lighting",
         "SubColor","SubSurface","SubRing","SubTicks","SubMode","Rim","Seconds","SubLeft","SubRight","SubBottom","Layout","Speed","Smart","Balance","LunarInfo","HandFade",
-        "Engine","Depth","Beam","Bearing","Dome","MarkLume","HandLume","DimLume","Glow"
+        "Engine","Depth","Beam","Bearing","Dome","MarkLume","HandLume","DimLume","Glow",
+        "Lens","Curve","Reflect","Flash","Grain","Chroma","BladeWidth","BladeLength","SecForm","Tail","SecMetal","SecTip","SecWidth","SecColor","Zone","Logo","Cage","Part0","Part1","Part2","Part3","Part4","Part5","Part6","Part7","Part8","Part9","Part10","Part11","Part12","Part13","Part14","Part15","Part16","Part17","Part18","Part19","Part20"
     ];
-    const counts as Array<Number> = [13,26,6,5,7,8,3,7,2,4,2,2,2,2,7,7,7,8,3,2,2,2,7,4,101,101,9,2,101,101,2,10];
+    const counts as Array<Number> = [13,34,12,5,7,8,3,7,2,4,2,2,2,2,7,7,7,16,7,2,2,2,7,4,101,101,9,2,101,101,2,10,6,3,3,2,4,3,5,4,4,6,3,3,4,7,27,2,2,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21];
     const names as Array<String> = [
         "Malachite","Pearl Moon","Marble Heart",
         "Meteorite","British Classic","Midnight","Arctic","Vintage 73","Racing","Deep Ocean"
@@ -48,6 +49,17 @@ module Styles {
             2,1,1,1,2,row[3],84,67,0,1,90,95,1,0]);
     }
 
+    function master(i as Number) as Void {
+        var metals=[1,0,2,0,1,1,2,0];
+        var hands=[6,7,8,9,10,6,11,9];
+        apply([2,26+i,hands[i],metals[i],1,7,2,1,1,1,1,0,0,1,0,0,0,8+i,
+            5,1,1,1,(i==0 || i==6) ? 0 : 2,1,95,67,0,1,90,95,1,0]);
+        var values=[1,1,1,1,0,1,2,2,1,1,1,1,1,2,15,1,1];
+        for (var j=32;j<keys.size();j++) {
+            Properties.setValue(keys[j],j<49 ? values[j-32] : 10);
+        }
+    }
+
     function current() as Array<Number> {
         var values = [] as Array<Number>;
         for (var i=0; i<keys.size(); i++) {
@@ -59,7 +71,7 @@ module Styles {
     }
 
     function valid(values as Array<Number>) as Boolean {
-        if (values.size()!=keys.size() && values.size()!=17 && values.size()!=18 && values.size()!=22 && values.size()!=23) { return false; }
+        if (values.size()!=keys.size() && values.size()!=32 && values.size()!=17 && values.size()!=18 && values.size()!=22 && values.size()!=23) { return false; }
         for (var i=0; i<values.size(); i++) {
             if (values[i]<0 || values[i]>=counts[i]) { return false; }
         }

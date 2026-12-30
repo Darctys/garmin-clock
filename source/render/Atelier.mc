@@ -36,10 +36,13 @@ module Atelier {
 
     function glass(dc as Graphics.Dc,o as FaceOptions) as Void {
         var a=Math.atan2(-o.lightY,o.lightX)*57.29578;
-        for (var i=0;i<12;i++) {
+        if (o.lens==5) { return; }
+        var tint=[0xffffff,0xe1f2ff,0xffdda0,0x407aff,0xb077ff];
+        var count=o.lens==0 ? 3 : (8+o.curve*4+(o.lens==2 ? 4 : 0));
+        for (var i=0;i<count;i++) {
             dc.setPenWidth(1.8);
-            dc.setStroke(Graphics.createColor(o.strength()*(13-i)/22,225,242,255));
-            dc.drawArc(227,227,225-i*1.7,Graphics.ARC_COUNTER_CLOCKWISE,a-69+i*3,a+69-i*3);
+            dc.setStroke(((o.strength()*(count-i)*(1+o.reflect)/count/2)<<24)|tint[o.lens]);
+            dc.drawArc(227,227,225-i*1.7,Graphics.ARC_COUNTER_CLOCKWISE,a-69+i*2,a+69-i*2);
         }
     }
 }

@@ -49,6 +49,14 @@
   <bitmap id="Texture22" filename="texture22.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Texture23" filename="texture23.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Texture24" filename="texture24.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture26" filename="texture26.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture27" filename="texture27.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture28" filename="texture28.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture29" filename="texture29.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture30" filename="texture30.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture31" filename="texture31.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture32" filename="texture32.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture33" filename="texture33.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Texture25" filename="texture25.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Wheel20" filename="wheel20.png" packingFormat="png" automaticPalette="false" dithering="none"/>
   <bitmap id="Wheel16" filename="wheel16.png" packingFormat="png" automaticPalette="false" dithering="none"/>

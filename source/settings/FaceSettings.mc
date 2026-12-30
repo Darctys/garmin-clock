@@ -4,7 +4,7 @@ import Toybox.WatchUi;
 
 // Numeric values match the persisted keys in resources/preferences.xml.
 module FaceSettings {
-    enum Layout { CHRONOGRAPH = 0, DRESS, DIVER, PILOT, BICOMPAX, MOONPHASE, REGULATOR, OPEN_HEART }
+    enum Layout { CHRONOGRAPH = 0, DRESS, DIVER, PILOT, BICOMPAX, MOONPHASE, REGULATOR, OPEN_HEART, TOURBILLON, GMT, BIG_DATE, DAY_NIGHT, RESERVE, TRIPLE, GRAND, SECTOR }
     enum Trigger { MANUAL = 0, SOLAR, SLEEP_PLAN, CUSTOM }
 
     function minutes(key as String) as Number {
@@ -19,7 +19,7 @@ module FaceSettings {
     enum Night { DAYLIGHT = 0, FULL, DATE_ONLY, MINIMAL }
     enum Theme { IVORY = 0, EMERALD, OCEAN, GRAPHITE, BORDEAUX, COBALT,
                  TITANIUM, CHAMPAGNE, RACING, ICE_BLUE, OBSIDIAN, PANDA, REVERSE }
-    enum Metric { OFF = 0, HEART, BATTERY, STEPS, DISTANCE, CALORIES, FLOORS, WEATHER }
+    enum Metric { OFF = 0, HEART, BATTERY, STEPS, DISTANCE, CALORIES, FLOORS, WEATHER, BODY, STRESS, REST_HR, OXYGEN, RECOVERY, INTENSITY, SLEEP_SCORE, ALTITUDE, PRESSURE, SUNRISE, SUNSET, REMAIN, DAYS, BREATH }
     enum Position { HIDDEN = 0, BELOW, INSIDE, TITLE }
     enum Calendar { NO_DATE = 0, DAY, BOTH, WEEKDAY }
     const ACTIVE as Number = 1;
@@ -85,6 +85,26 @@ class FaceOptions {
     var dimLume as Boolean;
     var profile as Number;
     var autoEco as Boolean;
+    var lens as Number;
+    var curve as Number;
+    var reflect as Number;
+    var flash as Number;
+    var grain as Number;
+    var chroma as Number;
+    var bladeWidth as Number;
+    var bladeLength as Number;
+    var secForm as Number;
+    var tail as Number;
+    var secMetal as Number;
+    var secTip as Number;
+    var secWidth as Number;
+    var secColor as Number;
+    var zone as Number;
+    var logo as Number;
+    var cage as Number;
+    var parts as Array<Number> =[];
+    function offset(i as Number) as Number { return parts[i]*6; }
+    function scalePart(i as Number) as Float { return 1.0+parts[i*3+2]*0.04; }
     var seconds as Boolean;
 
     function initialize() {
@@ -133,6 +153,24 @@ class FaceOptions {
         dimLume = Properties.getValue("DimLume") as Boolean;
         profile = Properties.getValue("Profile") as Number;
         autoEco = Properties.getValue("AutoEco") as Boolean;
+        lens = Properties.getValue("Lens") as Number;
+        curve = Properties.getValue("Curve") as Number;
+        reflect = Properties.getValue("Reflect") as Number;
+        flash = Properties.getValue("Flash") as Number;
+        grain = Properties.getValue("Grain") as Number;
+        chroma = Properties.getValue("Chroma") as Number;
+        bladeWidth = Properties.getValue("BladeWidth") as Number;
+        bladeLength = Properties.getValue("BladeLength") as Number;
+        secForm = Properties.getValue("SecForm") as Number;
+        tail = Properties.getValue("Tail") as Number;
+        secMetal = Properties.getValue("SecMetal") as Number;
+        secTip = Properties.getValue("SecTip") as Number;
+        secWidth = Properties.getValue("SecWidth") as Number;
+        secColor = Properties.getValue("SecColor") as Number;
+        zone = Properties.getValue("Zone") as Number;
+        logo = Properties.getValue("Logo") as Number;
+        cage = Properties.getValue("Cage") as Number;
+        for (var i=0;i<21;i++) { parts.add((Properties.getValue("Part"+i) as Number)-10); }
         seconds = Properties.getValue("Seconds") as Boolean;
     }
 
@@ -156,11 +194,11 @@ class FaceOptions {
     }
 
     function cadence() as Number {
-        return effective==0 ? speed : effective-1;
+        return effective==1 ? 0 : (effective==2 ? 1 : (effective==3 ? 2 : speed));
     }
 
     function lightDial() as Boolean {
-        if (texture>=18) { return texture==22 || texture==23; }
+        if (texture>=18) { return texture==22 || texture==23 || texture==29; }
         return theme == FaceSettings.IVORY || theme == FaceSettings.CHAMPAGNE ||
                theme == FaceSettings.ICE_BLUE || theme == FaceSettings.PANDA;
     }

@@ -25,7 +25,7 @@ class Dial {
         Rez.Drawables.Texture12,
         Rez.Drawables.Texture13,
         Rez.Drawables.Texture14, Rez.Drawables.Texture15, Rez.Drawables.Texture16, Rez.Drawables.Texture17,
-        Rez.Drawables.Texture18, Rez.Drawables.Texture19, Rez.Drawables.Texture20, Rez.Drawables.Texture21, Rez.Drawables.Texture22, Rez.Drawables.Texture23, Rez.Drawables.Texture24, Rez.Drawables.Texture25
+        Rez.Drawables.Texture18, Rez.Drawables.Texture19, Rez.Drawables.Texture20, Rez.Drawables.Texture21, Rez.Drawables.Texture22, Rez.Drawables.Texture23, Rez.Drawables.Texture24, Rez.Drawables.Texture25, Rez.Drawables.Texture26, Rez.Drawables.Texture27, Rez.Drawables.Texture28, Rez.Drawables.Texture29, Rez.Drawables.Texture30, Rez.Drawables.Texture31, Rez.Drawables.Texture32, Rez.Drawables.Texture33
     ];
     private var plate as Graphics.BitmapType or Null = null;
     private var plateId as ResourceId or Null = null;
@@ -69,6 +69,10 @@ class Dial {
         } else {
             background(dc, options, ink);
         }
+        if (!night && options.layout>=8) {
+            master(dc,date,options,ink,accent);
+            return;
+        }
         if (!night && options.layout!=FaceSettings.CHRONOGRAPH) {
             collection(dc,date,options,ink,accent);
             return;
@@ -82,6 +86,141 @@ class Dial {
         gauges.configure(options, accent, night);
         header(dc, options, ink);
         indicators(dc, options, ink);
+    }
+
+    private function inset(dc as Graphics.Dc, x as Number, text as String, metal as Number) as Void {
+        dc.setFill(Hands.finish(metal));
+        dc.fillRoundedRectangle(x-22,21,44,50,4);
+        dc.setFill(0xff17171a);
+        dc.fillRectangle(x-19,24,38,44);
+        dc.setFill(0xfff8e8c8);
+        dc.fillRectangle(x-18,26,36,41);
+        Draw.label(dc,x,46,text,fonts.valueFont,Draw.INK);
+    }
+
+    private function master(dc as Graphics.Dc,date as Gregorian.Info,o as FaceOptions,ink as Number,accent as Number) as Void {
+        var l=o.layout;
+        var hi=FaceSettings.highlights[o.metal];
+        var minutes=date.hour*60+date.min;
+        var gap=l==FaceSettings.GMT ? 90 : 112;
+        dc.setPenWidth(1);
+        dc.setStroke(0xab000000|ink);
+        if (l==FaceSettings.GMT) {
+            dc.drawCircle(227,227,167);
+            for (var h=0;h<24;h+=2) {
+                var rad=h*0.26179939;
+                Draw.label(dc,227+(152*Math.sin(rad)).toNumber(),227-(152*Math.cos(rad)).toNumber(),h.format("%02d"),fonts.detailFont,ink);
+            }
+            var zone=o.zone-12;
+            var angle=(minutes+zone*60)*0.25;
+            Draw.label(dc,227,310,"GMT "+(zone>=0 ? "+" : "")+zone,fonts.titleFont,ink);
+            Draw.stroke(dc,227,227,angle,0,137,3,0xfb5934);
+            Hands.blade(dc,Math.sin(angle*0.017453293),-Math.cos(angle*0.017453293),125,125,148,8,8,0,0xfb5934);
+        } else if (l==FaceSettings.SECTOR) {
+            dc.drawCircle(227,227,134);
+            dc.drawCircle(227,227,170);
+            for (var i=1;i<=12;i++) {
+                if (i%3==0) {
+                    Draw.label(dc,227+(152*Math.sin(i*0.52359878)).toNumber(),227-(152*Math.cos(i*0.52359878)).toNumber(),i.toString(),fonts.calendarFont,ink);
+                } else { Draw.stroke(dc,227,227,i*30,134,170,1,ink); }
+            }
+            Draw.label(dc,227,305,"S E C T O R",fonts.detailFont,ink);
+        } else if (l==FaceSettings.BIG_DATE) {
+            Draw.label(dc,227,313,"G R A N D E   D A T E",fonts.detailFont,ink);
+        } else if (l==FaceSettings.DAY_NIGHT) {
+            var t=(minutes-720)*0.004363323;
+            dc.setFill(Hands.finish(o.metal));
+            dc.fillCircle(227,322,65);
+            Draw.disk(dc,227,322,62,0x081a36);
+            dc.setPenWidth(11);
+            dc.setStroke(0xff498abe);
+            for (var ring=6;ring<=56;ring+=10) {
+                dc.drawArc(227,322,ring,Graphics.ARC_COUNTER_CLOCKWISE,-t*57.29578,180-t*57.29578);
+            }
+            var sx=(35*Math.sin(t)).toNumber();
+            var sy=(35*Math.cos(t)).toNumber();
+            Draw.disk(dc,227+sx,322-sy,14,0xffdf82);
+            Draw.disk(dc,227-sx,322+sy,14,0xe1e9ff);
+            Draw.disk(dc,233-sx,318+sy,12,0x081a36);
+            for (var j=0;j<13;j++) {
+                var star=t+1.9+j*0.205;
+                var r=j%2==0 ? 53 : 18;
+                Draw.disk(dc,227+(r*Math.sin(star)).toNumber(),322-(r*Math.cos(star)).toNumber(),1,0xffe6a4);
+            }
+        } else if (l==FaceSettings.RESERVE) {
+            for (var q=-10;q<=10;q++) {
+                Draw.stroke(dc,227,371,q*4.6,60,82,9,0x10151a);
+                Draw.stroke(dc,227,371,q*4.6,q%5==0 ? 63 : 71,79,2,q< -5 ? 0xf6462d : hi);
+            }
+            Draw.stroke(dc,227,371,data.charge*0.92-46,0,79,3,accent);
+            Draw.disk(dc,227,371,6,hi);
+            Draw.label(dc,227,332,data.charge+"%",fonts.titleFont,ink);
+        } else if (l==FaceSettings.TRIPLE && o.calendar!=FaceSettings.NO_DATE) {
+            Draw.disk(dc,227,320,52,hi);
+            Draw.disk(dc,227,320,49,0x09121e);
+            for (var n=0;n<31;n++) { Draw.stroke(dc,227,320,n*360.0/31,40,46,2,hi); }
+            Draw.stroke(dc,227,320,(date.day-1)*360.0/31,32,48,5,0xff5724);
+            Draw.label(dc,227,320,date.day.toString(),fonts.valueFont,Draw.PAPER);
+        }
+        var layer=Graphics.createBufferedBitmap({:width=>184,:height=>92,:alphaBlending=>Graphics.ALPHA_BLENDING_FULL});
+        var g=(layer.get() as Graphics.BufferedBitmap).getDc();
+        g.setAntiAlias(true);
+        for (var k=0;k<6;k++) {
+            var x=227+o.offset(3*k);
+            var y=o.offset(3*k+1);
+            var compact=l==FaceSettings.SECTOR || l==FaceSettings.GMT;
+            g.setColor(Graphics.COLOR_WHITE,Graphics.COLOR_TRANSPARENT);
+            g.clear();
+            if (k==0) {
+                if (o.logo==0 || o.position==FaceSettings.TITLE) { continue; }
+                y+=l==FaceSettings.GRAND ? 58 : (compact ? 116 : 83);
+                Draw.label(g,92,46,"M E R I D I A N",compact || l==FaceSettings.GRAND ? fonts.detailFont : fonts.titleFont,ink);
+            } else if (l==FaceSettings.GRAND) { continue; }
+            else if (k==1) {
+                if (o.calendar==FaceSettings.NO_DATE) { continue; }
+                y+=compact ? 162 : 148;
+                if (l==FaceSettings.BIG_DATE && o.calendar!=FaceSettings.WEEKDAY) {
+                    inset(g,69,(date.day/10).toString(),o.metal);
+                    inset(g,115,(date.day%10).toString(),o.metal);
+                } else {
+                    CalendarWindow.paint(g,date,o.calendar,fonts.calendarFont,o.metal,0,92,46);
+                    if (l==FaceSettings.TRIPLE) {
+                        var months=["ЯНВ","ФЕВ","МАР","АПР","МАЙ","ИЮН","ИЮЛ","АВГ","СЕН","ОКТ","НОЯ","ДЕК"];
+                        Draw.label(g,92,77,months[(date.month as Number)-1],fonts.detailFont,ink);
+                    }
+                }
+            } else if (k==2) {
+                if (!o.weather) { continue; }
+                y+=compact ? 134 : 106;
+                var sym=data.symbol;
+                if (sym!=null) { WeatherIcon.paint(g,58,46,sym,o.lightDial(),0); }
+                Draw.label(g,sym==null ? 92 : 103,46,data.temperature,fonts.detailFont,ink);
+            } else if (k==3) {
+                if (o.position==FaceSettings.HIDDEN) { continue; }
+                y+=o.position==FaceSettings.TITLE ? (compact ? 116 : 83) : (compact ? 342 : (l==FaceSettings.TOURBILLON ? 406 : 401));
+                if (o.position==FaceSettings.INSIDE) { x+=76; y-=35; }
+                Draw.label(g,92,46,data.calorieText+" kcal",fonts.detailFont,ink);
+            } else {
+                if (l==FaceSettings.SECTOR) { continue; }
+                var id=k==4 ? o.left : o.right;
+                if (id==FaceSettings.OFF) { continue; }
+                x+=k==4 ? -gap : gap;
+                y+=l==FaceSettings.GMT ? 222 : 235;
+                var metric=new MetricValue(id,data);
+                g.setFill(Hands.finish(o.metal));
+                g.fillCircle(92,46,44);
+                Draw.disk(g,92,46,41,0x091320);
+                for (var z=0;z<30;z++) { Draw.stroke(g,92,46,z*12,z%5==0 ? 31 : 35,38,1.4,hi); }
+                Draw.label(g,92,40,metric.value,metric.value.length()>5 ? fonts.detailFont : fonts.titleFont,Draw.PAPER);
+                var unit=id==FaceSettings.HEART ? "BPM" : (id==FaceSettings.BATTERY ? "BAT" : (id==FaceSettings.STEPS ? "ШАГИ" : metric.unit));
+                Draw.label(g,92,61,unit,fonts.detailFont,hi);
+            }
+            var scale=o.scalePart(k);
+            var tx=new Graphics.AffineTransform();
+            tx.translate(x-92*scale,y-46*scale);
+            tx.scale(scale,scale);
+            dc.drawBitmap2(0,0,layer,{:transform=>tx,:filterMode=>Graphics.FILTER_MODE_BILINEAR});
+        }
     }
 
     private function nightPlate(dc as Graphics.Dc, color as Number, mode as FaceSettings.Night) as Void {
@@ -122,9 +261,17 @@ class Dial {
         dc.clear();
         Draw.disk(dc,227,227,227,options.texture==17 ? base+spans[options.theme] : base);
         if (options.texture>=18) {
-            dc.drawBitmap(0,0,plate as Graphics.BitmapType);
-            var stones=[0x172f67,0x80441d,0x1c1c21,0x146046,0xa4cedd,0xe6dfce,0x21393d,0x454951];
+            var zoom=1.0+options.grain*0.25;
+            var tx=new Graphics.AffineTransform();
+            tx.translate(227.0*(1-zoom),227.0*(1-zoom));
+            tx.scale(zoom,zoom);
+            dc.drawBitmap2(0,0,plate as Graphics.BitmapType,{:transform=>tx,:filterMode=>Graphics.FILTER_MODE_BILINEAR});
+            var stones=[0x172f67,0x80441d,0x1c1c21,0x146046,0xa4cedd,0xe6dfce,0x21393d,0x454951,0x064338,0x121833,0x780822,0xd8e1df,0x49321d,0x206b68,0x181a20,0x0a3052];
             base=stones[options.texture-18];
+            if (options.chroma!=1) {
+                dc.setFill(options.chroma==0 ? 0x517d8083 : (0x66000000|base));
+                dc.fillCircle(227,227,227);
+            }
         } else if (options.texture==17) {
             dc.drawBitmap(0,0,plate as Graphics.BitmapType);
             dc.setFill((options.lightDial() ? 0x42000000 : 0xaa000000)|base);

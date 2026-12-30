@@ -48,6 +48,44 @@
     <property id="SubLeft" type="number">0</property>
     <property id="SubRight" type="number">0</property>
     <property id="SubBottom" type="number">0</property>
+    <property id="Lens" type="number">1</property>
+    <property id="Curve" type="number">1</property>
+    <property id="Reflect" type="number">1</property>
+    <property id="Flash" type="number">1</property>
+    <property id="Grain" type="number">0</property>
+    <property id="Chroma" type="number">1</property>
+    <property id="BladeWidth" type="number">2</property>
+    <property id="BladeLength" type="number">2</property>
+    <property id="SecForm" type="number">0</property>
+    <property id="Tail" type="number">0</property>
+    <property id="SecMetal" type="number">0</property>
+    <property id="SecTip" type="number">0</property>
+    <property id="SecWidth" type="number">1</property>
+    <property id="SecColor" type="number">0</property>
+    <property id="Zone" type="number">15</property>
+    <property id="Logo" type="number">1</property>
+    <property id="Cage" type="number">1</property>
+    <property id="Part0" type="number">10</property>
+    <property id="Part1" type="number">10</property>
+    <property id="Part2" type="number">10</property>
+    <property id="Part3" type="number">10</property>
+    <property id="Part4" type="number">10</property>
+    <property id="Part5" type="number">10</property>
+    <property id="Part6" type="number">10</property>
+    <property id="Part7" type="number">10</property>
+    <property id="Part8" type="number">10</property>
+    <property id="Part9" type="number">10</property>
+    <property id="Part10" type="number">10</property>
+    <property id="Part11" type="number">10</property>
+    <property id="Part12" type="number">10</property>
+    <property id="Part13" type="number">10</property>
+    <property id="Part14" type="number">10</property>
+    <property id="Part15" type="number">10</property>
+    <property id="Part16" type="number">10</property>
+    <property id="Part17" type="number">10</property>
+    <property id="Part18" type="number">10</property>
+    <property id="Part19" type="number">10</property>
+    <property id="Part20" type="number">10</property>
   </properties>
   <settings>
     <setting propertyKey="@Properties.AutoEco" title="@Strings.TitleAutoEco">
@@ -110,6 +148,14 @@
         <listEntry value="5">@Strings.Layout5</listEntry>
         <listEntry value="6">@Strings.Layout6</listEntry>
         <listEntry value="7">@Strings.Layout7</listEntry>
+        <listEntry value="8">@Strings.Layout8</listEntry>
+        <listEntry value="9">@Strings.Layout9</listEntry>
+        <listEntry value="10">@Strings.Layout10</listEntry>
+        <listEntry value="11">@Strings.Layout11</listEntry>
+        <listEntry value="12">@Strings.Layout12</listEntry>
+        <listEntry value="13">@Strings.Layout13</listEntry>
+        <listEntry value="14">@Strings.Layout14</listEntry>
+        <listEntry value="15">@Strings.Layout15</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.DialColor" title="@Strings.TitleDialColor">
@@ -157,6 +203,14 @@
         <listEntry value="23">@Strings.ChoiceTexture23</listEntry>
         <listEntry value="24">@Strings.ChoiceTexture24</listEntry>
         <listEntry value="25">@Strings.ChoiceTexture25</listEntry>
+        <listEntry value="26">@Strings.ChoiceTexture26</listEntry>
+        <listEntry value="27">@Strings.ChoiceTexture27</listEntry>
+        <listEntry value="28">@Strings.ChoiceTexture28</listEntry>
+        <listEntry value="29">@Strings.ChoiceTexture29</listEntry>
+        <listEntry value="30">@Strings.ChoiceTexture30</listEntry>
+        <listEntry value="31">@Strings.ChoiceTexture31</listEntry>
+        <listEntry value="32">@Strings.ChoiceTexture32</listEntry>
+        <listEntry value="33">@Strings.ChoiceTexture33</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.HandStyle" title="@Strings.TitleHandStyle">
@@ -167,6 +221,12 @@
         <listEntry value="3">@Strings.ChoiceHandStyle3</listEntry>
         <listEntry value="4">@Strings.ChoiceHandStyle4</listEntry>
         <listEntry value="5">@Strings.ChoiceHandStyle5</listEntry>
+        <listEntry value="6">@Strings.ChoiceHandStyle6</listEntry>
+        <listEntry value="7">@Strings.ChoiceHandStyle7</listEntry>
+        <listEntry value="8">@Strings.ChoiceHandStyle8</listEntry>
+        <listEntry value="9">@Strings.ChoiceHandStyle9</listEntry>
+        <listEntry value="10">@Strings.ChoiceHandStyle10</listEntry>
+        <listEntry value="11">@Strings.ChoiceHandStyle11</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Metal" title="@Strings.TitleMetal">
@@ -241,6 +301,20 @@
         <listEntry value="5">@Strings.ChoiceLeft5</listEntry>
         <listEntry value="6">@Strings.ChoiceLeft6</listEntry>
         <listEntry value="7">@Strings.ChoiceLeft7</listEntry>
+        <listEntry value="8">@Strings.ChoiceLeft8</listEntry>
+        <listEntry value="9">@Strings.ChoiceLeft9</listEntry>
+        <listEntry value="10">@Strings.ChoiceLeft10</listEntry>
+        <listEntry value="11">@Strings.ChoiceLeft11</listEntry>
+        <listEntry value="12">@Strings.ChoiceLeft12</listEntry>
+        <listEntry value="13">@Strings.ChoiceLeft13</listEntry>
+        <listEntry value="14">@Strings.ChoiceLeft14</listEntry>
+        <listEntry value="15">@Strings.ChoiceLeft15</listEntry>
+        <listEntry value="16">@Strings.ChoiceLeft16</listEntry>
+        <listEntry value="17">@Strings.ChoiceLeft17</listEntry>
+        <listEntry value="18">@Strings.ChoiceLeft18</listEntry>
+        <listEntry value="19">@Strings.ChoiceLeft19</listEntry>
+        <listEntry value="20">@Strings.ChoiceLeft20</listEntry>
+        <listEntry value="21">@Strings.ChoiceLeft21</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Right" title="@Strings.TitleRight">
@@ -253,6 +327,20 @@
         <listEntry value="5">@Strings.ChoiceRight5</listEntry>
         <listEntry value="6">@Strings.ChoiceRight6</listEntry>
         <listEntry value="7">@Strings.ChoiceRight7</listEntry>
+        <listEntry value="8">@Strings.ChoiceLeft8</listEntry>
+        <listEntry value="9">@Strings.ChoiceLeft9</listEntry>
+        <listEntry value="10">@Strings.ChoiceLeft10</listEntry>
+        <listEntry value="11">@Strings.ChoiceLeft11</listEntry>
+        <listEntry value="12">@Strings.ChoiceLeft12</listEntry>
+        <listEntry value="13">@Strings.ChoiceLeft13</listEntry>
+        <listEntry value="14">@Strings.ChoiceLeft14</listEntry>
+        <listEntry value="15">@Strings.ChoiceLeft15</listEntry>
+        <listEntry value="16">@Strings.ChoiceLeft16</listEntry>
+        <listEntry value="17">@Strings.ChoiceLeft17</listEntry>
+        <listEntry value="18">@Strings.ChoiceLeft18</listEntry>
+        <listEntry value="19">@Strings.ChoiceLeft19</listEntry>
+        <listEntry value="20">@Strings.ChoiceLeft20</listEntry>
+        <listEntry value="21">@Strings.ChoiceLeft21</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Bottom" title="@Strings.TitleBottom">
@@ -265,6 +353,20 @@
         <listEntry value="5">@Strings.ChoiceBottom5</listEntry>
         <listEntry value="6">@Strings.ChoiceBottom6</listEntry>
         <listEntry value="7">@Strings.ChoiceBottom7</listEntry>
+        <listEntry value="8">@Strings.ChoiceLeft8</listEntry>
+        <listEntry value="9">@Strings.ChoiceLeft9</listEntry>
+        <listEntry value="10">@Strings.ChoiceLeft10</listEntry>
+        <listEntry value="11">@Strings.ChoiceLeft11</listEntry>
+        <listEntry value="12">@Strings.ChoiceLeft12</listEntry>
+        <listEntry value="13">@Strings.ChoiceLeft13</listEntry>
+        <listEntry value="14">@Strings.ChoiceLeft14</listEntry>
+        <listEntry value="15">@Strings.ChoiceLeft15</listEntry>
+        <listEntry value="16">@Strings.ChoiceLeft16</listEntry>
+        <listEntry value="17">@Strings.ChoiceLeft17</listEntry>
+        <listEntry value="18">@Strings.ChoiceLeft18</listEntry>
+        <listEntry value="19">@Strings.ChoiceLeft19</listEntry>
+        <listEntry value="20">@Strings.ChoiceLeft20</listEntry>
+        <listEntry value="21">@Strings.ChoiceLeft21</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.CaloriesPosition" title="@Strings.TitleCaloriesPosition">
@@ -320,6 +422,10 @@
         <listEntry value="0">@Strings.Speed0</listEntry>
         <listEntry value="1">@Strings.Speed1</listEntry>
         <listEntry value="2">@Strings.Speed2</listEntry>
+        <listEntry value="3">@Strings.Speed3</listEntry>
+        <listEntry value="4">@Strings.Speed4</listEntry>
+        <listEntry value="5">@Strings.Speed5</listEntry>
+        <listEntry value="6">@Strings.Speed6</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Seconds" title="@Strings.TitleSeconds">
@@ -414,6 +520,162 @@
         <listEntry value="6">@Strings.ChoiceSubColor6</listEntry>
       </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.Lens" title="@Strings.TitleLens">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Lens0</listEntry>
+        <listEntry value="1">@Strings.Lens1</listEntry>
+        <listEntry value="2">@Strings.Lens2</listEntry>
+        <listEntry value="3">@Strings.Lens3</listEntry>
+        <listEntry value="4">@Strings.Lens4</listEntry>
+        <listEntry value="5">@Strings.Lens5</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Curve" title="@Strings.TitleCurve">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Curve0</listEntry>
+        <listEntry value="1">@Strings.Curve1</listEntry>
+        <listEntry value="2">@Strings.Curve2</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Reflect" title="@Strings.TitleReflect">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Reflect0</listEntry>
+        <listEntry value="1">@Strings.Reflect1</listEntry>
+        <listEntry value="2">@Strings.Reflect2</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Flash" title="@Strings.TitleFlash">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Flash0</listEntry>
+        <listEntry value="1">@Strings.Flash1</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Grain" title="@Strings.TitleGrain">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Grain0</listEntry>
+        <listEntry value="1">@Strings.Grain1</listEntry>
+        <listEntry value="2">@Strings.Grain2</listEntry>
+        <listEntry value="3">@Strings.Grain3</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Chroma" title="@Strings.TitleChroma">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Chroma0</listEntry>
+        <listEntry value="1">@Strings.Chroma1</listEntry>
+        <listEntry value="2">@Strings.Chroma2</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.BladeWidth" title="@Strings.TitleBladeWidth">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.BladeWidth0</listEntry>
+        <listEntry value="1">@Strings.BladeWidth1</listEntry>
+        <listEntry value="2">@Strings.BladeWidth2</listEntry>
+        <listEntry value="3">@Strings.BladeWidth3</listEntry>
+        <listEntry value="4">@Strings.BladeWidth4</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.BladeLength" title="@Strings.TitleBladeLength">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.BladeLength0</listEntry>
+        <listEntry value="1">@Strings.BladeLength1</listEntry>
+        <listEntry value="2">@Strings.BladeLength2</listEntry>
+        <listEntry value="3">@Strings.BladeLength3</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SecForm" title="@Strings.TitleSecForm">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.SecForm0</listEntry>
+        <listEntry value="1">@Strings.SecForm1</listEntry>
+        <listEntry value="2">@Strings.SecForm2</listEntry>
+        <listEntry value="3">@Strings.SecForm3</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Tail" title="@Strings.TitleTail">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Tail0</listEntry>
+        <listEntry value="1">@Strings.Tail1</listEntry>
+        <listEntry value="2">@Strings.Tail2</listEntry>
+        <listEntry value="3">@Strings.Tail3</listEntry>
+        <listEntry value="4">@Strings.Tail4</listEntry>
+        <listEntry value="5">@Strings.Tail5</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SecMetal" title="@Strings.TitleSecMetal">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.SecMetal0</listEntry>
+        <listEntry value="1">@Strings.SecMetal1</listEntry>
+        <listEntry value="2">@Strings.SecMetal2</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SecTip" title="@Strings.TitleSecTip">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.SecTip0</listEntry>
+        <listEntry value="1">@Strings.SecTip1</listEntry>
+        <listEntry value="2">@Strings.SecTip2</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SecWidth" title="@Strings.TitleSecWidth">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.SecWidth0</listEntry>
+        <listEntry value="1">@Strings.SecWidth1</listEntry>
+        <listEntry value="2">@Strings.SecWidth2</listEntry>
+        <listEntry value="3">@Strings.SecWidth3</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SecColor" title="@Strings.TitleSecColor">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.SecColor0</listEntry>
+        <listEntry value="1">@Strings.SecColor1</listEntry>
+        <listEntry value="2">@Strings.SecColor2</listEntry>
+        <listEntry value="3">@Strings.SecColor3</listEntry>
+        <listEntry value="4">@Strings.SecColor4</listEntry>
+        <listEntry value="5">@Strings.SecColor5</listEntry>
+        <listEntry value="6">@Strings.SecColor6</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Zone" title="@Strings.TitleZone">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Zone0</listEntry>
+        <listEntry value="1">@Strings.Zone1</listEntry>
+        <listEntry value="2">@Strings.Zone2</listEntry>
+        <listEntry value="3">@Strings.Zone3</listEntry>
+        <listEntry value="4">@Strings.Zone4</listEntry>
+        <listEntry value="5">@Strings.Zone5</listEntry>
+        <listEntry value="6">@Strings.Zone6</listEntry>
+        <listEntry value="7">@Strings.Zone7</listEntry>
+        <listEntry value="8">@Strings.Zone8</listEntry>
+        <listEntry value="9">@Strings.Zone9</listEntry>
+        <listEntry value="10">@Strings.Zone10</listEntry>
+        <listEntry value="11">@Strings.Zone11</listEntry>
+        <listEntry value="12">@Strings.Zone12</listEntry>
+        <listEntry value="13">@Strings.Zone13</listEntry>
+        <listEntry value="14">@Strings.Zone14</listEntry>
+        <listEntry value="15">@Strings.Zone15</listEntry>
+        <listEntry value="16">@Strings.Zone16</listEntry>
+        <listEntry value="17">@Strings.Zone17</listEntry>
+        <listEntry value="18">@Strings.Zone18</listEntry>
+        <listEntry value="19">@Strings.Zone19</listEntry>
+        <listEntry value="20">@Strings.Zone20</listEntry>
+        <listEntry value="21">@Strings.Zone21</listEntry>
+        <listEntry value="22">@Strings.Zone22</listEntry>
+        <listEntry value="23">@Strings.Zone23</listEntry>
+        <listEntry value="24">@Strings.Zone24</listEntry>
+        <listEntry value="25">@Strings.Zone25</listEntry>
+        <listEntry value="26">@Strings.Zone26</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Logo" title="@Strings.TitleLogo">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Logo0</listEntry>
+        <listEntry value="1">@Strings.Logo1</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Cage" title="@Strings.TitleCage">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.Cage0</listEntry>
+        <listEntry value="1">@Strings.Cage1</listEntry>
+      </settingConfig>
+    </setting>
   </settings>
   <strings>
     <string id="TitleAutoEco">Авто Eco ниже 15%</string>
@@ -466,7 +728,7 @@
     <string id="Speed2">10 шагов/с</string>
     <string id="TitleSpeed">Плавность секунд</string>
     <string id="TitleSmart">Умные стрелки</string>
-    <string id="TitleBalance">Анимация Open Heart</string>
+    <string id="TitleBalance">Анимация механизма</string>
     <string id="TitleLunarInfo">Подпись Луны</string>
     <string id="TitleTouch">Удержания</string>
     <string id="ChoiceMarkers7">Гранёные 3D</string>
@@ -638,5 +900,150 @@
     <string id="TitleSubLeft">Фон слева</string>
     <string id="TitleSubRight">Фон справа</string>
     <string id="TitleSubBottom">Фон снизу</string>
+    <string id="Layout8">Tourbillon</string>
+    <string id="Layout9">GMT</string>
+    <string id="Layout10">Big Date</string>
+    <string id="Layout11">Day &amp; Night</string>
+    <string id="Layout12">Power Reserve</string>
+    <string id="Layout13">Triple Calendar</string>
+    <string id="Layout14">Grand Skeleton</string>
+    <string id="Layout15">Sector Dial</string>
+    <string id="ChoiceTexture26">Зелёный авантюрин</string>
+    <string id="ChoiceTexture27">Синий голдстоун</string>
+    <string id="ChoiceTexture28">Рубин</string>
+    <string id="ChoiceTexture29">Арктический мрамор</string>
+    <string id="ChoiceTexture30">Золотой дамаск</string>
+    <string id="ChoiceTexture31">Абалон</string>
+    <string id="ChoiceTexture32">Кованый карбон</string>
+    <string id="ChoiceTexture33">Гильоше Royal</string>
+    <string id="ChoiceHandStyle6">Breguet</string>
+    <string id="ChoiceHandStyle7">Mercedes</string>
+    <string id="ChoiceHandStyle8">Snowflake</string>
+    <string id="ChoiceHandStyle9">Alpha</string>
+    <string id="ChoiceHandStyle10">Pencil</string>
+    <string id="ChoiceHandStyle11">Skeleton Pro</string>
+    <string id="Speed3">Vintage 5</string>
+    <string id="Speed4">Classic 6</string>
+    <string id="Speed5">High Beat 8</string>
+    <string id="Speed6">Deadbeat</string>
+    <string id="ChoiceLeft8">Body Battery</string>
+    <string id="ChoiceLeft9">Стресс</string>
+    <string id="ChoiceLeft10">Пульс покоя</string>
+    <string id="ChoiceLeft11">SpO2</string>
+    <string id="ChoiceLeft12">Восстановление</string>
+    <string id="ChoiceLeft13">Минуты интенсивности</string>
+    <string id="ChoiceLeft14">Оценка сна</string>
+    <string id="ChoiceLeft15">Высота</string>
+    <string id="ChoiceLeft16">Давление</string>
+    <string id="ChoiceLeft17">Восход</string>
+    <string id="ChoiceLeft18">Закат</string>
+    <string id="ChoiceLeft19">До цели по шагам</string>
+    <string id="ChoiceLeft20">Заряд в днях</string>
+    <string id="ChoiceLeft21">Дыхание</string>
+    <string id="TitleLens">Стекло</string>
+    <string id="Lens0">Flat Sapphire</string>
+    <string id="Lens1">Double Dome</string>
+    <string id="Lens2">Vintage Acrylic</string>
+    <string id="Lens3">Blue AR</string>
+    <string id="Lens4">Purple AR</string>
+    <string id="Lens5">Crystal Clear</string>
+    <string id="TitleCurve">Кривизна</string>
+    <string id="Curve0">Малая</string>
+    <string id="Curve1">Средняя</string>
+    <string id="Curve2">Сильная</string>
+    <string id="TitleReflect">Блик по краю</string>
+    <string id="Reflect0">Слабый</string>
+    <string id="Reflect1">Средний</string>
+    <string id="Reflect2">Сильный</string>
+    <string id="TitleFlash">Блик пробуждения</string>
+    <string id="Flash0">Выкл</string>
+    <string id="Flash1">Вкл</string>
+    <string id="TitleGrain">Масштаб фактуры</string>
+    <string id="Grain0">100%</string>
+    <string id="Grain1">125%</string>
+    <string id="Grain2">150%</string>
+    <string id="Grain3">175%</string>
+    <string id="TitleChroma">Насыщенность камня</string>
+    <string id="Chroma0">Мягкая</string>
+    <string id="Chroma1">Обычная</string>
+    <string id="Chroma2">Насыщенная</string>
+    <string id="TitleBladeWidth">Ширина стрелок</string>
+    <string id="BladeWidth0">60%</string>
+    <string id="BladeWidth1">80%</string>
+    <string id="BladeWidth2">100%</string>
+    <string id="BladeWidth3">120%</string>
+    <string id="BladeWidth4">140%</string>
+    <string id="TitleBladeLength">Длина стрелок</string>
+    <string id="BladeLength0">80%</string>
+    <string id="BladeLength1">90%</string>
+    <string id="BladeLength2">100%</string>
+    <string id="BladeLength3">110%</string>
+    <string id="TitleSecForm">Секундная стрелка</string>
+    <string id="SecForm0">Игла</string>
+    <string id="SecForm1">Копьё</string>
+    <string id="SecForm2">Молния</string>
+    <string id="SecForm3">Классика</string>
+    <string id="TitleTail">Противовес</string>
+    <string id="Tail0">Штрих</string>
+    <string id="Tail1">Круг</string>
+    <string id="Tail2">Ромб</string>
+    <string id="Tail3">Стрелка</string>
+    <string id="Tail4">Квадрат</string>
+    <string id="Tail5">Без груза</string>
+    <string id="TitleSecMetal">Материал секундной</string>
+    <string id="SecMetal0">Краска</string>
+    <string id="SecMetal1">Полировка</string>
+    <string id="SecMetal2">Воронёная сталь</string>
+    <string id="TitleSecTip">Кончик секундной</string>
+    <string id="SecTip0">В тон</string>
+    <string id="SecTip1">Красный</string>
+    <string id="SecTip2">Люминесцентный</string>
+    <string id="TitleSecWidth">Толщина секундной</string>
+    <string id="SecWidth0">1 px</string>
+    <string id="SecWidth1">2 px</string>
+    <string id="SecWidth2">3 px</string>
+    <string id="SecWidth3">4 px</string>
+    <string id="TitleSecColor">Цвет секундной</string>
+    <string id="SecColor0">Акцент</string>
+    <string id="SecColor1">Красный</string>
+    <string id="SecColor2">Золото</string>
+    <string id="SecColor3">Белый</string>
+    <string id="SecColor4">Мята</string>
+    <string id="SecColor5">Лёд</string>
+    <string id="SecColor6">Апельсин</string>
+    <string id="TitleZone">GMT относительно местного</string>
+    <string id="Zone0">-12 ч</string>
+    <string id="Zone1">-11 ч</string>
+    <string id="Zone2">-10 ч</string>
+    <string id="Zone3">-9 ч</string>
+    <string id="Zone4">-8 ч</string>
+    <string id="Zone5">-7 ч</string>
+    <string id="Zone6">-6 ч</string>
+    <string id="Zone7">-5 ч</string>
+    <string id="Zone8">-4 ч</string>
+    <string id="Zone9">-3 ч</string>
+    <string id="Zone10">-2 ч</string>
+    <string id="Zone11">-1 ч</string>
+    <string id="Zone12">0 ч</string>
+    <string id="Zone13">1 ч</string>
+    <string id="Zone14">2 ч</string>
+    <string id="Zone15">3 ч</string>
+    <string id="Zone16">4 ч</string>
+    <string id="Zone17">5 ч</string>
+    <string id="Zone18">6 ч</string>
+    <string id="Zone19">7 ч</string>
+    <string id="Zone20">8 ч</string>
+    <string id="Zone21">9 ч</string>
+    <string id="Zone22">10 ч</string>
+    <string id="Zone23">11 ч</string>
+    <string id="Zone24">12 ч</string>
+    <string id="Zone25">13 ч</string>
+    <string id="Zone26">14 ч</string>
+    <string id="TitleLogo">Логотип</string>
+    <string id="Logo0">Выкл</string>
+    <string id="Logo1">Вкл</string>
+    <string id="TitleCage">Механизм Tourbillon</string>
+    <string id="Cage0">Выкл</string>
+    <string id="Cage1">Вкл</string>
   </strings>
 </resources>

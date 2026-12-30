@@ -72,7 +72,7 @@ class MeridianFace extends WatchUi.WatchFace {
         if (start == null) { return false; }
         var age = now-start;
         if (age<0 || age>=1400 || options.night!=FaceSettings.DAYLIGHT ||
-            options.effective==1 || !options.dome || options.strength()==0 || !sweep.start()) {
+            options.effective==1 || !options.dome || options.flash==0 || options.lens==5 || options.strength()==0 || !sweep.start()) {
             wakeStart = null;
             reflection = null;
             return false;
@@ -86,7 +86,8 @@ class MeridianFace extends WatchUi.WatchFace {
     }
 
     private function openHeart() as Boolean {
-        return options.night==FaceSettings.DAYLIGHT && options.layout==FaceSettings.OPEN_HEART;
+        return options.night==FaceSettings.DAYLIGHT && (options.layout==FaceSettings.OPEN_HEART ||
+            options.layout==FaceSettings.GRAND || (options.layout==FaceSettings.TOURBILLON && options.cage==1));
     }
 
     function dynamicAt(age as Number) as Boolean {
@@ -95,7 +96,7 @@ class MeridianFace extends WatchUi.WatchFace {
     }
 
     private function mechanism(dc as Graphics.Dc,ms as Number) as Void {
-        if (options.engine==0) {
+        if (options.engine==0 && options.layout==FaceSettings.OPEN_HEART) {
             if (options.balance) { LayoutArt.balance(dc,options.metal,ms); }
         } else {
             if (engine==null) { engine=new Calibre(); }
@@ -115,9 +116,9 @@ class MeridianFace extends WatchUi.WatchFace {
             if (options.fade==6) {
                 readStart=System.getTimer();
                 WatchUi.requestUpdate();
-            } else { FaceSettings.save("Layout",(options.layout+1)%8); }
+            } else { FaceSettings.save("Layout",(options.layout+1)%16); }
         } else if (x>=164 && x<=290 && y>=280 && y<=390) {
-            if (options.layout==FaceSettings.OPEN_HEART) { FaceSettings.save("Balance",!options.balance); }
+            if (openHeart()) { FaceSettings.save("Balance",!options.balance); }
             else if (options.layout==FaceSettings.MOONPHASE) { FaceSettings.save("LunarInfo",!options.lunarInfo); }
             else { FaceSettings.save("Seconds",!options.seconds); }
         } else { return false; }
@@ -135,7 +136,7 @@ class MeridianFace extends WatchUi.WatchFace {
         wasReading=reading;
 
         var date = Gregorian.info(now, Time.FORMAT_SHORT);
-        var needsData=options.layout==FaceSettings.CHRONOGRAPH || options.layout==FaceSettings.MOONPHASE ||
+        var needsData=options.layout>=8 || options.layout==FaceSettings.CHRONOGRAPH || options.layout==FaceSettings.MOONPHASE ||
             options.layout==FaceSettings.BICOMPAX || options.layout==FaceSettings.DIVER;
         if ((options.night==FaceSettings.DAYLIGHT && needsData) || options.night==FaceSettings.FULL) {
             data.refresh(date, key, options, minuteKey != key || changed);
@@ -211,9 +212,9 @@ class MeridianFace extends WatchUi.WatchFace {
             var seconds=options.seconds && options.night==FaceSettings.DAYLIGHT && !reading;
             var speed=options.cadence();
             if (live || moving || reading) { sweep.start(); }
-            else if (seconds && speed>0) { sweep.run(speed==1 ? 250 : 100); }
+            else if (seconds && speed>0) { sweep.run(speed==1 ? 250 : (speed==3 ? 200 : (speed==4 ? 167 : (speed==5 ? 125 : 100)))); }
             else { sweep.stop(); }
-            if (seconds) { Hands.seconds(dc,sweep.angle(clock.sec,speed),accent,options.layout); }
+            if (seconds) { Hands.customSeconds(dc,sweep.angle(clock.sec,speed),accent,options); }
         }
         Hands.pivot(dc, accent, options.metal, options.night != FaceSettings.DAYLIGHT);
     }
