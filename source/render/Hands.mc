@@ -30,7 +30,7 @@ module Hands {
         ]);
     }
 
-    function hand(dc as Graphics.Dc, angle as Numeric, radius as Number, sleeping as Boolean, theme as Number, glow as Number) as Void {
+    function hand(dc as Graphics.Dc, angle as Numeric, radius as Number, sleeping as Boolean, options as FaceOptions, glow as Number) as Void {
         var dx = Math.sin(angle * 0.017453293);
         var dy = -Math.cos(angle * 0.017453293);
         var s = radius - 22;
@@ -45,23 +45,74 @@ module Hands {
             blade(dc,dx,dy,9,s,radius-3,3.7,3.7,0,glow);
             return;
         }
-        var gold = theme == FaceSettings.CHAMPAGNE || theme == FaceSettings.RACING;
-        var rose = theme == FaceSettings.OBSIDIAN;
-        var dark = theme == FaceSettings.CHAMPAGNE || theme == FaceSettings.PANDA ||
-                   theme == FaceSettings.ICE_BLUE;
-        blade(dc,dx,dy,-19,s,radius+2,9,9,3,Graphics.createColor(24,0,0,0));
-        blade(dc,dx,dy,-18,s,radius+1,8,8,2.5,Graphics.createColor(38,0,0,0));
-        blade(dc,dx,dy,-18,s,radius,7,7,2,Graphics.createColor(64,0,0,0));
-        blade(dc,dx,dy,-18,s,radius,6.5,6.5,0,0x080e16);
-        blade(dc,dx,dy,-17,s,radius-3,5.4,5.4,0,gold ? 0xb98535 : rose ? 0xa75c42 : 0x838992);
-        blade(dc,dx,dy,-17,s,radius-3,5.4,0,0,gold ? 0xffdf92 : rose ? 0xffc7a5 : 0xfff9ea);
-        blade(dc,dx,dy,17,s-2,radius-10,3.6,3.6,0,0x514e49);
-        blade(dc,dx,dy,19,s-3,radius-13,2.7,2.7,0,dark ? 0x14212e : 0xfff1ca);
+        var r = radius;
+        var style = options.handStyle;
+        var body = [] as Array<Number>;
+        var insert = [] as Array<Number>;
+        if (style == 0) { // Dauphine
+            body = [0,-15,6,-15,10,23,0,r];
+            insert = [0,23,4,23,0,r-19];
+        } else if (style == 1) { // Baton
+            body = [0,-16,5,-16,5,r-5,0,r];
+            insert = [0,14,2,14,2,r-9,0,r-9];
+        } else if (style == 2) { // Sword
+            body = [0,-15,4,-15,6,19,10,r-31,0,r];
+            insert = [0,20,3,20,6,r-31,0,r-10];
+        } else if (style == 3) { // Skeleton
+            body = [0,-14,6,-14,8,r-25,0,r,0,r-27,4,r-27,3,16,0,16];
+            insert = [0,r-23,4,r-23,0,r-8];
+        } else if (style == 4) { // Leaf
+            body = [0,-14,3,-14,3,12,7,r*3/10,10,r/2,10,r*6/10,9,r*7/10,6,r*84/100,0,r];
+            insert = [0,22,4,r*4/10,5,r*6/10,4,r*7/10,0,r-17];
+        } else { // Cathedral
+            body = [0,-16,4,-16,5,18,9,r-44,13,r-34,10,r-24,4,r-17,0,r];
+            insert = [0,18,3,18,6,r-46,0,r-46];
+        }
+        var lume = options.lightDial() && options.metal != 4 ? Draw.INK : 0xfff1ca;
+        for (var side=-1; side<=1; side+=2) {
+            // Feather the cast shadow in the cached minute layer.
+            facet(dc,dx,dy,body,side,4,0x16000000);
+            facet(dc,dx,dy,body,side,3,0x2a000000);
+            facet(dc,dx,dy,body,side,2,0x40000000);
+            facet(dc,dx,dy,body,side,1,0x48000000);
+        }
+        var lit = dy < dx ? -1 : 1;
+        for (var side=-1; side<=1; side+=2) {
+            facet(dc,dx,dy,body,side,0,side==lit ? FaceSettings.highlights[options.metal] : FaceSettings.shadows[options.metal]);
+            // Trace the outer bevel up to the tip, including open hands.
+            dc.setPenWidth(1.2);
+            dc.setStroke(side==lit ? (options.metal==4 ? 0x66ffffff : 0xdfffffff) : 0x80000000);
+            for (var j=2; j<body.size()-2; j+=2) {
+                var x = side*body[j];
+                var y = body[j+1];
+                var nx = side*body[j+2];
+                var ny = body[j+3];
+                dc.drawLine(227+dx*y-dy*x,227+dy*y+dx*x,227+dx*ny-dy*nx,227+dy*ny+dx*nx);
+                if (ny == r) { break; }
+            }
+            facet(dc,dx,dy,insert,side,0,lume);
+            if (style == 5) {
+                facet(dc,dx,dy,[1,r-42,6,r-42,10,r-34,7,r-25,1,r-20],side,0,lume);
+            }
+        }
     }
 
-    function paint(dc as Graphics.Dc, clock as System.ClockTime, sleeping as Boolean, theme as Number, glow as Number) as Void {
-        hand(dc, clock.hour * 30 + clock.min * 0.5, 112, sleeping, theme, glow);
-        hand(dc, clock.min * 6, 185, sleeping, theme, glow);
+    // Local coordinates alternate transverse distance and distance along the hand.
+    function facet(dc as Graphics.Dc, dx as Decimal, dy as Decimal, profile as Array<Number>,
+                   side as Number, offset as Number, color as Number) as Void {
+        var points = [] as Array<[Numeric, Numeric]>;
+        for (var i=0; i<profile.size(); i+=2) {
+            var x = side*profile[i];
+            var y = profile[i+1];
+            points.add([227+offset+dx*y-dy*x,227+offset*1.5+dy*y+dx*x]);
+        }
+        dc.setFill((color & 0xff000000) != 0 ? color : (color | 0xff000000));
+        dc.fillPolygon(points);
+    }
+
+    function paint(dc as Graphics.Dc, clock as System.ClockTime, sleeping as Boolean, options as FaceOptions, glow as Number) as Void {
+        hand(dc, clock.hour * 30 + clock.min * 0.5, 112, sleeping, options, glow);
+        hand(dc, clock.min * 6, 185, sleeping, options, glow);
     }
 
     function seconds(dc as Graphics.Dc, angle as Numeric, accent as Number) as Void {
@@ -70,9 +121,14 @@ module Hands {
         Draw.stroke(dc, 227, 227, angle, -44, -27, 4, accent);
     }
 
-    function pivot(dc as Graphics.Dc, accent as Number, night as Boolean) as Void {
+    function pivot(dc as Graphics.Dc, accent as Number, metal as Number, night as Boolean) as Void {
         Draw.disk(dc, 227, 227, 10, Draw.INK);
-        Draw.disk(dc, 227, 227, 8, night ? accent : 0xc8c2b5);
+        Draw.disk(dc, 227, 227, 8, night ? accent : FaceSettings.highlights[metal]);
+        if (!night) {
+            dc.setPenWidth(1.5);
+            dc.setStroke(0xdfffffff);
+            dc.drawArc(227,227,8,Graphics.ARC_COUNTER_CLOCKWISE,95,160);
+        }
         Draw.disk(dc, 227, 227, 6, night ? Draw.INK : accent);
         Draw.disk(dc, 227, 227, 2, night ? accent : Draw.INK);
     }

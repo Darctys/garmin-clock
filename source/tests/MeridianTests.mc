@@ -50,6 +50,9 @@ function dialLayouts(logger as Test.Logger) as Boolean {
     for (var i = 0; i < 26; i++) {
         options.night = FaceSettings.DAYLIGHT;
         options.accent = 6;
+        options.texture = i % 7;
+        options.handStyle = i % 6;
+        options.metal = i % 5;
         options.theme = i / 2;
         options.rim = i % 2 == 1;
         options.position = (i % 4) as FaceSettings.Position;
@@ -58,6 +61,7 @@ function dialLayouts(logger as Test.Logger) as Boolean {
         options.bottom = i == 2 ? FaceSettings.OFF : FaceSettings.STEPS;
         data.refresh(date, 0, options, i == 0);
         dial.paint(dc, date, options);
+        Hands.paint(dc, Toybox.System.getClockTime(), false, options, 0);
     }
     return true;
 }

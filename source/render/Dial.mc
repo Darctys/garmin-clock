@@ -1,24 +1,22 @@
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.Time.Gregorian;
 import Toybox.Graphics;
 import Toybox.WatchUi;
 
 class Dial {
     private const accents as Array<Number> = [0xee3915, 0xefb567, 0xff9135, 0xf9f6e6, 0x55d6c4, 0x86bcff];
+    // Reconstruct each palette from a shared luminance map.
+    private const bases as Array<Number> = [0xdabd8f, 0x000d0b, 0x010711, 0x040507, 0x140109, 0x010617, 0x353b42, 0xd1ae79, 0x001610, 0x8eb4c4, 0x020205, 0xd6d3ca, 0x050708];
+    private const spans as Array<Number> = [0x253744, 0x026a49, 0x074772, 0x4a4f54, 0x83102c, 0x0b53b1, 0x727470, 0x2e434e, 0x075a39, 0x50463b, 0x232325, 0x292927, 0x2a2d30];
     private const plates as Array<ResourceId> = [
-        Rez.Drawables.Ivory, Rez.Drawables.Rim,
-        Rez.Drawables.Palette0, Rez.Drawables.Palette1,
-        Rez.Drawables.Palette2, Rez.Drawables.Palette3,
-        Rez.Drawables.Palette4, Rez.Drawables.Palette5,
-        Rez.Drawables.Palette6, Rez.Drawables.Palette7,
-        Rez.Drawables.Palette8, Rez.Drawables.Palette9,
-        Rez.Drawables.Palette10, Rez.Drawables.Palette11,
-        Rez.Drawables.Palette12, Rez.Drawables.Palette13,
-        Rez.Drawables.Palette14, Rez.Drawables.Palette15,
-        Rez.Drawables.Palette16, Rez.Drawables.Palette17,
-        Rez.Drawables.Palette18, Rez.Drawables.Palette19,
-        Rez.Drawables.Palette20, Rez.Drawables.Palette21,
-        Rez.Drawables.Palette22, Rez.Drawables.Palette23
+        Rez.Drawables.Texture0,
+        Rez.Drawables.Texture1,
+        Rez.Drawables.Texture2,
+        Rez.Drawables.Texture3,
+        Rez.Drawables.Texture4,
+        Rez.Drawables.Texture5,
+        Rez.Drawables.Texture6
     ];
     private var plate as Graphics.BitmapType or Null = null;
     private var plateId as ResourceId or Null = null;
@@ -60,7 +58,7 @@ class Dial {
             nightPlate(dc, accent, options.night);
             if (options.night == FaceSettings.MINIMAL) { return; }
         } else {
-            background(dc, options.theme, options.rim);
+            background(dc, options, ink);
         }
         var calendar = options.calendar;
         if (options.night == FaceSettings.DATE_ONLY && calendar == FaceSettings.NO_DATE) {
@@ -68,7 +66,7 @@ class Dial {
         }
         CalendarWindow.paint(dc, date, calendar, fonts.calendarFont, night ? ink : 0);
         if (options.night == FaceSettings.DATE_ONLY) { return; }
-        gauges.configure(options.theme, accent, night);
+        gauges.configure(options.theme, accent, night, options.metal);
         header(dc, options, ink);
         indicators(dc, options, ink);
     }
@@ -92,13 +90,45 @@ class Dial {
         }
     }
 
-    private function background(dc as Graphics.Dc, theme as Number, rim as Boolean) as Void {
-        var id = plates[theme * 2 + (rim ? 1 : 0)];
+    private function background(dc as Graphics.Dc, options as FaceOptions, ink as Number) as Void {
+        var id = plates[options.texture];
         if (plate == null || plateId != id) {
             plate = WatchUi.loadResource(id) as Graphics.BitmapType;
             plateId = id;
         }
-        dc.drawBitmap(0, 0, plate);
+        var base = bases[options.theme];
+        dc.setColor(Graphics.COLOR_WHITE, base);
+        dc.clear();
+        dc.drawBitmap2(0,0,plate as Graphics.BitmapType,{:tintColor => base + spans[options.theme]});
+        if (options.rim) {
+            dc.drawBitmap(0,0,WatchUi.loadResource(Rez.Drawables.Bezel) as Graphics.BitmapType);
+        }
+        var edge = options.rim ? 206 : 227;
+        for (var i=0; i<60; i++) {
+            if (i%5 != 0) {
+                Draw.stroke(dc,227,227,i*6,edge-12,edge-5,2,ink);
+                continue;
+            }
+            var dx = Math.sin(i*0.104719755);
+            var dy = -Math.cos(i*0.104719755);
+            for (var x=(i==0 ? -7 : 0); x<=7; x+=14) {
+                var a = edge-30;
+                var b = edge-6;
+                Hands.facet(dc,dx,dy,[x-7,a,x-7,b,x+7,b,x+7,a],1,1,0x99000000);
+                Hands.facet(dc,dx,dy,[x-6,a,x-6,b,x+6,b,x+6,a],1,0,FaceSettings.shadows[options.metal]);
+                var side = dy < dx ? -1 : 1;
+                var outer = x+side*6;
+                var inner = x+side*3;
+                var top = dx+dy < 0 ? b : a;
+                var end = a+b-top;
+                var shine = options.metal==4 ? 0x66ffffff : 0xdfffffff;
+                Hands.facet(dc,dx,dy,[outer,a,outer,b,inner,b,inner,a],1,0,FaceSettings.highlights[options.metal]);
+                Hands.facet(dc,dx,dy,[x-6,top,x+6,top,x+4,(top*7+end)/8,x-4,(top*7+end)/8],1,0,FaceSettings.highlights[options.metal]);
+                Hands.facet(dc,dx,dy,[outer,top,outer,(top+end)/2,inner,(top*3+end)/4,inner,top],1,0,shine);
+                Hands.facet(dc,dx,dy,[x-6,end,x+6,end,x+4,(end*11+top)/12,x-4,(end*11+top)/12],1,0,0x80000000);
+                Hands.facet(dc,dx,dy,[x-3,a+3,x-3,b-3,x+3,b-3,x+3,a+3],1,0,ink);
+            }
+        }
     }
 
     private function header(dc as Graphics.Dc, options as FaceOptions, ink as Number) as Void {

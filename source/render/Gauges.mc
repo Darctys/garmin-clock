@@ -9,6 +9,7 @@ class Gauges {
     private var data as FaceData;
     private var accent as Number = Draw.INK;
     private var ink as Number = Draw.PAPER;
+    private var metal as Number = 0;
     private var night as Boolean = false;
     private var counterTheme as Number = -1;
     private const counters as Array<ResourceId> = [
@@ -17,7 +18,8 @@ class Gauges {
         Rez.Drawables.Counter12
     ];
 
-    function configure(theme as Number, color as Number, isNight as Boolean) as Void {
+    function configure(theme as Number, color as Number, isNight as Boolean, finish as Number) as Void {
+        metal = finish;
         night = isNight;
         accent = color;
         var light = theme == FaceSettings.CHAMPAGNE || theme == FaceSettings.ICE_BLUE ||
@@ -54,6 +56,18 @@ class Gauges {
             }
         } else {
             dc.drawBitmap(x - 64, y - 64, counter as Graphics.BitmapType);
+            dc.setPenWidth(3);
+            dc.setStroke(FaceSettings.shadows[metal] | 0xff000000);
+            dc.drawCircle(x,y,62);
+            dc.setPenWidth(1);
+            dc.setStroke(FaceSettings.highlights[metal] | 0xff000000);
+            dc.drawCircle(x,y,63);
+            dc.setPenWidth(2);
+            dc.setStroke(metal==4 ? 0x55ffffff : 0xbfffffff);
+            dc.drawArc(x,y,62,Graphics.ARC_COUNTER_CLOCKWISE,108,146);
+            dc.drawArc(x,y,62,Graphics.ARC_COUNTER_CLOCKWISE,298,316);
+            dc.setStroke(0x77000000);
+            dc.drawArc(x,y,62,Graphics.ARC_COUNTER_CLOCKWISE,205,257);
         }
         if (ratio != null) {
             var pos = ratio > 1 ? 1 : (ratio < 0 ? 0 : ratio);

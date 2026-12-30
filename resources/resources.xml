@@ -1,33 +1,15 @@
 <resources>
   <string id="AppName">Meridian 73</string>
   <bitmap id="LauncherIcon" filename="icon.png"/>
-  <bitmap id="Ivory" filename="ivory.png" dithering="none"/>
-  <bitmap id="Rim" filename="rim.png" dithering="none"/>
+  <bitmap id="Texture0" filename="texture0.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture1" filename="texture1.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture2" filename="texture2.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture3" filename="texture3.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture4" filename="texture4.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture5" filename="texture5.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Texture6" filename="texture6.png" packingFormat="png" automaticPalette="false" dithering="none"/>
+  <bitmap id="Bezel" filename="bezel.png" dithering="none"/>
   <bitmap id="Counter" filename="counter.png" dithering="none"/>
-  <bitmap id="Palette0" filename="palette0.png" dithering="none"/>
-  <bitmap id="Palette1" filename="palette1.png" dithering="none"/>
-  <bitmap id="Palette2" filename="palette2.png" dithering="none"/>
-  <bitmap id="Palette3" filename="palette3.png" dithering="none"/>
-  <bitmap id="Palette4" filename="palette4.png" dithering="none"/>
-  <bitmap id="Palette5" filename="palette5.png" dithering="none"/>
-  <bitmap id="Palette6" filename="palette6.png" dithering="none"/>
-  <bitmap id="Palette7" filename="palette7.png" dithering="none"/>
-  <bitmap id="Palette8" filename="palette8.png" dithering="none"/>
-  <bitmap id="Palette9" filename="palette9.png" dithering="none"/>
-  <bitmap id="Palette10" filename="palette10.png" dithering="none"/>
-  <bitmap id="Palette11" filename="palette11.png" dithering="none"/>
-  <bitmap id="Palette12" filename="palette12.png" dithering="none"/>
-  <bitmap id="Palette13" filename="palette13.png" dithering="none"/>
-  <bitmap id="Palette14" filename="palette14.png" dithering="none"/>
-  <bitmap id="Palette15" filename="palette15.png" dithering="none"/>
-  <bitmap id="Palette16" filename="palette16.png" dithering="none"/>
-  <bitmap id="Palette17" filename="palette17.png" dithering="none"/>
-  <bitmap id="Palette18" filename="palette18.png" dithering="none"/>
-  <bitmap id="Palette19" filename="palette19.png" dithering="none"/>
-  <bitmap id="Palette20" filename="palette20.png" dithering="none"/>
-  <bitmap id="Palette21" filename="palette21.png" dithering="none"/>
-  <bitmap id="Palette22" filename="palette22.png" dithering="none"/>
-  <bitmap id="Palette23" filename="palette23.png" dithering="none"/>
   <bitmap id="Counter6" filename="counter6.png" dithering="none"/>
   <bitmap id="Counter7" filename="counter7.png" dithering="none"/>
   <bitmap id="Counter8" filename="counter8.png" dithering="none"/>

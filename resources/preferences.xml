@@ -1,6 +1,9 @@
 <resources>
   <properties>
     <property id="DialColor" type="number">0</property>
+    <property id="Texture" type="number">0</property>
+    <property id="HandStyle" type="number">0</property>
+    <property id="Metal" type="number">0</property>
     <property id="Accent" type="number">6</property>
     <property id="Left" type="number">1</property>
     <property id="Right" type="number">2</property>
@@ -35,6 +38,36 @@
         <listEntry value="10">@Strings.ChoiceDialColor10</listEntry>
         <listEntry value="11">@Strings.ChoiceDialColor11</listEntry>
         <listEntry value="12">@Strings.ChoiceDialColor12</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Texture" title="@Strings.TitleTexture">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceTexture0</listEntry>
+        <listEntry value="1">@Strings.ChoiceTexture1</listEntry>
+        <listEntry value="2">@Strings.ChoiceTexture2</listEntry>
+        <listEntry value="3">@Strings.ChoiceTexture3</listEntry>
+        <listEntry value="4">@Strings.ChoiceTexture4</listEntry>
+        <listEntry value="5">@Strings.ChoiceTexture5</listEntry>
+        <listEntry value="6">@Strings.ChoiceTexture6</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.HandStyle" title="@Strings.TitleHandStyle">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceHandStyle0</listEntry>
+        <listEntry value="1">@Strings.ChoiceHandStyle1</listEntry>
+        <listEntry value="2">@Strings.ChoiceHandStyle2</listEntry>
+        <listEntry value="3">@Strings.ChoiceHandStyle3</listEntry>
+        <listEntry value="4">@Strings.ChoiceHandStyle4</listEntry>
+        <listEntry value="5">@Strings.ChoiceHandStyle5</listEntry>
+      </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Metal" title="@Strings.TitleMetal">
+      <settingConfig type="list">
+        <listEntry value="0">@Strings.ChoiceMetal0</listEntry>
+        <listEntry value="1">@Strings.ChoiceMetal1</listEntry>
+        <listEntry value="2">@Strings.ChoiceMetal2</listEntry>
+        <listEntry value="3">@Strings.ChoiceMetal3</listEntry>
+        <listEntry value="4">@Strings.ChoiceMetal4</listEntry>
       </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Accent" title="@Strings.TitleAccent">
@@ -156,13 +189,34 @@
     </setting>
   </settings>
   <strings>
-    <string id="TitleDialColor">Циферблат</string>
+    <string id="TitleDialColor">Цвет циферблата</string>
     <string id="ChoiceDialColor0">Слоновая кость</string>
     <string id="ChoiceDialColor1">Изумруд</string>
     <string id="ChoiceDialColor2">Океан</string>
     <string id="ChoiceDialColor3">Графит</string>
     <string id="ChoiceDialColor4">Бордо</string>
     <string id="ChoiceDialColor5">Кобальт</string>
+    <string id="TitleTexture">Текстура</string>
+    <string id="ChoiceTexture0">Sunburst</string>
+    <string id="ChoiceTexture1">Guilloché</string>
+    <string id="ChoiceTexture2">Waffle</string>
+    <string id="ChoiceTexture3">Carbon</string>
+    <string id="ChoiceTexture4">Brushed</string>
+    <string id="ChoiceTexture5">Enamel</string>
+    <string id="ChoiceTexture6">Matte</string>
+    <string id="TitleHandStyle">Форма стрелок</string>
+    <string id="ChoiceHandStyle0">Dauphine</string>
+    <string id="ChoiceHandStyle1">Baton</string>
+    <string id="ChoiceHandStyle2">Sword</string>
+    <string id="ChoiceHandStyle3">Skeleton</string>
+    <string id="ChoiceHandStyle4">Leaf</string>
+    <string id="ChoiceHandStyle5">Cathedral</string>
+    <string id="TitleMetal">Металл</string>
+    <string id="ChoiceMetal0">Сталь</string>
+    <string id="ChoiceMetal1">Золото</string>
+    <string id="ChoiceMetal2">Розовое золото</string>
+    <string id="ChoiceMetal3">Титан</string>
+    <string id="ChoiceMetal4">Чёрный PVD</string>
     <string id="TitleAccent">Акцент</string>
     <string id="ChoiceAccent0">Киноварь</string>
     <string id="ChoiceAccent1">Золото</string>

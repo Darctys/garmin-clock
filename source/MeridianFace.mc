@@ -63,7 +63,7 @@ class MeridianFace extends WatchUi.WatchFace {
         var canvas = (cached.get() as Graphics.BufferedBitmap).getDc();
         canvas.setAntiAlias(true);
         dial.paint(canvas, date, options);
-        Hands.paint(canvas, clock, false, options.theme, options.night == FaceSettings.DAYLIGHT ? 0 : accent);
+        Hands.paint(canvas, clock, false, options, options.night == FaceSettings.DAYLIGHT ? 0 : accent);
         minuteKey = key;
         rendered = FaceSettings.revision;
         frame = cached;
@@ -86,7 +86,7 @@ class MeridianFace extends WatchUi.WatchFace {
         if (sleeping) {
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
             dc.clear();
-            Hands.paint(dc, clock, true, options.theme, options.night == FaceSettings.DAYLIGHT ? 0 : accent);
+            Hands.paint(dc, clock, true, options, options.night == FaceSettings.DAYLIGHT ? 0 : accent);
         } else {
             dc.drawBitmap(0, 0, refreshFrame(clock));
             if (options.seconds && options.night == FaceSettings.DAYLIGHT) {
@@ -95,6 +95,6 @@ class MeridianFace extends WatchUi.WatchFace {
                 sweep.stop();
             }
         }
-        Hands.pivot(dc, accent, options.night != FaceSettings.DAYLIGHT);
+        Hands.pivot(dc, accent, options.metal, options.night != FaceSettings.DAYLIGHT);
     }
 }

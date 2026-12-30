@@ -22,6 +22,8 @@ module FaceSettings {
     enum Position { HIDDEN = 0, BELOW, INSIDE, TITLE }
     enum Calendar { NO_DATE = 0, DAY, BOTH, WEEKDAY }
     const ACTIVE as Number = 1;
+    const highlights as Array<Number> = [0xecfaff, 0xffe8a2, 0xffd3ae, 0xc4c2b7, 0x62676b];
+    const shadows as Array<Number> = [0x838e98, 0xb27a23, 0xbc6a51, 0x767570, 0x131920];
     var revision as Number = 0;
 
     function save(key as String, value as Number or Boolean) as Void {
@@ -43,6 +45,9 @@ class FaceOptions {
     var night as FaceSettings.Night;
     var glow as Number;
     var theme as Number;
+    var texture as Number;
+    var handStyle as Number;
+    var metal as Number;
     var accent as Number;
     var rim as Boolean;
     var left as FaceSettings.Metric;
@@ -62,6 +67,9 @@ class FaceOptions {
         endMinute = FaceSettings.minutes("NightEnd");
         glow = Properties.getValue("Glow") as Number;
         theme = Properties.getValue("DialColor") as Number;
+        texture = Properties.getValue("Texture") as Number;
+        handStyle = Properties.getValue("HandStyle") as Number;
+        metal = Properties.getValue("Metal") as Number;
         accent = Properties.getValue("Accent") as Number;
         rim = Properties.getValue("Rim") as Boolean;
         left = Properties.getValue("Left") as FaceSettings.Metric;

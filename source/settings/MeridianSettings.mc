@@ -24,6 +24,30 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             Rez.Strings.ChoiceDialColor11,
             Rez.Strings.ChoiceDialColor12
         ]);
+        add("Texture", Rez.Strings.TitleTexture, [
+            Rez.Strings.ChoiceTexture0,
+            Rez.Strings.ChoiceTexture1,
+            Rez.Strings.ChoiceTexture2,
+            Rez.Strings.ChoiceTexture3,
+            Rez.Strings.ChoiceTexture4,
+            Rez.Strings.ChoiceTexture5,
+            Rez.Strings.ChoiceTexture6
+        ]);
+        add("HandStyle", Rez.Strings.TitleHandStyle, [
+            Rez.Strings.ChoiceHandStyle0,
+            Rez.Strings.ChoiceHandStyle1,
+            Rez.Strings.ChoiceHandStyle2,
+            Rez.Strings.ChoiceHandStyle3,
+            Rez.Strings.ChoiceHandStyle4,
+            Rez.Strings.ChoiceHandStyle5
+        ]);
+        add("Metal", Rez.Strings.TitleMetal, [
+            Rez.Strings.ChoiceMetal0,
+            Rez.Strings.ChoiceMetal1,
+            Rez.Strings.ChoiceMetal2,
+            Rez.Strings.ChoiceMetal3,
+            Rez.Strings.ChoiceMetal4
+        ]);
         add("Accent", Rez.Strings.TitleAccent, [
             Rez.Strings.ChoiceAccent0,
             Rez.Strings.ChoiceAccent1,

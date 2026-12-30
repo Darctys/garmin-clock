@@ -1,55 +1,62 @@
 const {createCanvas}=require('canvas')
 const sharp=require('sharp')
 const path=require('path')
-/** @typedef {[number, number, number]} RGB */
-/** @type {[RGB, RGB][]} */
-const colors=[
- [[194,152,97],[255,244,211]],
- [[0,13,11],[2,119,84]],
- [[1,7,17],[8,78,131]],
- [[4,5,7],[78,84,91]],
- [[20,1,9],[151,17,53]],
- [[1,6,23],[12,89,200]],
- [[53,59,66],[167,175,178]],
- [[178,130,69],[255,241,199]],
- [[0,22,16],[7,112,73]],
- [[89,134,156],[222,250,255]],
- [[2,2,5],[37,37,42]],
- [[187,184,176],[255,252,241]],
- [[5,7,8],[47,52,56]]
-]
 const scale=4
-/**
- * @param {number} theme
- * @param {boolean} rim
- * @returns {Promise<void>}
- */
-async function plate(theme,rim){
- const canvas=createCanvas(454*scale,454*scale), c=canvas.getContext('2d')
- const light=[7,9,11].includes(theme)
- const edge=rim?206:227, ink=light?'#152331':theme?'#fff0d1':'#141c23'
- const [dark,bright]=colors[theme]
- const raster=c.createImageData(canvas.width,canvas.height)
- let seed=93
- const random=()=> (seed=seed*16807%2147483647)/2147483647
- const rays=Array.from({length:2500},()=>random()-.5)
- for(let y=0,k=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++,k+=4){
-   const u=(x+.5)/scale-227,v=(y+.5)/scale-227
-   const r=Math.sqrt(u*u+v*v),t=r/edge,a=Math.atan2(v,u)
-   const gloss=(.5+.5*Math.cos(2*a+1.52))**2
-   const brush=rays[Math.floor((a/Math.PI+1)*1250)%2500]
-   const sheen=(.51*gloss+.065*Math.cos(4*a-.6)+.055*brush)*Math.min(1,3*t)
-   let intensity=theme?(.56+sheen-.35*t*t-.10*t**9):(.89+.27*sheen-.29*t*t)
-   if(theme===6)intensity=.64-.22*t*t+.19*Math.cos(3*v/220)+.055*Math.sin(5*v)
-   if(theme===7||theme===9)intensity=.34+.68*intensity
-   if(theme>=11)intensity=.89-.42*t*t-.12*t**12-.12*v/227
-   const grain=(random()-.5)*5
-   for(let i=0;i<3;i++){
-     raster.data[k+i]=r>edge?(rim&&r<227?12+16*(1-t/2)+5*Math.sin(a):0):dark[i]+(bright[i]-dark[i])*intensity+grain
-   }
-   raster.data[k+3]=255
+/** @param {number} texture */
+async function surface(texture){
+ const size=454*scale,canvas=createCanvas(size,size),c=canvas.getContext('2d')
+ const pi=Math.PI,s=scale
+ let seed=79;const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
+ const rays=Array.from({length:2500},()=>rnd()-.5),lines=Array.from({length:size},()=>rnd()-.5)
+ const img=c.createImageData(size,size),d=img.data
+ for(let j=0,b=0;j<size;j++)for(let i=0;i<size;i++,b+=4){
+ let x=(i+.5)/s-227,y=(j+.5)/s-227,r2=(x*x+y*y)/51529
+ if(r2>1)continue
+ const r=Math.sqrt(r2),a=Math.atan2(y,x)
+ let spec=0,grain=(rnd()-.5)*4,f=.72-.29*r2-.22*y/454
+ switch(texture){
+ case 0:{
+ let sheen=(.5+.5*Math.cos(2*a+1.52))**2
+ f=.56+(.51*sheen+.065*Math.cos(4*a-.6)+.10*rays[Math.floor((a/pi+1)*1250)%2500])*Math.min(1,3*r)-.35*r2
+ break}
+ case 1:{
+ const z=194*r+2.7*Math.sin(32*a+5*r),w=194*r+2.7*Math.sin(32*a-5*r)
+ const cut=Math.sin(z)*Math.cos(w*.5)
+ f+=cut*.17+.09*Math.cos(2*a+1)
+ spec=12*cut+Math.pow(Math.max(0,Math.cos(z)),6)*13
+ break}
+ case 2:{
+ const u=(x+240)%12-6,v=(y+240)%12-6,k=Math.max(Math.abs(u),Math.abs(v))
+ const edge=Math.abs(u)>Math.abs(v)?u:v
+ const bevel=k>5.55?-.52:k>4?-.35*Math.sign(edge):0
+ f+=bevel*.8+.05*Math.cos(.14*x)
+ spec=bevel*42;break}
+ case 3:{
+ const u=500+(x+y)*.7071,v=500+(y-x)*.7071
+ const pitch=8
+ const vertical=(Math.floor(u/pitch)+Math.floor(v/pitch))%2===0
+ const along=vertical?u:v,across=vertical?v:u
+ const weave=(.5-.5*Math.cos(along*2*pi/pitch))*(vertical?.42:.29)-.25+.055*Math.cos(3.14*across)
+ f=.81*f+.74*weave;spec=weave*25;break}
+ case 4:{
+ const grainLine=lines[i]+.38*Math.sin(x*3.4)
+ f=.61-.23*r2+.21*Math.cos(3*x/220+1)+grainLine*.16;spec=grainLine*14;break}
+ case 5:{
+ const dist=Math.sqrt((x+105)**2+(y+107)**2)
+ f=.88-.49*r2-.0006*y
+ spec=29*Math.exp(-(dist*dist)/11000)+12*Math.exp(-((r-.936)**2)/.00065)
+ grain=0;break}
+ case 6:f=.73-.15*r2-.00045*y;grain*=3;break
  }
- c.putImageData(raster,0,0)
+ const value=255*(f-.12*r**12)+spec*1.8+grain*2
+ d[b]=d[b+1]=d[b+2]=255
+ d[b+3]=value
+ }
+ c.putImageData(img,0,0)
+ await sharp(canvas.toBuffer()).resize(454,454).png().toFile(path.join(__dirname,'../resources/texture'+texture+'.png'))
+}
+async function bezel(){
+ const canvas=createCanvas(454*scale,454*scale),c=canvas.getContext('2d')
  c.scale(scale,scale); c.translate(227,227)
  /** @param {number} i @param {() => void} draw */
  function rotate(i,draw){c.save();c.rotate(i*Math.PI/30);draw();c.restore()}
@@ -62,30 +69,16 @@ async function plate(theme,rim){
   */
  function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
  c.textAlign='center';c.textBaseline='middle'
- if(rim)for(const radius of [206,226]){
+ c.beginPath();c.arc(0,0,217,0,Math.PI*2);c.lineWidth=21;c.strokeStyle="#17191c";c.stroke()
+ for(const radius of [206,226]){
    c.beginPath();c.arc(0,0,radius,0,Math.PI*2);c.lineWidth=1.4;c.strokeStyle='#989692';c.stroke()
  }
  for(let i=0;i<60;i++)rotate(i,()=>{
-   if(rim){
-     if(i%5)rect(-.85,-219,1.7,7,'#e3dcc9')
-     else{c.font='bold 13px Arial';c.fillStyle='#fff6de';c.fillText(String(i||60).padStart(2,'0'),0,-215)}
-   }
-   if(i%5)rect(-1,5-edge,2,7,ink)
-   else for(const center of i?[0]:[-7.5,7.5]){
-     const x=center-6.5,y=6-edge
-     c.save();c.shadowBlur=scale*2;c.shadowOffsetY=scale*2;c.shadowColor='#000a'
-     rect(x,y,13,24,'#111318');c.restore()
-     const metal=c.createLinearGradient(x,0,x+13,0)
-     const stops=theme===10?['#421e17','#ffcca3','#a0543c','#ffdebc','#ffd0bc','#5f2e29']:
-       theme===7||theme===8?['#674221','#fff3c6','#ba8a3a','#ffdc81','#ffe499','#704720']:
-       ['#40444b','#fff','#97999b','#fff','#474c54','#c0c1bf']
-     stops.forEach((v,j)=>metal.addColorStop(j/5,v))
-     rect(x+.6,y+.6,11.8,22.8,metal)
-     rect(x+3,y+3,7,18,light?'#1e262c':theme===10?'#ffdaad':'#ffedc6')
-   }
+
+   if(i%5)rect(-.85,-219,1.7,7,'#e3dcc9')
+   else{c.font='bold 13px Arial';c.fillStyle='#fff6de';c.fillText(String(i||60).padStart(2,'0'),0,-215)}
  })
- const name=theme?'palette'+((theme-1)*2+Number(rim)):rim?'rim':'ivory'
- await sharp(canvas.toBuffer()).resize(454,454).png({palette:true,colours:256,dither:0.75,effort:5}).toFile(path.join(__dirname,'../resources',name+'.png'))
+ await sharp(canvas.toBuffer()).resize(454,454).png().toFile(path.join(__dirname,'../resources/bezel.png'))
 }
 
 /** @param {number} theme */
@@ -111,8 +104,7 @@ async function counter(theme){
  await sharp(canvas.toBuffer()).resize(128,128).png({palette:true,colours:128}).toFile(path.join(__dirname,'../resources','counter'+theme+'.png'))
 }
 ;(async()=>{
- for(let i=process.argv.includes('--new-only')?6:0;i<colors.length;i++){
-   for(const rim of [false,true])await plate(i,rim)
-   if(i>=6)await counter(i)
- }
+ await bezel()
+ for(let i=0;i<7;i++)await surface(i)
+ for(let i=6;i<13;i++)await counter(i)
 })()
