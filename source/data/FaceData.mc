@@ -1,4 +1,5 @@
 import Toybox.Lang;
+import Toybox.Complications;
 import Toybox.Time.Gregorian;
 import Toybox.ActivityMonitor;
 import Toybox.System;
@@ -6,6 +7,27 @@ import Toybox.Weather;
 import Toybox.Math;
 
 class FaceData {
+    // Rebuild these regions only when the cached dial is redrawn.
+    private var targets as Array<Array<Number>> = [];
+
+    function clearTargets() as Void { targets=[]; }
+
+    function target(kind as Complications.Type,x as Number,y as Number,w as Number,h as Number) as Void {
+        if (kind!=Complications.COMPLICATION_TYPE_INVALID) { targets.add([kind,x,y,w,h]); }
+    }
+
+    function at(x as Number,y as Number) as Complications.Type or Null {
+        for (var i=targets.size()-1;i>=0;i--) {
+            var t=targets[i];
+            var dx=x-t[1];
+            var dy=y-t[2];
+            if (Math.abs(dx)>t[3] || Math.abs(dy)>t[4]) { continue; }
+            if (t[3]==t[4] && dx*dx+dy*dy>t[3]*t[3]) { continue; }
+            return t[0] as Complications.Type;
+        }
+        return null;
+    }
+
     var steps as Number or Null;
     var distance as Number or Null;
     var floorsClimbed as Number or Null;

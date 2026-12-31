@@ -730,12 +730,12 @@
     <string id="TitleSmart">Умные стрелки</string>
     <string id="TitleBalance">Анимация механизма</string>
     <string id="TitleLunarInfo">Подпись Луны</string>
-    <string id="TitleTouch">Удержания</string>
+    <string id="TitleTouch">Удержания на экране</string>
     <string id="ChoiceMarkers7">Гранёные 3D</string>
     <string id="ChoiceTexture15">Малахит</string>
     <string id="ChoiceTexture16">Мрамор</string>
     <string id="ChoiceTexture17">Перламутр</string>
-    <string id="TitleLayout">Компоновка</string>
+    <string id="TitleLayout">Выбор компоновки</string>
     <string id="Layout0">Chronograph</string>
     <string id="Layout1">Dress</string>
     <string id="Layout2">Diver</string>
@@ -806,7 +806,7 @@
     <string id="ChoiceBottom5">Калории</string>
     <string id="ChoiceBottom6">Этажи</string>
     <string id="ChoiceBottom7">Погода (°C)</string>
-    <string id="TitleCaloriesPosition">Калории</string>
+    <string id="TitleCaloriesPosition">Позиция калорий</string>
     <string id="ChoiceCaloriesPosition0">Выключено</string>
     <string id="ChoiceCaloriesPosition1">Под нижним кругом</string>
     <string id="ChoiceCaloriesPosition2">В нижнем круге</string>
@@ -821,7 +821,7 @@
     <string id="ChoiceCalendar3">День недели</string>
     <string id="TitleTopWeather">Температура сверху</string>
     <string id="TitleRim">Внешний обод</string>
-    <string id="TitleSeconds">Секундная стрелка</string>
+    <string id="TitleSeconds">Показывать секунды</string>
     <string id="ChoiceDialColor6">Titanium</string>
     <string id="ChoiceDialColor7">Champagne</string>
     <string id="ChoiceDialColor8">British Racing</string>
@@ -978,7 +978,7 @@
     <string id="BladeLength1">90%</string>
     <string id="BladeLength2">100%</string>
     <string id="BladeLength3">110%</string>
-    <string id="TitleSecForm">Секундная стрелка</string>
+    <string id="TitleSecForm">Форма секундной</string>
     <string id="SecForm0">Игла</string>
     <string id="SecForm1">Копьё</string>
     <string id="SecForm2">Молния</string>
@@ -1011,7 +1011,7 @@
     <string id="SecColor4">Мята</string>
     <string id="SecColor5">Лёд</string>
     <string id="SecColor6">Апельсин</string>
-    <string id="TitleZone">GMT относительно местного</string>
+    <string id="TitleZone">Сдвиг GMT</string>
     <string id="Zone0">-12 ч</string>
     <string id="Zone1">-11 ч</string>
     <string id="Zone2">-10 ч</string>

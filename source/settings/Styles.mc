@@ -60,6 +60,38 @@ module Styles {
         }
     }
 
+    const carbonNames as Array<String> = [
+        "Stealth Titanium", "British Racing", "Midnight Blue",
+        "Graphite Executive", "Black & Rose Gold"
+    ];
+    const carbonStart as Number = 24;
+
+    function carbon(i as Number) as Void {
+        if (i<0 || i>=carbonNames.size()) { return; }
+        // Theme, material, hands, metal, accent, layout, glow, lens, second colour.
+        var recipes = [
+            [3,32,11,3,0,FaceSettings.GRAND,3,3,1],
+            [1,26,6,1,1,FaceSettings.TOURBILLON,4,1,2],
+            [2,27,7,0,2,FaceSettings.GMT,3,3,6],
+            [3,25,9,3,0,FaceSettings.CHRONOGRAPH,7,5,1],
+            [10,20,4,2,1,FaceSettings.OPEN_HEART,4,1,2]
+        ] as Array<Array<Number>>;
+        var row=recipes[i];
+        var open=i==0 || i==1 || i==4;
+        var values=[
+            row[0],row[1],row[2],row[3],row[4],7,2,
+            1,1,1,1,0,0,i==4 ? 0 : 1,0,0,0,row[5],
+            5,1,1,1,open ? 0 : 2,i==4 ? 2 : 1,
+            i==4 ? 63 : 95,67,0,1,90,95,1,row[6],
+            row[7],1,1,1,0,1,2,2,
+            i==1 ? 1 : 0,i==1 ? 1 : 0,i==1 ? 1 : 0,0,1,row[8],
+            Properties.getValue("Zone") as Number,1,1
+        ] as Array<Number>;
+        // Neutral positions and scales. Keep the owner's GMT offset and data fields.
+        for (var j=0;j<21;j++) { values.add(10); }
+        apply(values);
+    }
+
     function current() as Array<Number> {
         var values = [] as Array<Number>;
         for (var i=0; i<keys.size(); i++) {

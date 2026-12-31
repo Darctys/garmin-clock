@@ -155,6 +155,8 @@ class Gauges {
         fill = choice==0 ? themes[theme] : colors[choice];
         ink = night ? accent : ((fill & 0x800000)!=0 ? Draw.INK : Draw.PAPER);
         if (id == FaceSettings.OFF) { return; }
+        data.target(MetricTarget.types[id],x,y,64,64);
+        if (secondRow) { data.target(MetricTarget.types[FaceSettings.CALORIES],x,y+35,48,15); }
         var metric = new MetricValue(id, data);
         gauge(dc, x, y, metric, id, secondRow);
         drawUnit(dc, x, y + (secondRow ? 10 : 22), id, metric);

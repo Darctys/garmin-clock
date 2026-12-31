@@ -1,4 +1,5 @@
 import Toybox.Lang;
+import Toybox.Complications;
 import Toybox.Math;
 import Toybox.Time.Gregorian;
 import Toybox.Graphics;
@@ -58,6 +59,7 @@ class Dial {
     }
 
     function paint(dc as Graphics.Dc, date as Gregorian.Info, options as FaceOptions) as Void {
+        data.clearTargets();
         var night = options.night != FaceSettings.DAYLIGHT;
         var accent = accentColor(options);
         var ink = options.lightDial() ? Draw.INK : Draw.PAPER;
@@ -80,6 +82,9 @@ class Dial {
         var calendar = options.calendar;
         if (options.night == FaceSettings.DATE_ONLY && calendar == FaceSettings.NO_DATE) {
             calendar = FaceSettings.BOTH;
+        }
+        if (calendar!=FaceSettings.NO_DATE) {
+            data.target(Complications.COMPLICATION_TYPE_CALENDAR_EVENTS,227,137,calendar==FaceSettings.BOTH ? 50 : 31,19);
         }
         CalendarWindow.paint(dc, date, calendar, fonts.calendarFont, options.metal, night ? ink : 0,227,137);
         if (options.night == FaceSettings.DATE_ONLY) { return; }
@@ -148,6 +153,7 @@ class Dial {
                 Draw.disk(dc,227+(r*Math.sin(star)).toNumber(),322-(r*Math.cos(star)).toNumber(),1,0xffe6a4);
             }
         } else if (l==FaceSettings.RESERVE) {
+            data.target(Complications.COMPLICATION_TYPE_BATTERY,227,330,68,49);
             for (var q=-10;q<=10;q++) {
                 Draw.stroke(dc,227,371,q*4.6,60,82,9,0x10151a);
                 Draw.stroke(dc,227,371,q*4.6,q%5==0 ? 63 : 71,79,2,q< -5 ? 0xf6462d : hi);
@@ -156,6 +162,7 @@ class Dial {
             Draw.disk(dc,227,371,6,hi);
             Draw.label(dc,227,332,data.charge+"%",fonts.titleFont,ink);
         } else if (l==FaceSettings.TRIPLE && o.calendar!=FaceSettings.NO_DATE) {
+            data.target(Complications.COMPLICATION_TYPE_CALENDAR_EVENTS,227,320,52,52);
             Draw.disk(dc,227,320,52,hi);
             Draw.disk(dc,227,320,49,0x09121e);
             for (var n=0;n<31;n++) { Draw.stroke(dc,227,320,n*360.0/31,40,46,2,hi); }
@@ -216,6 +223,16 @@ class Dial {
                 Draw.label(g,92,61,unit,fonts.detailFont,hi);
             }
             var scale=o.scalePart(k);
+            if (k==1) {
+                var height=l==FaceSettings.TRIPLE ? 42 : (l==FaceSettings.BIG_DATE ? 26 : 19);
+                data.target(Complications.COMPLICATION_TYPE_CALENDAR_EVENTS,x,y,(50*scale).toNumber(),(height*scale).toNumber());
+            } else if (k==2 || k==3) {
+                data.target(MetricTarget.types[k==2 ? FaceSettings.WEATHER : FaceSettings.CALORIES],
+                    x,y,(51*scale).toNumber(),(13*scale).toNumber());
+            } else if (k>=4) {
+                var radius=(45*scale).toNumber();
+                data.target(MetricTarget.types[k==4 ? o.left : o.right],x,y,radius,radius);
+            }
             var tx=new Graphics.AffineTransform();
             tx.translate(x-92*scale,y-46*scale);
             tx.scale(scale,scale);
@@ -392,6 +409,7 @@ class Dial {
 
     private function header(dc as Graphics.Dc, options as FaceOptions, ink as Number) as Void {
         if (options.position == FaceSettings.TITLE) {
+            data.target(Complications.COMPLICATION_TYPE_CALORIES,227,83,53,11);
             Draw.calories(dc, 84, ink, data.calorieText, fonts.titleFont, options.night == FaceSettings.FULL);
         } else {
             var title = "M E R I D I A N";
@@ -405,6 +423,7 @@ class Dial {
             }
             Draw.label(dc,227,84,title,fonts.titleFont,ink);
         }
+        if (options.weather) { data.target(Complications.COMPLICATION_TYPE_CURRENT_WEATHER,227,104,55,12); }
         var symbol = data.symbol;
         if (options.weather && symbol != null) {
             var width = dc.getTextWidthInPixels(data.temperature, fonts.calendarFont);
@@ -426,6 +445,7 @@ class Dial {
         } else {
             gauges.slot(dc, 227, below && rim ? 314 : 324, options.bottom, inside, options.subBottom);
         }
+        if (below) { data.target(Complications.COMPLICATION_TYPE_CALORIES,227,rim ? 391 : 403,52,14); }
         if (below) { Draw.calories(dc, rim ? 391 : 403, ink, data.calorieText, fonts.titleFont, options.night == FaceSettings.FULL); }
     }
 
@@ -448,6 +468,7 @@ class Dial {
                 titleY = 133;
                 cx = 340;
                 cy = 227;
+                data.target(Complications.COMPLICATION_TYPE_BATTERY,227,320,62,29);
                 LayoutArt.reserve(dc,fonts,data.charge,ink,accent);
                 break;
             case FaceSettings.PILOT:
@@ -507,6 +528,9 @@ class Dial {
             var color = options.lightDial() || options.metal==4 ? ink : FaceSettings.highlights[options.metal];
             Draw.label(dc,228,titleY+1,"M E R I D I A N",fonts.titleFont,options.lightDial() ? 0xd2ccbf : 0x101013);
             Draw.label(dc,227,titleY,"M E R I D I A N",fonts.titleFont,color);
+        }
+        if (calendar!=FaceSettings.NO_DATE) {
+            data.target(Complications.COMPLICATION_TYPE_CALENDAR_EVENTS,cx,cy,calendar==FaceSettings.BOTH ? 50 : 31,19);
         }
         CalendarWindow.paint(dc,date,calendar,fonts.calendarFont,options.metal,0,cx,cy);
     }

@@ -74,14 +74,7 @@ class MetricValue {
                 if (rest!=null && rest>0) { value=rest.toString(); }
                 return;
             }
-            var types=[Complications.COMPLICATION_TYPE_BODY_BATTERY,Complications.COMPLICATION_TYPE_STRESS,
-                Complications.COMPLICATION_TYPE_HEART_RATE,Complications.COMPLICATION_TYPE_PULSE_OX,
-                Complications.COMPLICATION_TYPE_RECOVERY_TIME,Complications.COMPLICATION_TYPE_INTENSITY_MINUTES,
-                Complications.COMPLICATION_TYPE_SLEEP_SCORE,Complications.COMPLICATION_TYPE_ALTITUDE,
-                Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE,Complications.COMPLICATION_TYPE_SUNRISE,
-                Complications.COMPLICATION_TYPE_SUNSET,Complications.COMPLICATION_TYPE_STEPS,
-                Complications.COMPLICATION_TYPE_BATTERY,Complications.COMPLICATION_TYPE_RESPIRATION_RATE] as Array<Complications.Type>;
-            var raw=Complications.getComplication(new Complications.Id(types[id-8])).value;
+            var raw=Complications.getComplication(new Complications.Id(MetricTarget.types[id])).value;
             if (!(raw instanceof Number || raw instanceof Float)) { return; }
             var n=Math.round(raw.toFloat()).toNumber();
             if (n<0 && id!=FaceSettings.ALTITUDE) { return; }
@@ -99,4 +92,25 @@ class MetricValue {
             value="--";
         }
     }
+}
+
+// Keep data reads and navigation on the same Garmin complication IDs.
+module MetricTarget {
+    const types as Array<Complications.Type> = [
+        Complications.COMPLICATION_TYPE_INVALID,
+        Complications.COMPLICATION_TYPE_HEART_RATE,
+        Complications.COMPLICATION_TYPE_BATTERY,
+        Complications.COMPLICATION_TYPE_STEPS,
+        Complications.COMPLICATION_TYPE_STEPS,
+        Complications.COMPLICATION_TYPE_CALORIES,
+        Complications.COMPLICATION_TYPE_FLOORS_CLIMBED,
+        Complications.COMPLICATION_TYPE_CURRENT_WEATHER,
+        Complications.COMPLICATION_TYPE_BODY_BATTERY,Complications.COMPLICATION_TYPE_STRESS,
+                Complications.COMPLICATION_TYPE_HEART_RATE,Complications.COMPLICATION_TYPE_PULSE_OX,
+                Complications.COMPLICATION_TYPE_RECOVERY_TIME,Complications.COMPLICATION_TYPE_INTENSITY_MINUTES,
+                Complications.COMPLICATION_TYPE_SLEEP_SCORE,Complications.COMPLICATION_TYPE_ALTITUDE,
+                Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE,Complications.COMPLICATION_TYPE_SUNRISE,
+                Complications.COMPLICATION_TYPE_SUNSET,Complications.COMPLICATION_TYPE_STEPS,
+                Complications.COMPLICATION_TYPE_BATTERY,Complications.COMPLICATION_TYPE_RESPIRATION_RATE
+    ];
 }

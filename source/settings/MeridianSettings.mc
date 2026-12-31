@@ -10,23 +10,44 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
         Menu2InputDelegate.initialize();
         root = menu;
         if (group>=0) { section(group); return; }
-        root.addItem(new WatchUi.MenuItem("Atelier 1.7","8 новых стилей","Master",null));
-        root.addItem(new WatchUi.MenuItem("Конструктор","Компоновки 1.7","Builder",null));
-        root.addItem(new WatchUi.MenuItem("Atelier 1.6","Готовые сочетания","Atelier",null));
-        root.addItem(new WatchUi.MenuItem("Развести стрелки","На 5 секунд","Read",null));
-        add("Layout", Rez.Strings.TitleLayout, [
-            Rez.Strings.Layout0, Rez.Strings.Layout1, Rez.Strings.Layout2, Rez.Strings.Layout3,
-            Rez.Strings.Layout4, Rez.Strings.Layout5, Rez.Strings.Layout6, Rez.Strings.Layout7, Rez.Strings.Layout8, Rez.Strings.Layout9, Rez.Strings.Layout10, Rez.Strings.Layout11, Rez.Strings.Layout12, Rez.Strings.Layout13, Rez.Strings.Layout14, Rez.Strings.Layout15
-        ]);
-        root.addItem(new WatchUi.MenuItem("Коллекция 1.5", "Сменить весь стиль", "Collection", null));
-        root.addItem(new WatchUi.MenuItem("Мои стили", "10 готовых и 5 своих", "Styles", null));
-        for (var i=0;i<sections.size();i++) {
-            root.addItem(new WatchUi.MenuItem(sections[i],null,i,null));
+        links([9,10,5,11,12,7,8]);
+    }
+
+    private const sections as Array<String> = [
+        "Материалы и метки","Часовая и минутная","Секундная","Механика и GMT",
+        "Стекло и свет","Показатели","Малые шкалы","Ночной режим","Управление",
+        "Стили","Компоновка","Оформление","Стрелки"
+    ];
+    private function links(ids as Array<Number>) as Void {
+        for (var i=0;i<ids.size();i++) {
+            var id=ids[i];
+            root.addItem(new WatchUi.MenuItem(sections[id],null,id,null));
         }
     }
 
-    private const sections as Array<String> = ["Циферблат","Стрелки","Секундная","Механика","Стекло и свет","Показатели","Малые шкалы","Ночной режим","Энергия и касания"];
+    private function choicesForLayout() as Array<ResourceId> {
+        return [
+            Rez.Strings.Layout0, Rez.Strings.Layout1, Rez.Strings.Layout2, Rez.Strings.Layout3,
+            Rez.Strings.Layout4, Rez.Strings.Layout5, Rez.Strings.Layout6, Rez.Strings.Layout7, Rez.Strings.Layout8, Rez.Strings.Layout9, Rez.Strings.Layout10, Rez.Strings.Layout11, Rez.Strings.Layout12, Rez.Strings.Layout13, Rez.Strings.Layout14, Rez.Strings.Layout15
+        ] as Array<ResourceId>;
+    }
+
     private function section(index as Number) as Void {
+        if (index==9) {
+            choices["Layout"] = choicesForLayout();
+            root.addItem(new WatchUi.MenuItem("Carbon Gray DLC","5 готовых стилей","Carbon",null));
+            root.addItem(new WatchUi.MenuItem("Atelier 1.7","8 стилей","Master",null));
+            root.addItem(new WatchUi.MenuItem("Atelier 1.6","Готовые сочетания","Atelier",null));
+            root.addItem(new WatchUi.MenuItem("Коллекция 1.5", "Сменить весь стиль", "Collection", null));
+            root.addItem(new WatchUi.MenuItem("Мои стили", "10 готовых и 5 своих", "Styles", null));
+        }
+        if (index==10) {
+            add("Layout", Rez.Strings.TitleLayout, choicesForLayout());
+            root.addItem(new WatchUi.MenuItem("Конструктор","Позиции и размеры","Builder",null));
+            links([3]);
+        }
+        if (index==11) { links([0,6,4]); }
+        if (index==12) { links([1,2]); }
         if (index==0) {
             add("DialColor", Rez.Strings.TitleDialColor, [
                 Rez.Strings.ChoiceDialColor0,
@@ -98,6 +119,7 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
                 Rez.Strings.ChoiceMarkers7
             ]);
             toggle("Rim", Rez.Strings.TitleRim);
+            percent("Depth",Rez.Strings.TitleDepth);
             add("Grain", Rez.Strings.TitleGrain, [Rez.Strings.Grain0, Rez.Strings.Grain1, Rez.Strings.Grain2, Rez.Strings.Grain3]);
             add("Chroma", Rez.Strings.TitleChroma, [Rez.Strings.Chroma0, Rez.Strings.Chroma1, Rez.Strings.Chroma2]);
             add("Logo", Rez.Strings.TitleLogo, [Rez.Strings.Logo0, Rez.Strings.Logo1]);
@@ -119,6 +141,7 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             add("BladeLength", Rez.Strings.TitleBladeLength, [Rez.Strings.BladeLength0, Rez.Strings.BladeLength1, Rez.Strings.BladeLength2, Rez.Strings.BladeLength3]);
         }
         if (index==2) {
+            toggle("Seconds", Rez.Strings.TitleSeconds);
             add("Speed", Rez.Strings.TitleSpeed, [Rez.Strings.Speed0, Rez.Strings.Speed1, Rez.Strings.Speed2, Rez.Strings.Speed3, Rez.Strings.Speed4, Rez.Strings.Speed5, Rez.Strings.Speed6]);
             add("SecForm", Rez.Strings.TitleSecForm, [Rez.Strings.SecForm0, Rez.Strings.SecForm1, Rez.Strings.SecForm2, Rez.Strings.SecForm3]);
             add("Tail", Rez.Strings.TitleTail, [Rez.Strings.Tail0, Rez.Strings.Tail1, Rez.Strings.Tail2, Rez.Strings.Tail3, Rez.Strings.Tail4, Rez.Strings.Tail5]);
@@ -126,7 +149,6 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             add("SecTip", Rez.Strings.TitleSecTip, [Rez.Strings.SecTip0, Rez.Strings.SecTip1, Rez.Strings.SecTip2]);
             add("SecWidth", Rez.Strings.TitleSecWidth, [Rez.Strings.SecWidth0, Rez.Strings.SecWidth1, Rez.Strings.SecWidth2, Rez.Strings.SecWidth3]);
             add("SecColor", Rez.Strings.TitleSecColor, [Rez.Strings.SecColor0, Rez.Strings.SecColor1, Rez.Strings.SecColor2, Rez.Strings.SecColor3, Rez.Strings.SecColor4, Rez.Strings.SecColor5, Rez.Strings.SecColor6]);
-            toggle("Seconds", Rez.Strings.TitleSeconds);
         }
         if (index==3) {
             add("Engine", Rez.Strings.TitleEngine, [Rez.Strings.Engine0, Rez.Strings.Engine1, Rez.Strings.Engine2, Rez.Strings.Engine3]);
@@ -136,7 +158,6 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             add("Cage", Rez.Strings.TitleCage, [Rez.Strings.Cage0, Rez.Strings.Cage1]);
         }
         if (index==4) {
-            percent("Depth",Rez.Strings.TitleDepth);
             percent("Beam",Rez.Strings.TitleBeam);
             add("Bearing", Rez.Strings.TitleBearing, [Rez.Strings.Bearing0, Rez.Strings.Bearing1, Rez.Strings.Bearing2, Rez.Strings.Bearing3, Rez.Strings.Bearing4, Rez.Strings.Bearing5, Rez.Strings.Bearing6, Rez.Strings.Bearing7, Rez.Strings.Bearing8]);
             toggle("Dome",Rez.Strings.TitleDome);
@@ -245,6 +266,7 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
             root.addItem(new WatchUi.MenuItem(Rez.Strings.TitleNightEnd, FaceSettings.timeLabel("NightEnd"), "NightEnd", null));
         }
         if (index==8) {
+            root.addItem(new WatchUi.MenuItem("Развести стрелки","На 5 секунд","Read",null));
             add("Profile", Rez.Strings.TitleProfile, [Rez.Strings.Profile0, Rez.Strings.Profile1, Rez.Strings.Profile2, Rez.Strings.Profile3]);
             toggle("AutoEco",Rez.Strings.TitleAutoEco);
             toggle("Touch", Rez.Strings.TitleTouch);
@@ -293,12 +315,21 @@ class MeridianSettings extends WatchUi.Menu2InputDelegate {
         var key = id as Lang.String;
         if (key.equals("Read")) {
             FaceSettings.readRequested=true;
+            WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
             WatchUi.popView(WatchUi.SLIDE_RIGHT);
             WatchUi.requestUpdate();
             return;
         }
         if (key.equals("Builder")) {
             new BuilderMenu().open();
+            return;
+        }
+        if (key.equals("Carbon")) {
+            var carbonMenu=new WatchUi.Menu2({:title=>"Carbon Gray DLC"});
+            for (var c=0;c<Styles.carbonNames.size();c++) {
+                carbonMenu.addItem(new WatchUi.MenuItem(Styles.carbonNames[c],null,Styles.carbonStart+c,null));
+            }
+            WatchUi.pushView(carbonMenu,new CollectionChoice(self),WatchUi.SLIDE_LEFT);
             return;
         }
         if (key.equals("Master")) {
@@ -377,7 +408,8 @@ class CollectionChoice extends WatchUi.Menu2InputDelegate {
     }
     function onSelect(item as WatchUi.MenuItem) as Void {
         var index=item.getId() as Number;
-        if (index>=16) { Styles.master(index-16); }
+        if (index>=Styles.carbonStart) { Styles.carbon(index-Styles.carbonStart); }
+        else if (index>=16) { Styles.master(index-16); }
         else if (index>=8) { Styles.atelier(index-8); }
         else { Styles.collection(index); }
         parent.refreshStyle();

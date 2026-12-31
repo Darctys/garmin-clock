@@ -1,4 +1,5 @@
 import Toybox.Lang;
+import Toybox.Complications;
 import Toybox.Graphics;
 import Toybox.System;
 import Toybox.Time;
@@ -110,8 +111,20 @@ class MeridianFace extends WatchUi.WatchFace {
         return t*t*(3-2*t);
     }
 
+    function openMetric(kind as Complications.Type) as Boolean {
+        try {
+            Complications.exitTo(new Complications.Id(kind));
+            return true;
+        } catch (ex instanceof Lang.Exception) {
+            return false;
+        }
+    }
+
     function hold(x as Number,y as Number) as Boolean {
-        if (sleeping || !options.touch || options.night!=FaceSettings.DAYLIGHT) { return false; }
+        if (sleeping || !options.touch || frame==null) { return false; }
+        var kind=data.at(x,y);
+        if (kind!=null) { return openMetric(kind); }
+        if (options.night!=FaceSettings.DAYLIGHT) { return false; }
         if ((x-227)*(x-227)+(y-227)*(y-227)<=52*52) {
             if (options.fade==6) {
                 readStart=System.getTimer();
@@ -120,7 +133,7 @@ class MeridianFace extends WatchUi.WatchFace {
         } else if (x>=164 && x<=290 && y>=280 && y<=390) {
             if (openHeart()) { FaceSettings.save("Balance",!options.balance); }
             else if (options.layout==FaceSettings.MOONPHASE) { FaceSettings.save("LunarInfo",!options.lunarInfo); }
-            else { FaceSettings.save("Seconds",!options.seconds); }
+            else { return false; }
         } else { return false; }
         return true;
     }
